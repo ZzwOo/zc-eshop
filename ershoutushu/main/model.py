@@ -7,7 +7,7 @@ from django.db import models
 from django.forms.models import model_to_dict
 from django.core.paginator import Paginator
 from django.db.models import ProtectedError
-from threadlocals.threadlocals import get_current_request
+from xmiddleware.threadlocal import get_current_request
 from django.db.models import Sum, Max, Min, Avg,Count
 from django.db.models import Q
 

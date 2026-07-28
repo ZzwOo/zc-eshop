@@ -10,11 +10,11 @@
 				</picker>
 				<view :style='{"margin":"0 12rpx","flex":"1","position":"relative"}' v-if="queryIndex==0" class="search-form round">
 					<text class="icon iconfont icon-fangdajing07" :style='{"color":"rgb(153, 153, 153)","left":"0px","textAlign":"center","width":"80rpx","fontSize":"40rpx","lineHeight":"80rpx","position":"absolute","right":"0px"}'></text>
-					<input :style='{"border":"2rpx solid #fafafa","padding":"12rpx 20rpx 12rpx 80rpx","color":"#333","borderRadius":"40rpx","background":"#fff","width":"100%","lineHeight":"56rpx","fontSize":"28rpx","height":"80rpx"}' v-model="searchForm.tushumingcheng" type="text" placeholder="图书名称" ></input>
+					<input :style='{"border":"2rpx solid #fafafa","padding":"12rpx 20rpx 12rpx 80rpx","color":"#333","borderRadius":"40rpx","background":"#fff","width":"100%","lineHeight":"56rpx","fontSize":"28rpx","height":"80rpx"}' v-model="searchForm.shangpinmingcheng" type="text" placeholder="商品名称" ></input>
 				</view>
 				<view :style='{"margin":"0 12rpx","flex":"1","position":"relative"}' v-if="queryIndex==1" class="search-form round">
 					<text class="icon iconfont icon-fangdajing07" :style='{"color":"rgb(153, 153, 153)","left":"0px","textAlign":"center","width":"80rpx","fontSize":"40rpx","lineHeight":"80rpx","position":"absolute","right":"0px"}'></text>
-					<input :style='{"border":"2rpx solid #fafafa","padding":"12rpx 20rpx 12rpx 80rpx","color":"#333","borderRadius":"40rpx","background":"#fff","width":"100%","lineHeight":"56rpx","fontSize":"28rpx","height":"80rpx"}' v-model="searchForm.tushufenlei" type="text" placeholder="图书分类" ></input>
+					<input :style='{"border":"2rpx solid #fafafa","padding":"12rpx 20rpx 12rpx 80rpx","color":"#333","borderRadius":"40rpx","background":"#fff","width":"100%","lineHeight":"56rpx","fontSize":"28rpx","height":"80rpx"}' v-model="searchForm.shangpinfenlei" type="text" placeholder="商品分类" ></input>
 				</view>
 				<button :style='{"border":"0","padding":"0px","margin":"0","color":"#fff","borderRadius":"40rpx","background":"#d4cf5d","width":"136rpx","lineHeight":"80rpx","fontSize":"28rpx","height":"80rpx"}' @tap="search" class="cu-btn shadow-blur round">搜索</button>
 			</view>
@@ -35,11 +35,11 @@
 			<!-- 样式2 -->
 			<view class="list" :style='{"width":"100%","padding":"24rpx","margin":"0","background":"#DFD8CC","height":"auto"}'>
 				<view @tap="onDetailTap(product)" class="listm flex flex-between" :style='{"boxShadow":"0 2rpx 4rpx rgba(0,0,0,.3)","padding":"20rpx","margin":"0 0 20rpx","borderRadius":"20rpx","flexWrap":"wrap","background":"#FFFFFF","display":"flex","width":"100%","height":"auto"}' v-for="(product,index) in list" :key="index">
-					<image :style='{"width":"260rpx","objectFit":"cover","borderRadius":"10rpx","display":"block","height":"200rpx"}' mode="aspectFill" class="listmpic" v-if="preHttp(product.tushufengmian)" :src="product.tushufengmian.split(',')[0]"></image>
-					<image :style='{"width":"260rpx","objectFit":"cover","borderRadius":"10rpx","display":"block","height":"200rpx"}' mode="aspectFill" class="listmpic" v-else :src="product.tushufengmian?baseUrl+product.tushufengmian.split(',')[0]:''"></image>
+					<image :style='{"width":"260rpx","objectFit":"cover","borderRadius":"10rpx","display":"block","height":"200rpx"}' mode="aspectFill" class="listmpic" v-if="preHttp(product.tupian)" :src="product.tupian.split(',')[0]"></image>
+					<image :style='{"width":"260rpx","objectFit":"cover","borderRadius":"10rpx","display":"block","height":"200rpx"}' mode="aspectFill" class="listmpic" v-else :src="product.tupian?baseUrl+product.tupian.split(',')[0]:''"></image>
 
 					<view class="listmr" :style='{"width":"calc(100% - 260rpx)","padding":"0","margin":"0","flexWrap":"wrap","display":"flex","height":"auto"}'>
-						<view class="col3 f30 elip mb15" :style='{"width":"100%","padding":"0 20rpx","margin":"0","lineHeight":"48rpx","fontSize":"28rpx","color":"#000000"}'>{{product.tushumingcheng}}</view>
+						<view class="col3 f30 elip mb15" :style='{"width":"100%","padding":"0 20rpx","margin":"0","lineHeight":"48rpx","fontSize":"28rpx","color":"#000000"}'>{{product.shangpinmingcheng}}</view>
 						<view :style='{"padding":"0 20rpx","order":"1"}'>
 							<text class="icon iconfont icon-shijian21" :style='{"margin":"0 4rpx 0 0","lineHeight":"1.5","fontSize":"24rpx","color":"#666"}'></text>
 							<text :style='{"color":"#666","lineHeight":"1.5","fontSize":"24rpx"}'>{{product.addtime}}</text>
@@ -90,10 +90,10 @@
 				btnColor: ['#409eff','#67c23a','#909399','#e6a23c','#f56c6c','#356c6c','#351c6c','#f093a9','#a7c23a','#104eff','#10441f','#a21233','#503319'],
 				queryList:[
 					{
-						queryName:"图书名称",
+						queryName:"商品名称",
 					},
 					{
-						queryName:"图书分类",
+						queryName:"商品分类",
 					},
 				],
 				queryIndex: 0,
@@ -213,8 +213,8 @@
 			//查询条件切换
 			queryChange(e) {
 				this.queryIndex=e.detail.value;
-				this.searchForm.tushumingcheng="";
-				this.searchForm.tushufenlei="";
+				this.searchForm.shangpinmingcheng="";
+				this.searchForm.shangpinfenlei="";
 			},
 			//类别搜索
 			// mescroll组件初始化的回调,可获取到mescroll对象
@@ -236,11 +236,11 @@
 				params['sort'] = this.listSort;
 				params['order'] = this.listOrder;
 
-				if(this.searchForm.tushumingcheng){
-					params['tushumingcheng'] = '%' + this.searchForm.tushumingcheng + '%'
+				if(this.searchForm.shangpinmingcheng){
+					params['shangpinmingcheng'] = '%' + this.searchForm.shangpinmingcheng + '%'
 				}
-				if(this.searchForm.tushufenlei){
-					params['tushufenlei'] = '%' + this.searchForm.tushufenlei + '%'
+				if(this.searchForm.shangpinfenlei){
+					params['shangpinfenlei'] = '%' + this.searchForm.shangpinfenlei + '%'
 				}
 
 
@@ -307,11 +307,11 @@
 				searchForm['sort'] = this.listSort;
 				searchForm['order'] = this.listOrder;
 
-				if(this.searchForm.tushumingcheng){
-					searchForm['tushumingcheng'] = '%' + this.searchForm.tushumingcheng + '%'
+				if(this.searchForm.shangpinmingcheng){
+					searchForm['shangpinmingcheng'] = '%' + this.searchForm.shangpinmingcheng + '%'
 				}
-				if(this.searchForm.tushufenlei){
-					searchForm['tushufenlei'] = '%' + this.searchForm.tushufenlei + '%'
+				if(this.searchForm.shangpinfenlei){
+					searchForm['shangpinfenlei'] = '%' + this.searchForm.shangpinfenlei + '%'
 				}
                 let res = {};
                 if(this.userid) {

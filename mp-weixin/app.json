@@ -20,18 +20,12 @@
     "pages/shangjia/list",
     "pages/shangjia/add-or-update",
     "pages/shangjia/detail",
-    "pages/tushufenlei/list",
-    "pages/tushufenlei/add-or-update",
-    "pages/tushufenlei/detail",
-    "pages/tushuxinxi/list",
-    "pages/tushuxinxi/add-or-update",
-    "pages/tushuxinxi/detail",
-    "pages/ziyuanfenlei/list",
-    "pages/ziyuanfenlei/add-or-update",
-    "pages/ziyuanfenlei/detail",
-    "pages/ziyuanfenxiang/list",
-    "pages/ziyuanfenxiang/add-or-update",
-    "pages/ziyuanfenxiang/detail",
+    "pages/shangpinfenlei/list",
+    "pages/shangpinfenlei/add-or-update",
+    "pages/shangpinfenlei/detail",
+    "pages/shangpinxinxi/list",
+    "pages/shangpinxinxi/add-or-update",
+    "pages/shangpinxinxi/detail",
     "pages/qiugouxinxi/list",
     "pages/qiugouxinxi/add-or-update",
     "pages/qiugouxinxi/detail",
@@ -53,9 +47,9 @@
     "pages/smsregistercode/list",
     "pages/smsregistercode/add-or-update",
     "pages/smsregistercode/detail",
-    "pages/discusstushuxinxi/list",
-    "pages/discusstushuxinxi/add-or-update",
-    "pages/discusstushuxinxi/detail",
+    "pages/discussshangpinxinxi/list",
+    "pages/discussshangpinxinxi/add-or-update",
+    "pages/discussshangpinxinxi/detail",
     "pages/discussqiugouxinxi/list",
     "pages/discussqiugouxinxi/add-or-update",
     "pages/discussqiugouxinxi/detail",
@@ -64,7 +58,7 @@
   "subPackages": [],
   "window": {
     "navigationBarTextStyle": "black",
-    "navigationBarTitleText": "基于微信程序的校园二手图书交易系统",
+    "navigationBarTitleText": "转厝商城",
     "navigationBarBackgroundColor": "#F8F8F8",
     "backgroundColor": "#F8F8F8"
   },
@@ -81,16 +75,10 @@
         "text": "首页"
       },
       {
-        "pagePath": "pages/tushuxinxi/list",
+        "pagePath": "pages/shangpinxinxi/list",
         "iconPath": "/static/tabs/icon1.png",
         "selectedIconPath": "/static/tabs/icon1_act.png",
-        "text": "图书信息"
-      },
-      {
-        "pagePath": "pages/ziyuanfenxiang/list",
-        "iconPath": "/static/tabs/icon2.png",
-        "selectedIconPath": "/static/tabs/icon2_act.png",
-        "text": "资源分享"
+        "text": "商品信息"
       },
       {
         "pagePath": "pages/shop-cart/shop-cart",

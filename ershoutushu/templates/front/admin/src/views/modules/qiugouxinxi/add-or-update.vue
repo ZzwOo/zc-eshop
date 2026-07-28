@@ -15,39 +15,39 @@
 				<el-form-item :style='{"width":"48%","margin":"0 0 30px 0","fontSize":"inherit","color":"inherit"}' class="input" v-else-if="ruleForm.qiugoubianhao" label="求购编号" prop="qiugoubianhao">
 					<el-input v-model="ruleForm.qiugoubianhao" placeholder="求购编号" readonly></el-input>
 				</el-form-item>
-				<el-form-item :style='{"width":"48%","margin":"0 0 30px 0","fontSize":"inherit","color":"inherit"}' class="input" v-if="type!='info'"  label="图书名称" prop="tushumingcheng">
-					<el-input  v-model="ruleForm.tushumingcheng" placeholder="图书名称" clearable  :readonly="ro.tushumingcheng"></el-input>
+				<el-form-item :style='{"width":"48%","margin":"0 0 30px 0","fontSize":"inherit","color":"inherit"}' class="input" v-if="type!='info'"  label="商品名称" prop="shangpinmingcheng">
+					<el-input  v-model="ruleForm.shangpinmingcheng" placeholder="商品名称" clearable  :readonly="ro.shangpinmingcheng"></el-input>
 				</el-form-item>
-				<el-form-item :style='{"width":"48%","margin":"0 0 30px 0","fontSize":"inherit","color":"inherit"}' v-else class="input" label="图书名称" prop="tushumingcheng">
-					<el-input v-model="ruleForm.tushumingcheng" placeholder="图书名称" readonly></el-input>
+				<el-form-item :style='{"width":"48%","margin":"0 0 30px 0","fontSize":"inherit","color":"inherit"}' v-else class="input" label="商品名称" prop="shangpinmingcheng">
+					<el-input v-model="ruleForm.shangpinmingcheng" placeholder="商品名称" readonly></el-input>
 				</el-form-item>
-				<el-form-item :style='{"width":"48%","margin":"0 0 30px 0","fontSize":"inherit","color":"inherit"}' class="select" v-if="type!='info'"  label="图书分类" prop="tushufenlei">
-					<el-select :disabled="ro.tushufenlei" v-model="ruleForm.tushufenlei" placeholder="请选择图书分类" >
+				<el-form-item :style='{"width":"48%","margin":"0 0 30px 0","fontSize":"inherit","color":"inherit"}' class="select" v-if="type!='info'"  label="商品分类" prop="shangpinfenlei">
+					<el-select :disabled="ro.shangpinfenlei" v-model="ruleForm.shangpinfenlei" placeholder="请选择商品分类" >
 						<el-option
-							v-for="(item,index) in tushufenleiOptions"
+							v-for="(item,index) in shangpinfenleiOptions"
 							v-bind:key="index"
 							:label="item"
 							:value="item">
 						</el-option>
 					</el-select>
 				</el-form-item>
-				<el-form-item :style='{"width":"48%","margin":"0 0 30px 0","fontSize":"inherit","color":"inherit"}' v-else class="input" label="图书分类" prop="tushufenlei">
-					<el-input v-model="ruleForm.tushufenlei"
-						placeholder="图书分类" readonly></el-input>
+				<el-form-item :style='{"width":"48%","margin":"0 0 30px 0","fontSize":"inherit","color":"inherit"}' v-else class="input" label="商品分类" prop="shangpinfenlei">
+					<el-input v-model="ruleForm.shangpinfenlei"
+						placeholder="商品分类" readonly></el-input>
 				</el-form-item>
-				<el-form-item :style='{"width":"48%","margin":"0 0 30px 0","fontSize":"inherit","color":"inherit"}' class="upload" v-if="type!='info' && !ro.tushufengmian" label="图书封面" prop="tushufengmian">
+				<el-form-item :style='{"width":"48%","margin":"0 0 30px 0","fontSize":"inherit","color":"inherit"}' class="upload" v-if="type!='info' && !ro.tupian" label="图片" prop="tupian">
 					<file-upload
-						tip="点击上传图书封面"
+						tip="点击上传图片"
 						action="file/upload"
 						:limit="3"
 						:multiple="true"
-						:fileUrls="ruleForm.tushufengmian?ruleForm.tushufengmian:''"
-						@change="tushufengmianUploadChange"
+						:fileUrls="ruleForm.tupian?ruleForm.tupian:''"
+						@change="tupianUploadChange"
 					></file-upload>
 				</el-form-item>
-				<el-form-item :style='{"width":"48%","margin":"0 0 30px 0","fontSize":"inherit","color":"inherit"}' class="upload" v-else-if="ruleForm.tushufengmian" label="图书封面" prop="tushufengmian">
-					<img v-if="ruleForm.tushufengmian.substring(0,4)=='http'" class="upload-img" style="margin-right:20px;" v-bind:key="index" :src="ruleForm.tushufengmian.split(',')[0]" width="100" height="100">
-					<img v-else class="upload-img" style="margin-right:20px;" v-bind:key="index" v-for="(item,index) in ruleForm.tushufengmian.split(',')" :src="$base.url+item" width="100" height="100">
+				<el-form-item :style='{"width":"48%","margin":"0 0 30px 0","fontSize":"inherit","color":"inherit"}' class="upload" v-else-if="ruleForm.tupian" label="图片" prop="tupian">
+					<img v-if="ruleForm.tupian.substring(0,4)=='http'" class="upload-img" style="margin-right:20px;" v-bind:key="index" :src="ruleForm.tupian.split(',')[0]" width="100" height="100">
+					<img v-else class="upload-img" style="margin-right:20px;" v-bind:key="index" v-for="(item,index) in ruleForm.tupian.split(',')" :src="$base.url+item" width="100" height="100">
 				</el-form-item>
 				<el-form-item :style='{"width":"48%","margin":"0 0 30px 0","fontSize":"inherit","color":"inherit"}' class="input" v-if="type!='info'"  label="求购价格" prop="qiugoujiage">
 					<el-input type="number" v-model.number="ruleForm.qiugoujiage" placeholder="求购价格" clearable  :readonly="ro.qiugoujiage"></el-input>
@@ -193,9 +193,9 @@ export default {
 			
 			ro:{
 				qiugoubianhao : false,
-				tushumingcheng : false,
-				tushufenlei : false,
-				tushufengmian : false,
+				shangpinmingcheng : false,
+				shangpinfenlei : false,
+				tupian : false,
 				qiugoujiage : false,
 				qiugoushuliang : false,
 				qiugoushijian : false,
@@ -208,9 +208,9 @@ export default {
 			
 			ruleForm: {
 				qiugoubianhao: this.getUUID(),
-				tushumingcheng: '',
-				tushufenlei: '',
-				tushufengmian: '',
+				shangpinmingcheng: '',
+				shangpinfenlei: '',
+				tupian: '',
 				qiugoujiage: '',
 				qiugoushuliang: '',
 				qiugoushijian: '',
@@ -219,17 +219,17 @@ export default {
 				qiugouxiangqing: '',
 			},
 		
-			tushufenleiOptions: [],
+			shangpinfenleiOptions: [],
 
 			
 			rules: {
 				qiugoubianhao: [
 				],
-				tushumingcheng: [
+				shangpinmingcheng: [
 				],
-				tushufenlei: [
+				shangpinfenlei: [
 				],
-				tushufengmian: [
+				tupian: [
 				],
 				qiugoujiage: [
 					{ validator: validateNumber, trigger: 'blur' },
@@ -287,19 +287,19 @@ export default {
 							this.ro.qiugoubianhao = true;
 							continue;
 						}
-						if(o=='tushumingcheng'){
-							this.ruleForm.tushumingcheng = obj[o];
-							this.ro.tushumingcheng = true;
+						if(o=='shangpinmingcheng'){
+							this.ruleForm.shangpinmingcheng = obj[o];
+							this.ro.shangpinmingcheng = true;
 							continue;
 						}
-						if(o=='tushufenlei'){
-							this.ruleForm.tushufenlei = obj[o];
-							this.ro.tushufenlei = true;
+						if(o=='shangpinfenlei'){
+							this.ruleForm.shangpinfenlei = obj[o];
+							this.ro.shangpinfenlei = true;
 							continue;
 						}
-						if(o=='tushufengmian'){
-							this.ruleForm.tushufengmian = obj[o];
-							this.ro.tushufengmian = true;
+						if(o=='tupian'){
+							this.ruleForm.tupian = obj[o];
+							this.ro.tupian = true;
 							continue;
 						}
 						if(o=='qiugoujiage'){
@@ -375,11 +375,11 @@ export default {
 			});
 			
             this.$http({
-				url: `option/tushufenlei/tushufenlei`,
+				url: `option/shangpinfenlei/shangpinfenlei`,
 				method: "get"
             }).then(({ data }) => {
 				if (data && data.code === 0) {
-					this.tushufenleiOptions = data.data;
+					this.shangpinfenleiOptions = data.data;
 				} else {
 					this.$message.error(data.msg);
 				}
@@ -414,8 +414,8 @@ export default {
 
 
 
-	if(this.ruleForm.tushufengmian!=null) {
-		this.ruleForm.tushufengmian = this.ruleForm.tushufengmian.replace(new RegExp(this.$base.url,"g"),"");
+	if(this.ruleForm.tupian!=null) {
+		this.ruleForm.tupian = this.ruleForm.tupian.replace(new RegExp(this.$base.url,"g"),"");
 	}
 
 
@@ -544,8 +544,8 @@ var objcross = this.$storage.getObj('crossObj');
       this.parent.qiugouxinxiCrossAddOrUpdateFlag = false;
       this.parent.contentStyleChange();
     },
-    tushufengmianUploadChange(fileUrls) {
-	    this.ruleForm.tushufengmian = fileUrls;
+    tupianUploadChange(fileUrls) {
+	    this.ruleForm.tupian = fileUrls;
     },
   }
 };
@@ -564,7 +564,7 @@ var objcross = this.$storage.getObj('crossObj');
 		width: auto;
 	}
 	
-	.add-update-preview .el-form-item /deep/ .el-form-item__label {
+	.add-update-preview .el-form-item  ::v-deep  .el-form-item__label {
 	  	  padding: 0 10px 0 0;
 	  	  color: #999;
 	  	  font-weight: 500;
@@ -575,11 +575,11 @@ var objcross = this.$storage.getObj('crossObj');
 	  	  text-align: right;
 	  	}
 	
-	.add-update-preview .el-form-item /deep/ .el-form-item__content {
+	.add-update-preview .el-form-item  ::v-deep  .el-form-item__content {
 	  margin-left: 160px;
 	}
 	
-	.add-update-preview .el-input /deep/ .el-input__inner {
+	.add-update-preview .el-input  ::v-deep  .el-input__inner {
 	  	  border: 2px solid #c8c8c8;
 	  	  border-radius: 0px;
 	  	  padding: 0 12px;
@@ -593,7 +593,7 @@ var objcross = this.$storage.getObj('crossObj');
 	  	  height: 36px;
 	  	}
 	
-	.add-update-preview .el-select /deep/ .el-input__inner {
+	.add-update-preview .el-select  ::v-deep  .el-input__inner {
 	  	  border: 2px solid #c8c8c8;
 	  	  border-radius: 0px;
 	  	  padding: 0 10px;
@@ -607,7 +607,7 @@ var objcross = this.$storage.getObj('crossObj');
 	  	  height: 36px;
 	  	}
 	
-	.add-update-preview .el-date-editor /deep/ .el-input__inner {
+	.add-update-preview .el-date-editor  ::v-deep  .el-input__inner {
 	  	  border: 2px solid #c8c8c8;
 	  	  border-radius: 0px;
 	  	  padding: 0 10px 0 30px;
@@ -621,7 +621,7 @@ var objcross = this.$storage.getObj('crossObj');
 	  	  height: 36px;
 	  	}
 	
-	.add-update-preview /deep/ .el-upload--picture-card {
+	.add-update-preview  ::v-deep  .el-upload--picture-card {
 		background: transparent;
 		border: 0;
 		border-radius: 0;
@@ -631,7 +631,7 @@ var objcross = this.$storage.getObj('crossObj');
 		vertical-align: middle;
 	}
 	
-	.add-update-preview /deep/ .upload .upload-img {
+	.add-update-preview  ::v-deep  .upload .upload-img {
 	  	  border: 2px solid #c8c8c8;
 	  	  cursor: pointer;
 	  	  border-radius: 0px;
@@ -646,7 +646,7 @@ var objcross = this.$storage.getObj('crossObj');
 	  	  height: 80px;
 	  	}
 	
-	.add-update-preview /deep/ .el-upload-list .el-upload-list__item {
+	.add-update-preview  ::v-deep  .el-upload-list .el-upload-list__item {
 	  	  border: 2px solid #c8c8c8;
 	  	  cursor: pointer;
 	  	  border-radius: 0px;
@@ -661,7 +661,7 @@ var objcross = this.$storage.getObj('crossObj');
 	  	  height: 80px;
 	  	}
 	
-	.add-update-preview /deep/ .el-upload .el-icon-plus {
+	.add-update-preview  ::v-deep  .el-upload .el-icon-plus {
 	  	  border: 2px solid #c8c8c8;
 	  	  cursor: pointer;
 	  	  border-radius: 0px;
@@ -676,7 +676,7 @@ var objcross = this.$storage.getObj('crossObj');
 	  	  height: 80px;
 	  	}
 	
-	.add-update-preview .el-textarea /deep/ .el-textarea__inner {
+	.add-update-preview .el-textarea  ::v-deep  .el-textarea__inner {
 	  	  border: 2px solid #c8c8c8;
 	  	  border-radius: 0px;
 	  	  padding: 12px;

@@ -14,8 +14,8 @@
 												            <view :style='{"padding":"20rpx 30rpx","margin":"-40rpx 0 0 0","overflow":"hidden","borderRadius":"40rpx 40rpx 0 0","flexWrap":"wrap","background":"#fff","display":"flex","width":"100%","height":"auto","zIndex":"1111"}' class="detail-content">
 
 				<view :style='{"margin":"0 0 24rpx 0","borderColor":"#D8D8D8","borderWidth":"0 0 2rpx 0","display":"flex","width":"100%","borderStyle":"solid","height":"auto"}' class="detail-list-item title">
-					<view :style='{"width":"auto","padding":"0 20rpx 0 0","lineHeight":"80rpx","fontSize":"28rpx","color":"#333","textAlign":"right"}' class="lable">图书名称：</view>
-					<view :style='{"padding":"0px","margin":"0px","lineHeight":"80rpx","fontSize":"28rpx","color":"rgb(0, 0, 0)"}' class="text">{{detail.tushumingcheng}}</view>
+					<view :style='{"width":"auto","padding":"0 20rpx 0 0","lineHeight":"80rpx","fontSize":"28rpx","color":"#333","textAlign":"right"}' class="lable">商品名称：</view>
+					<view :style='{"padding":"0px","margin":"0px","lineHeight":"80rpx","fontSize":"28rpx","color":"rgb(0, 0, 0)"}' class="text">{{detail.shangpinmingcheng}}</view>
 				</view>
 
 				<view class="detail-list-item" :style='{"margin":"0 0 24rpx 0","borderColor":"#D8D8D8","borderWidth":"0 0 2rpx 0","display":"flex","width":"100%","borderStyle":"solid","height":"auto"}'>
@@ -23,8 +23,8 @@
 					<view  class="text" :style='{"padding":"0px","margin":"0px","lineHeight":"80rpx","fontSize":"28rpx","color":"rgb(0, 0, 0)"}'>{{detail.qiugoubianhao}}</view>
 				</view>
 				<view class="detail-list-item" :style='{"margin":"0 0 24rpx 0","borderColor":"#D8D8D8","borderWidth":"0 0 2rpx 0","display":"flex","width":"100%","borderStyle":"solid","height":"auto"}'>
-					<view class="lable" :style='{"width":"auto","padding":"0 20rpx 0 0","lineHeight":"80rpx","fontSize":"28rpx","color":"#333","textAlign":"right"}'>图书分类：</view>
-					<view  class="text" :style='{"padding":"0px","margin":"0px","lineHeight":"80rpx","fontSize":"28rpx","color":"rgb(0, 0, 0)"}'>{{detail.tushufenlei}}</view>
+					<view class="lable" :style='{"width":"auto","padding":"0 20rpx 0 0","lineHeight":"80rpx","fontSize":"28rpx","color":"#333","textAlign":"right"}'>商品分类：</view>
+					<view  class="text" :style='{"padding":"0px","margin":"0px","lineHeight":"80rpx","fontSize":"28rpx","color":"rgb(0, 0, 0)"}'>{{detail.shangpinfenlei}}</view>
 				</view>
 				<view class="detail-list-item" :style='{"margin":"0 0 24rpx 0","borderColor":"#D8D8D8","borderWidth":"0 0 2rpx 0","display":"flex","width":"100%","borderStyle":"solid","height":"auto"}'>
 					<view class="lable" :style='{"width":"auto","padding":"0 20rpx 0 0","lineHeight":"80rpx","fontSize":"28rpx","color":"#333","textAlign":"right"}'>求购价格：</view>
@@ -178,7 +178,7 @@
 				uni.removeStorageSync('crossCleanType')
                 res = await this.$api.info('qiugouxinxi', this.id);
                 this.detail = res.data;
-				this.title = this.detail.tushumingcheng
+				this.title = this.detail.shangpinmingcheng
             }
 		},
 		destroyed: function() {
@@ -227,9 +227,9 @@
 				let res = await this.$api.info('qiugouxinxi', this.id);
 				this.detail = res.data;
 
-				this.title = this.detail.tushumingcheng
+				this.title = this.detail.shangpinmingcheng
 				// 轮播图片
-				this.swiperList = this.detail.tushufengmian ? this.detail.tushufengmian.split(",") : [];
+				this.swiperList = this.detail.tupian ? this.detail.tupian.split(",") : [];
 				
 
 				//修改富文本的图片样式

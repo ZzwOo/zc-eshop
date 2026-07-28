@@ -151,12 +151,15 @@ class BaiDuBce(object):
 
 
 if __name__=='__main__':
-    client_id = 'x20xOjtOsAtbQhm2WBuifuQw'  # ak
-    client_secret = 'O7yMp2dmOnCtQtBokUt1gN6hgFCcLLcp'  # sk
+    client_id = os.environ.get('BAIDU_CLIENT_ID', '')  # ak
+    client_secret = os.environ.get('BAIDU_CLIENT_SECRET', '')  # sk
 
     # 本地图片地址，根据自己的图片进行修改
     image1 = 'nude1.jpg'
     image2 = 'nude2.jpg'
 
     bdb=BaiDuBce()
-    bdb.bd_check2pic(client_id, client_secret, image1, image2)
+    if client_id and client_secret:
+        bdb.bd_check2pic(client_id, client_secret, image1, image2)
+    else:
+        print("请设置 BAIDU_CLIENT_ID 和 BAIDU_CLIENT_SECRET 环境变量")

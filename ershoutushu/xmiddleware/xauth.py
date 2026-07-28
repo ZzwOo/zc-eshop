@@ -1,7 +1,6 @@
 #coding:utf-8
 __author__ = "ila"
 
-from django.utils.deprecation import MiddlewareMixin
 from django.http import JsonResponse
 from django.apps import apps
 
@@ -10,8 +9,11 @@ from util.codes import *
 from dj2.settings import dbName as schemaName
 
 
-class Xauth(MiddlewareMixin):
-    def process_request(self,request):
+class XauthMiddleware:
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
         fullPath = request.get_full_path()
         print("fullPath===============>", fullPath)
 
@@ -19,10 +21,8 @@ class Xauth(MiddlewareMixin):
         # print("token=============>",token)
         # request.session['token']=token
 
-
         if request.method == 'GET':
-
-            filterList=[
+            filterList = [
                 "/index",
                 "/favicon.ico",
                 "/login",
@@ -57,8 +57,8 @@ class Xauth(MiddlewareMixin):
                 "/admin",
                 "/xadmin",
                 "/file/download",
-                 "/{}/remind/".format(schemaName),
-                  "/{}/option/".format(schemaName),
+                "/{}/remind/".format(schemaName),
+                "/{}/option/".format(schemaName),
                 "resetPass",
                 "updateBrowseDuration",
             ]
@@ -66,28 +66,28 @@ class Xauth(MiddlewareMixin):
             allModels = apps.get_app_config('main').get_models()
             for m in allModels:
                 try:
-                    foreEndList=m.__foreEndList__
-                except:
-                    foreEndList=None
-                if  foreEndList is not None and foreEndList != "前要登":
+                    foreEndList = m.__foreEndList__
+                except Exception:
+                    foreEndList = None
+                if foreEndList is not None and foreEndList != "前要登":
                     filterList.append("/{}/sendemail".format(m.__tablename__))
                     filterList.append("/{}/list".format(m.__tablename__))
 
             auth = True
 
-            if fullPath=='/':
+            if fullPath == '/':
                 pass
             else:
                 for i in filterList:
                     if i in fullPath:
-                        auth=False
-                if auth==True:
+                        auth = False
+                if auth is True:
                     result = Auth.identify(Auth, request)
-
                     if result.get('code') != normal_code:
                         pass
-                        #print('jwt auth success')
-                        #return JsonResponse(result)
+                        # print('jwt auth success')
+                        # return JsonResponse(result)
+
         elif request.method == 'POST':
             post_list = [
                 '/{}/defaultuser/register'.format(schemaName),
@@ -101,7 +101,9 @@ class Xauth(MiddlewareMixin):
             ]  # 免认证list
             if fullPath not in post_list and "register" not in fullPath and "login" not in fullPath and "faceLogin" not in fullPath and "update" not in fullPath and "upload" not in fullPath:  # 注册时不检测token。
                 result = Auth.identify(Auth, request)
-
                 if result.get('code') != normal_code:
                     print('jwt auth fail')
                     return JsonResponse(result)
+
+        response = self.get_response(request)
+        return response

@@ -4,7 +4,10 @@ __author__ = 'ila'
 import os
 
 import pymysql
-from mrjob.job import MRJob
+try:
+    from mrjob.job import MRJob
+except ImportError:
+    MRJob = None
 from util.hdfs_func import upload_file_to_hdfs
 
 class MySQLMapReduce(MRJob):
@@ -53,6 +56,9 @@ def query(host: str, port: int, user: str, passwd: str, database: str, table: st
             f.write(f"{col},{data}\n")
 
 def run_mapreduce_work(host: str, port: int, user: str, passwd: str, database: str, table: str, col: str, statement: str):
+    if MRJob is None:
+        print("run_mapreduce_work error : mrjob 依赖未安装")
+        return
     query(host,
           port,
           user,

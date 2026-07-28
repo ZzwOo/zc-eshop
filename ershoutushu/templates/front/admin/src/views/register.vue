@@ -2,7 +2,7 @@
 	<div>
 		<div class="container" :style='{"minHeight":"100vh","border":"0px solid #ffc054","alignItems":"center","background":"url(https://p5.itc.cn/images01/20201206/6a8bb5697e99465c96a3560799c5dcd2.jpeg)","display":"flex","width":"100%","backgroundSize":"100% 100%","backgroundPosition":"center bottom","backgroundRepeat":"no-repeat","justifyContent":"flex-end"}'>
 			<el-form v-if="pageFlag=='register'" :style='{"border":"0px solid #f6f6f6","minHeight":"calc(100vh - 60px)","padding":"20px 60px 20px 120px","margin":"0","borderRadius":"0px","textAlign":"center","background":"#fff","width":"35vw","height":"auto"}' ref="rgsForm" class="rgs-form" :model="rgsForm" :rules="rules">
-				<div v-if="true" :style='{"padding":"0px","margin":"0px auto 20px","borderColor":"#eee","color":"#1e3c4f","textAlign":"center","display":"inline-block","background":"#fff","borderWidth":"0px","width":"100%","lineHeight":"40px","fontSize":"24px","borderStyle":"solid","fontWeight":"600"}' class="title">基于微信程序的校园二手图书交易系统注册</div>
+				<div v-if="true" :style='{"padding":"0px","margin":"0px auto 20px","borderColor":"#eee","color":"#1e3c4f","textAlign":"center","display":"inline-block","background":"#fff","borderWidth":"0px","width":"100%","lineHeight":"40px","fontSize":"24px","borderStyle":"solid","fontWeight":"600"}' class="title">基于微信程序的校园二手商品交易系统注册</div>
 				<el-form-item :style='{"padding":"0 0px","margin":"0 auto 15px","textAlign":"left","flexWrap":"wrap","display":"block","width":"100%","fontSize":"inherit","position":"relative","height":"auto"}' class="list-item" v-if="tableName=='yonghu'">
 					<div v-if="true" :style='{"padding":"0 10px","color":"#002355","textAlign":"right","left":"-120px","display":"inline-block","width":"120px","lineHeight":"40px","fontSize":"14px","position":"absolute","order":"2"}' class="lable" :class="changeRules('yonghuzhanghao')?'required':''">用户账号：</div>
 					<el-input  v-model="ruleForm.yonghuzhanghao"  autocomplete="off" placeholder="用户账号"  type="text"  />
@@ -334,7 +334,7 @@ export default {
 		  width: 100%;
 		}
 		
-		.rgs-form .el-input /deep/ .el-input__inner {
+		.rgs-form .el-input  ::v-deep  .el-input__inner {
 						border-radius: 0px;
 						padding: 0 10px;
 						box-shadow: 0 0 0px rgba(64, 158, 255, .3);
@@ -349,7 +349,7 @@ export default {
 						height: 40px;
 					}
 		
-		.rgs-form .el-select /deep/ .el-input__inner {
+		.rgs-form .el-select  ::v-deep  .el-input__inner {
 						border-radius: 0px;
 						padding: 0 10px;
 						box-shadow: 0 0 0px rgba(64, 158, 255, .3);
@@ -364,7 +364,7 @@ export default {
 						height: 40px;
 					}
 		
-		.rgs-form .el-date-editor /deep/ .el-input__inner {
+		.rgs-form .el-date-editor  ::v-deep  .el-input__inner {
 						border-radius: 0px;
 						padding: 0 10px 0 30px;
 						box-shadow: 0 0 0px rgba(64, 158, 255, .3);
@@ -378,7 +378,7 @@ export default {
 						height: 40px;
 					}
 		
-		.rgs-form .el-date-editor /deep/ .el-input__inner {
+		.rgs-form .el-date-editor  ::v-deep  .el-input__inner {
 						border-radius: 0px;
 						padding: 0 10px 0 30px;
 						box-shadow: 0 0 0px rgba(64, 158, 255, .3);
@@ -392,7 +392,7 @@ export default {
 						height: 40px;
 					}
 		
-		.rgs-form /deep/ .el-upload--picture-card {
+		.rgs-form  ::v-deep  .el-upload--picture-card {
 			background: transparent;
 			border: 0;
 			border-radius: 0;
@@ -402,7 +402,7 @@ export default {
 			vertical-align: middle;
 		}
 		
-		.rgs-form /deep/ .upload .upload-img {
+		.rgs-form  ::v-deep  .upload .upload-img {
 		  		  cursor: pointer;
 		  		  color: #a5a5a5;
 		  		  font-weight: 600;
@@ -418,7 +418,7 @@ export default {
 		  		  height: 60px;
 		  		}
 		
-		.rgs-form /deep/ .el-upload-list .el-upload-list__item {
+		.rgs-form  ::v-deep  .el-upload-list .el-upload-list__item {
 		  		  cursor: pointer;
 		  		  color: #a5a5a5;
 		  		  font-weight: 600;
@@ -434,7 +434,7 @@ export default {
 		  		  height: 60px;
 		  		}
 		
-		.rgs-form /deep/ .el-upload .el-icon-plus {
+		.rgs-form  ::v-deep  .el-upload .el-icon-plus {
 		  		  cursor: pointer;
 		  		  color: #a5a5a5;
 		  		  font-weight: 600;

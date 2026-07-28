@@ -5,13 +5,13 @@
 			<el-form class="center-form-pv" :style='{"padding":"0px 0px 0","margin":"0px","overflow":"hidden","flexWrap":"wrap","background":"none","display":"flex","fontSize":"inherit"}' :inline="true" :model="searchForm">
 				<el-row :style='{"padding":"10px","margin":"0 0 10px","borderRadius":"0 0 8px 8px","textAlign":"right","background":"none","display":"block","width":"100%","fontSize":"inherit","order":"1"}' >
 					<div :style='{"margin":"0 10px 0 0","fontSize":"inherit","display":"inline-block"}'>
-						<label :style='{"margin":"0 10px 0 0","color":"inherit","display":"inline-block","lineHeight":"40px","fontSize":"inherit","fontWeight":"500","height":"40px"}' class="item-label">图书名称</label>
-						<el-input v-model="searchForm.tushumingcheng" placeholder="图书名称" @keydown.enter.native="search()" clearable></el-input>
+						<label :style='{"margin":"0 10px 0 0","color":"inherit","display":"inline-block","lineHeight":"40px","fontSize":"inherit","fontWeight":"500","height":"40px"}' class="item-label">商品名称</label>
+						<el-input v-model="searchForm.shangpinmingcheng" placeholder="商品名称" @keydown.enter.native="search()" clearable></el-input>
 					</div>
-					<div :style='{"margin":"0 10px 0 0","fontSize":"inherit","display":"inline-block"}' class="select" label="图书分类" prop="tushufenlei">
-						<label :style='{"margin":"0 10px 0 0","color":"inherit","display":"inline-block","lineHeight":"40px","fontSize":"inherit","fontWeight":"500","height":"40px"}' class="item-label">图书分类</label>
-						<el-select clearable v-model="searchForm.tushufenlei" placeholder="请选择图书分类" >
-							<el-option v-for="(item,index) in tushufenleiOptions" v-bind:key="index" :label="item" :value="item"></el-option>
+					<div :style='{"margin":"0 10px 0 0","fontSize":"inherit","display":"inline-block"}' class="select" label="商品分类" prop="shangpinfenlei">
+						<label :style='{"margin":"0 10px 0 0","color":"inherit","display":"inline-block","lineHeight":"40px","fontSize":"inherit","fontWeight":"500","height":"40px"}' class="item-label">商品分类</label>
+						<el-select clearable v-model="searchForm.shangpinfenlei" placeholder="请选择商品分类" >
+							<el-option v-for="(item,index) in shangpinfenleiOptions" v-bind:key="index" :label="item" :value="item"></el-option>
 						</el-select>
 					</div>
 					<el-button class="search" type="success" @click="search()">
@@ -54,24 +54,24 @@
 						</template>
 					</el-table-column>
 					<el-table-column :resizable='true' :sortable='true'  
-						prop="tushumingcheng"
-						label="图书名称">
+						prop="shangpinmingcheng"
+						label="商品名称">
 						<template slot-scope="scope">
-							{{scope.row.tushumingcheng}}
+							{{scope.row.shangpinmingcheng}}
 						</template>
 					</el-table-column>
 					<el-table-column :resizable='true' :sortable='true'  
-						prop="tushufenlei"
-						label="图书分类">
+						prop="shangpinfenlei"
+						label="商品分类">
 						<template slot-scope="scope">
-							{{scope.row.tushufenlei}}
+							{{scope.row.shangpinfenlei}}
 						</template>
 					</el-table-column>
-					<el-table-column :resizable='true' :sortable='true' prop="tushufengmian" width="200" label="图书封面">
+					<el-table-column :resizable='true' :sortable='true' prop="tupian" width="200" label="图片">
 						<template slot-scope="scope">
-							<div v-if="scope.row.tushufengmian">
-								<img v-if="scope.row.tushufengmian.substring(0,4)=='http'" :src="scope.row.tushufengmian.split(',')[0]" width="100" height="100">
-								<img v-else :src="$base.url+scope.row.tushufengmian.split(',')[0]" width="100" height="100">
+							<div v-if="scope.row.tupian">
+								<img v-if="scope.row.tupian.substring(0,4)=='http'" :src="scope.row.tupian.split(',')[0]" width="100" height="100">
+								<img v-else :src="$base.url+scope.row.tupian.split(',')[0]" width="100" height="100">
 							</div>
 							<div v-else>无图片</div>
 						</template>
@@ -176,7 +176,7 @@ import AddOrUpdate from "./add-or-update";
 	export default {
 		data() {
 			return {
-				tushufenleiOptions: [],
+				shangpinfenleiOptions: [],
 				searchForm: {
 					key: ""
 				},
@@ -243,11 +243,11 @@ import AddOrUpdate from "./add-or-update";
 
     init () {
           this.$http({
-            url: `option/tushufenlei/tushufenlei`,
+            url: `option/shangpinfenlei/shangpinfenlei`,
             method: "get"
           }).then(({ data }) => {
             if (data && data.code === 0) {
-              this.tushufenleiOptions = data.data;
+              this.shangpinfenleiOptions = data.data;
             } else {
               this.$message.error(data.msg);
             }
@@ -267,11 +267,11 @@ import AddOrUpdate from "./add-or-update";
         sort: 'id',
         order: 'desc',
       }
-           if(this.searchForm.tushumingcheng!='' && this.searchForm.tushumingcheng!=undefined){
-            params['tushumingcheng'] = '%' + this.searchForm.tushumingcheng + '%'
+           if(this.searchForm.shangpinmingcheng!='' && this.searchForm.shangpinmingcheng!=undefined){
+            params['shangpinmingcheng'] = '%' + this.searchForm.shangpinmingcheng + '%'
           }
-           if(this.searchForm.tushufenlei!='' && this.searchForm.tushufenlei!=undefined){
-            params['tushufenlei'] = this.searchForm.tushufenlei
+           if(this.searchForm.shangpinfenlei!='' && this.searchForm.shangpinfenlei!=undefined){
+            params['shangpinfenlei'] = this.searchForm.shangpinfenlei
           }
       this.$http({
         url: "qiugouxinxi/page",
@@ -449,7 +449,7 @@ import AddOrUpdate from "./add-or-update";
 	}
 	
 	// form
-	.center-form-pv .el-input /deep/ .el-input__inner {
+	.center-form-pv .el-input  ::v-deep  .el-input__inner {
 				border: 1px solid #d8d8d8;
 				border-radius: 30px;
 				padding: 0 12px;
@@ -460,7 +460,7 @@ import AddOrUpdate from "./add-or-update";
 				height: 38px;
 			}
 	
-	.center-form-pv .el-select /deep/ .el-input__inner {
+	.center-form-pv .el-select  ::v-deep  .el-input__inner {
 				border: 1px solid #d8d8d8;
 				border-radius: 30px;
 				padding: 0 10px;
@@ -471,7 +471,7 @@ import AddOrUpdate from "./add-or-update";
 				height: 38px;
 			}
 	
-	.center-form-pv .el-date-editor /deep/ .el-input__inner {
+	.center-form-pv .el-date-editor  ::v-deep  .el-input__inner {
 				border: 1px solid #d8d8d8;
 				border-radius: 30px;
 				padding: 0 10px 0 30px;
@@ -578,17 +578,17 @@ import AddOrUpdate from "./add-or-update";
 			}
 	
 	// table
-	.el-table /deep/ .el-table__header-wrapper thead {
+	.el-table  ::v-deep  .el-table__header-wrapper thead {
 				color: inherit;
 				background: #fff;
 				width: 100%;
 			}
 	
-	.el-table /deep/ .el-table__header-wrapper thead tr {
+	.el-table  ::v-deep  .el-table__header-wrapper thead tr {
 				background: none;
 			}
 	
-	.el-table /deep/ .el-table__header-wrapper thead tr th {
+	.el-table  ::v-deep  .el-table__header-wrapper thead tr th {
 				padding: 12px 0;
 				background: none;
 				border-color: #f0f1f5;
@@ -597,7 +597,7 @@ import AddOrUpdate from "./add-or-update";
 				text-align: left;
 			}
 
-	.el-table /deep/ .el-table__header-wrapper thead tr th .cell {
+	.el-table  ::v-deep  .el-table__header-wrapper thead tr th .cell {
 				padding: 0 10px;
 				word-wrap: normal;
 				word-break: break-all;
@@ -612,16 +612,16 @@ import AddOrUpdate from "./add-or-update";
 			}
 
 	
-	.el-table /deep/ .el-table__body-wrapper tbody {
+	.el-table  ::v-deep  .el-table__body-wrapper tbody {
 				padding: 0;
 				width: 100%;
 			}
 
-	.el-table /deep/ .el-table__body-wrapper tbody tr {
+	.el-table  ::v-deep  .el-table__body-wrapper tbody tr {
 				background: none;
 			}
 	
-	.el-table /deep/ .el-table__body-wrapper tbody tr td {
+	.el-table  ::v-deep  .el-table__body-wrapper tbody tr td {
 				padding: 2px 0;
 				color: inherit;
 				background: #f9f9f9;
@@ -633,7 +633,7 @@ import AddOrUpdate from "./add-or-update";
 			}
 	
 		
-	.el-table /deep/ .el-table__body-wrapper tbody tr:hover td {
+	.el-table  ::v-deep  .el-table__body-wrapper tbody tr:hover td {
 				padding: 2px 0;
 				color: #000;
 				background: #f9f9f9;
@@ -643,7 +643,7 @@ import AddOrUpdate from "./add-or-update";
 				text-align: left;
 			}
 	
-	.el-table /deep/ .el-table__body-wrapper tbody tr td {
+	.el-table  ::v-deep  .el-table__body-wrapper tbody tr td {
 				padding: 2px 0;
 				color: inherit;
 				background: #f9f9f9;
@@ -654,7 +654,7 @@ import AddOrUpdate from "./add-or-update";
 				text-align: left;
 			}
 
-	.el-table /deep/ .el-table__body-wrapper tbody tr td .cell {
+	.el-table  ::v-deep  .el-table__body-wrapper tbody tr td .cell {
 				padding: 0 10px;
 				overflow: hidden;
 				color: inherit;
@@ -664,7 +664,7 @@ import AddOrUpdate from "./add-or-update";
 				text-overflow: ellipsis;
 			}
 	
-	.el-table /deep/ .el-table__body-wrapper tbody tr td .view {
+	.el-table  ::v-deep  .el-table__body-wrapper tbody tr td .view {
 				border: 0px solid rgba(126, 96, 16, .2);
 				cursor: pointer;
 				border-radius: 0px;
@@ -678,18 +678,18 @@ import AddOrUpdate from "./add-or-update";
 				height: 32px;
 			}
 	
-	.el-table /deep/ .el-table__body-wrapper tbody tr td .view:hover {
+	.el-table  ::v-deep  .el-table__body-wrapper tbody tr td .view:hover {
 				transform: scale(1.3);
 				opacity: 0.8;
 			}
 	
-	.el-table /deep/ .el-table__body-wrapper tbody tr td .add {
+	.el-table  ::v-deep  .el-table__body-wrapper tbody tr td .add {
 			}
 	
-	.el-table /deep/ .el-table__body-wrapper tbody tr td .add:hover {
+	.el-table  ::v-deep  .el-table__body-wrapper tbody tr td .add:hover {
 			}
 	
-	.el-table /deep/ .el-table__body-wrapper tbody tr td .edit {
+	.el-table  ::v-deep  .el-table__body-wrapper tbody tr td .edit {
 				border: 0px solid #36ab80;
 				cursor: pointer;
 				border-radius: 0px;
@@ -703,12 +703,12 @@ import AddOrUpdate from "./add-or-update";
 				height: 32px;
 			}
 	
-	.el-table /deep/ .el-table__body-wrapper tbody tr td .edit:hover {
+	.el-table  ::v-deep  .el-table__body-wrapper tbody tr td .edit:hover {
 				transform: scale(1.3);
 				opacity: 0.8;
 			}
 	
-	.el-table /deep/ .el-table__body-wrapper tbody tr td .del {
+	.el-table  ::v-deep  .el-table__body-wrapper tbody tr td .del {
 				border: 0px solid #ab3636;
 				cursor: pointer;
 				border-radius: 0px;
@@ -722,12 +722,12 @@ import AddOrUpdate from "./add-or-update";
 				height: 32px;
 			}
 	
-	.el-table /deep/ .el-table__body-wrapper tbody tr td .del:hover {
+	.el-table  ::v-deep  .el-table__body-wrapper tbody tr td .del:hover {
 				transform: scale(1.3);
 				opacity: 0.8;
 			}
 	
-	.el-table /deep/ .el-table__body-wrapper tbody tr td .btn8 {
+	.el-table  ::v-deep  .el-table__body-wrapper tbody tr td .btn8 {
 				border: 0px solid #3696ab;
 				cursor: pointer;
 				border-radius: 0px;
@@ -741,13 +741,13 @@ import AddOrUpdate from "./add-or-update";
 				height: 32px;
 			}
 	
-	.el-table /deep/ .el-table__body-wrapper tbody tr td .btn8:hover {
+	.el-table  ::v-deep  .el-table__body-wrapper tbody tr td .btn8:hover {
 				transform: scale(1.3);
 				opacity: 0.8;
 			}
 	
 	// pagination
-	.main-content .el-pagination /deep/ .el-pagination__total {
+	.main-content .el-pagination  ::v-deep  .el-pagination__total {
 				margin: 0 10px 0 0;
 				color: inherit;
 				font-weight: 400;
@@ -758,7 +758,7 @@ import AddOrUpdate from "./add-or-update";
 				height: 28px;
 			}
 	
-	.main-content .el-pagination /deep/ .btn-prev {
+	.main-content .el-pagination  ::v-deep  .btn-prev {
 				border: none;
 				border-radius: 20px;
 				padding: 0 5px;
@@ -773,7 +773,7 @@ import AddOrUpdate from "./add-or-update";
 				height: 24px;
 			}
 	
-	.main-content .el-pagination /deep/ .btn-next {
+	.main-content .el-pagination  ::v-deep  .btn-next {
 				border: none;
 				border-radius: 20px;
 				padding: 0 5px;
@@ -788,7 +788,7 @@ import AddOrUpdate from "./add-or-update";
 				height: 24px;
 			}
 	
-	.main-content .el-pagination /deep/ .btn-prev:disabled {
+	.main-content .el-pagination  ::v-deep  .btn-prev:disabled {
 				border: none;
 				cursor: not-allowed;
 				border-radius: 20px;
@@ -803,7 +803,7 @@ import AddOrUpdate from "./add-or-update";
 				height: 24px;
 			}
 	
-	.main-content .el-pagination /deep/ .btn-next:disabled {
+	.main-content .el-pagination  ::v-deep  .btn-next:disabled {
 				border: none;
 				cursor: not-allowed;
 				border-radius: 20px;
@@ -818,7 +818,7 @@ import AddOrUpdate from "./add-or-update";
 				height: 24px;
 			}
 
-	.main-content .el-pagination /deep/ .el-pager {
+	.main-content .el-pagination  ::v-deep  .el-pager {
 				padding: 0;
 				margin: 0;
 				display: inline-block;
@@ -826,7 +826,7 @@ import AddOrUpdate from "./add-or-update";
 				font-size: inherit;
 			}
 
-	.main-content .el-pagination /deep/ .el-pager .number {
+	.main-content .el-pagination  ::v-deep  .el-pager .number {
 				cursor: pointer;
 				border-radius: 20px;
 				padding: 0 4px;
@@ -841,7 +841,7 @@ import AddOrUpdate from "./add-or-update";
 				height: 24px;
 			}
 	
-	.main-content .el-pagination /deep/ .el-pager .number:hover {
+	.main-content .el-pagination  ::v-deep  .el-pager .number:hover {
 				cursor: pointer;
 				padding: 0 4px;
 				margin: 0 5px;
@@ -855,7 +855,7 @@ import AddOrUpdate from "./add-or-update";
 				height: 24px;
 			}
 	
-	.main-content .el-pagination /deep/ .el-pager .number.active {
+	.main-content .el-pagination  ::v-deep  .el-pager .number.active {
 				cursor: default;
 				border-radius: 20px;
 				padding: 0 4px;
@@ -870,7 +870,7 @@ import AddOrUpdate from "./add-or-update";
 				height: 24px;
 			}
 	
-	.main-content .el-pagination /deep/ .el-pagination__sizes {
+	.main-content .el-pagination  ::v-deep  .el-pagination__sizes {
 				color: inherit;
 				display: inline-block;
 				vertical-align: top;
@@ -879,7 +879,7 @@ import AddOrUpdate from "./add-or-update";
 				height: 28px;
 			}
 	
-	.main-content .el-pagination /deep/ .el-pagination__sizes .el-input {
+	.main-content .el-pagination  ::v-deep  .el-pagination__sizes .el-input {
 				margin: 0 5px;
 				color: inherit;
 				width: 100px;
@@ -887,7 +887,7 @@ import AddOrUpdate from "./add-or-update";
 				position: relative;
 			}
 	
-	.main-content .el-pagination /deep/ .el-pagination__sizes .el-input .el-input__inner {
+	.main-content .el-pagination  ::v-deep  .el-pagination__sizes .el-input .el-input__inner {
 				border: 0px solid #ddd;
 				cursor: pointer;
 				padding: 0 25px 0 8px;
@@ -903,14 +903,14 @@ import AddOrUpdate from "./add-or-update";
 				height: 28px;
 			}
 	
-	.main-content .el-pagination /deep/ .el-pagination__sizes .el-input span.el-input__suffix {
+	.main-content .el-pagination  ::v-deep  .el-pagination__sizes .el-input span.el-input__suffix {
 				top: 0;
 				position: absolute;
 				right: 0;
 				height: 100%;
 			}
 	
-	.main-content .el-pagination /deep/ .el-pagination__sizes .el-input .el-input__suffix .el-select__caret {
+	.main-content .el-pagination  ::v-deep  .el-pagination__sizes .el-input .el-input__suffix .el-select__caret {
 				cursor: pointer;
 				color: #C0C4CC;
 				width: 25px;
@@ -919,7 +919,7 @@ import AddOrUpdate from "./add-or-update";
 				text-align: center;
 			}
 	
-	.main-content .el-pagination /deep/ .el-pagination__jump {
+	.main-content .el-pagination  ::v-deep  .el-pagination__jump {
 				margin: 0 0 0 24px;
 				color: inherit;
 				display: inline-block;
@@ -929,7 +929,7 @@ import AddOrUpdate from "./add-or-update";
 				height: 28px;
 			}
 	
-	.main-content .el-pagination /deep/ .el-pagination__jump .el-input {
+	.main-content .el-pagination  ::v-deep  .el-pagination__jump .el-input {
 				border-radius: 3px;
 				padding: 0 2px;
 				margin: 0 2px;
@@ -943,7 +943,7 @@ import AddOrUpdate from "./add-or-update";
 				height: 28px;
 			}
 	
-	.main-content .el-pagination /deep/ .el-pagination__jump .el-input .el-input__inner {
+	.main-content .el-pagination  ::v-deep  .el-pagination__jump .el-input .el-input__inner {
 				border: 1px solid #eee;
 				cursor: pointer;
 				padding: 0 0px;
@@ -1044,7 +1044,7 @@ import AddOrUpdate from "./add-or-update";
 				align-items: center;
 				height: 30px;
 			}
-	.main-content .el-table .el-switch /deep/ .el-switch__label--left {
+	.main-content .el-table .el-switch  ::v-deep  .el-switch__label--left {
 				cursor: pointer;
 				margin: 0 10px 0 0;
 				color: #333;
@@ -1055,7 +1055,7 @@ import AddOrUpdate from "./add-or-update";
 				transition: .2s;
 				height: 30px;
 			}
-	.main-content .el-table .el-switch /deep/ .el-switch__label--right {
+	.main-content .el-table .el-switch  ::v-deep  .el-switch__label--right {
 				cursor: pointer;
 				margin: 0 0 0 10px;
 				color: #333;
@@ -1066,7 +1066,7 @@ import AddOrUpdate from "./add-or-update";
 				transition: .2s;
 				height: 30px;
 			}
-	.main-content .el-table .el-switch /deep/ .el-switch__core {
+	.main-content .el-table .el-switch  ::v-deep  .el-switch__core {
 				border: 1px solid #8a8a8a;
 				cursor: pointer;
 				border-radius: 15px;
@@ -1079,7 +1079,7 @@ import AddOrUpdate from "./add-or-update";
 				transition: border-color .3s,background-color .3s;
 				height: 20px;
 			}
-	.main-content .el-table .el-switch /deep/ .el-switch__core::after {
+	.main-content .el-table .el-switch  ::v-deep  .el-switch__core::after {
 				border-radius: 100%;
 				top: 1px;
 				left: 1px;
@@ -1089,19 +1089,19 @@ import AddOrUpdate from "./add-or-update";
 				transition: all .3s;
 				height: 16px;
 			}
-	.main-content .el-table .el-switch.is-checked /deep/ .el-switch__core::after {
+	.main-content .el-table .el-switch.is-checked  ::v-deep  .el-switch__core::after {
 				margin: 0 0 0 -17px;
 				left: 100%;
 			}
 	
-	.main-content .el-table .el-rate /deep/ .el-rate__item {
+	.main-content .el-table .el-rate  ::v-deep  .el-rate__item {
 				cursor: pointer;
 				display: inline-block;
 				vertical-align: middle;
 				font-size: 0;
 				position: relative;
 			}
-	.main-content .el-table .el-rate /deep/ .el-rate__item .el-rate__icon {
+	.main-content .el-table .el-rate  ::v-deep  .el-rate__item .el-rate__icon {
 				margin: 0 3px;
 				color: #666;
 				display: inline-block;

@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  mysql:
+    # 注意：原项目使用 MySQL 5.7。
+    # 如果你用的是 Apple Silicon (M1/M2/M3/M4) 的 Mac mini，
+    # mysql:5.7 官方镜像没有 ARM 版本，会报 linux/arm64/v8 错误。
+    # 这里默认使用 mysql:8.0，Django 5.2 完全支持。
+    image: mysql:8.0
+    container_name: ershoutushu_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: ershoutushu
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./ershoutushu/db/ershoutushu.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build:
+      context: ./ershoutushu
+      dockerfile: Dockerfile
+    container_name: ershoutushu_backend
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./ershoutushu:/app
+      - /app/__pycache__
+      - /app/main/__pycache__
+      - /app/dj2/__pycache__
+      - /app/util/__pycache__
+      - /app/xmiddleware/__pycache__
+    environment:
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_USER=root
+      - DB_PASSWORD=root
+      - DB_NAME=ershoutushu
+      - DB_CHARSET=utf8
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  mysql_data:

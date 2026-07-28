@@ -12,21 +12,19 @@ import pay from '@/views/pay'
 import register from '@/views/register'
 import center from '@/views/center'
     import aboutus from '@/views/modules/aboutus/list'
-    import ziyuanfenxiang from '@/views/modules/ziyuanfenxiang/list'
+    import shangpinxinxi from '@/views/modules/shangpinxinxi/list'
     import qiugouxinxi from '@/views/modules/qiugouxinxi/list'
     import storeup from '@/views/modules/storeup/list'
     import shangjia from '@/views/modules/shangjia/list'
     import tousuxinxi from '@/views/modules/tousuxinxi/list'
-    import discusstushuxinxi from '@/views/modules/discusstushuxinxi/list'
-    import tushufenlei from '@/views/modules/tushufenlei/list'
+    import discussshangpinxinxi from '@/views/modules/discussshangpinxinxi/list'
     import systemintro from '@/views/modules/systemintro/list'
     import yonghu from '@/views/modules/yonghu/list'
     import discussqiugouxinxi from '@/views/modules/discussqiugouxinxi/list'
     import orders from '@/views/modules/orders/list'
     import gonggaoxinxi from '@/views/modules/gonggaoxinxi/list'
-    import ziyuanfenlei from '@/views/modules/ziyuanfenlei/list'
+    import shangpinfenlei from '@/views/modules/shangpinfenlei/list'
     import config from '@/views/modules/config/list'
-    import tushuxinxi from '@/views/modules/tushuxinxi/list'
 
 
 //2.配置路由   注意：名字
@@ -62,11 +60,6 @@ export const routes = [{
         component: aboutus
       }
       ,{
-	path: '/ziyuanfenxiang',
-        name: '资源分享',
-        component: ziyuanfenxiang
-      }
-      ,{
 	path: '/qiugouxinxi',
         name: '求购信息',
         component: qiugouxinxi
@@ -87,14 +80,9 @@ export const routes = [{
         component: tousuxinxi
       }
       ,{
-	path: '/discusstushuxinxi',
-        name: '图书信息评论',
-        component: discusstushuxinxi
-      }
-      ,{
-	path: '/tushufenlei',
-        name: '图书分类',
-        component: tushufenlei
+	path: '/discussshangpinxinxi',
+        name: '商品信息评论',
+        component: discussshangpinxinxi
       }
       ,{
 	path: '/systemintro',
@@ -122,19 +110,19 @@ export const routes = [{
         component: gonggaoxinxi
       }
       ,{
-	path: '/ziyuanfenlei',
-        name: '资源分类',
-        component: ziyuanfenlei
-      }
-      ,{
 	path: '/config',
         name: '轮播图管理',
         component: config
       }
       ,{
-	path: '/tushuxinxi',
-        name: '图书信息',
-        component: tushuxinxi
+	path: '/shangpinfenlei',
+        name: '商品分类',
+        component: shangpinfenlei
+      }
+      ,{
+	path: '/shangpinxinxi',
+        name: '商品信息',
+        component: shangpinxinxi
       }
     ]
   },

@@ -2,7 +2,7 @@
   <div>
     <div class="container" :style='{"minHeight":"100vh","border":"0px solid #ffc054","alignItems":"center","background":"url(https://p5.itc.cn/images01/20201206/6a8bb5697e99465c96a3560799c5dcd2.jpeg)","display":"flex","width":"100%","backgroundSize":"100% 100%","backgroundPosition":"center bottom","backgroundRepeat":"no-repeat","justifyContent":"flex-end"}'>
       <el-form :style='{"border":"0px solid #f6f6f6","padding":"20px 60px","margin":"0","alignItems":"center","textAlign":"center","flexDirection":"column","display":"flex","minHeight":"calc(100vh - 60px)","borderRadius":"0px","flexWrap":"wrap","background":"#fff","width":"35vw","fontSize":"14px","height":"auto"}'>
-        <div v-if="true" :style='{"padding":"0px","margin":"10vh auto 10px","borderColor":"#ffbb43","color":"#ffbb43","textAlign":"center","display":"inline-block","background":"none","borderWidth":"0 0 2px","width":"auto","lineHeight":"40px","fontSize":"22px","borderStyle":"solid","fontWeight":"500"}' class="title-container">基于微信程序的校园二手图书交易系统登录</div>
+        <div v-if="true" :style='{"padding":"0px","margin":"10vh auto 10px","borderColor":"#ffbb43","color":"#ffbb43","textAlign":"center","display":"inline-block","background":"none","borderWidth":"0 0 2px","width":"auto","lineHeight":"40px","fontSize":"22px","borderStyle":"solid","fontWeight":"500"}' class="title-container">基于微信程序的校园二手商品交易系统登录</div>
         <div v-if="loginType==1" class="list-item" :style='{"width":"100%","margin":"0 auto 10px","position":"relative","alignItems":"center","flexWrap":"wrap","display":"flex"}'>
           <div v-if="true" class="lable" :style='{"width":"100%","lineHeight":"44px","fontSize":"inherit","color":"#666","textAlign":"left"}'>用户名：</div>
           <input :style='{"padding":"0 10px","boxShadow":"0 0 0px rgba(64, 158, 255, .3)","borderColor":"#a4a4a4","color":"#666","outline":"0px solid #eee","outlineOffset":"0px","borderRadius":"0px","background":"#fff","borderWidth":"0 0 2px","width":"100%","fontSize":"inherit","borderStyle":"solid","height":"40px"}' placeholder="请输入用户名" name="username" type="text" v-model="rulesForm.username">
@@ -130,7 +130,7 @@ export default {
   background-size: cover;
       background: url(http://codegen.caihongy.cn/20231107/de423fd8df8f4765b7a00108faf7266e.jpg);
         
-  .list-item /deep/ .el-input .el-input__inner {
+  .list-item  ::v-deep  .el-input .el-input__inner {
 		padding: 0 10px;
 		color: #666;
 		font-size: inherit;
@@ -146,7 +146,7 @@ export default {
 		height: 40px;
 	  }
   
-  .list-item.select /deep/ .el-select .el-input__inner {
+  .list-item.select  ::v-deep  .el-select .el-input__inner {
 		border: 1px solid #eee;
 		border-radius: 0px;
 		padding: 0 10px;
@@ -156,7 +156,7 @@ export default {
 		height: 40px;
 	  }
   
-  .list-code /deep/ .el-input .el-input__inner {
+  .list-code  ::v-deep  .el-input .el-input__inner {
   	  	border-radius: 0px 0 0 0px;
   	  	padding: 0 10px;
   	  	outline: none;
@@ -170,21 +170,21 @@ export default {
   	  	height: 50px;
   	  }
 
-  .list-type /deep/ .el-radio__input .el-radio__inner {
+  .list-type  ::v-deep  .el-radio__input .el-radio__inner {
 		border-radius: 0;
 		background: rgba(53, 53, 53, 0);
 		border-color: #666666;
 	  }
-  .list-type /deep/ .el-radio__input.is-checked .el-radio__inner {
+  .list-type  ::v-deep  .el-radio__input.is-checked .el-radio__inner {
         border-radius: 0;
         background: #ffc054;
         border-color: #ffc054;
       }
-  .list-type /deep/ .el-radio__label {
+  .list-type  ::v-deep  .el-radio__label {
 		color: #666666;
 		font-size: 16px;
 	  }
-  .list-type /deep/ .el-radio__input.is-checked+.el-radio__label {
+  .list-type  ::v-deep  .el-radio__input.is-checked+.el-radio__label {
         color: #ffc054;
         font-size: 16px;
       }

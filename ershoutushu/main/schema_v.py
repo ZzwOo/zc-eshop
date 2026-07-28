@@ -17,7 +17,10 @@ from util.locate import geocoding
 from dj2.settings import dbName as schemaName
 from dj2.settings import hasHadoop
 from django.db import connection
-from hdfs.client import Client
+try:
+    from hdfs.client import Client
+except ImportError:
+    Client = None
 
 def schemaName_cal(request, tableName, columnName):
     '''

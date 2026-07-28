@@ -9,18 +9,18 @@
 				</view>
 			</view>
 			<view :style='{"padding":"12rpx 0","margin":"0 0 24rpx 0","borderColor":"#ccc","alignItems":"center","borderWidth":"0 0 2rpx 0","display":"flex","width":"100%","borderStyle":"solid","height":"auto"}' class="">
-				<view :style='{"width":"160rpx","padding":"0 20rpx 0 0","lineHeight":"80rpx","fontSize":"28rpx","color":"#333","textAlign":"right"}' class="title">图书名称</view>
-				<input :style='{"border":"0","padding":"0px 24rpx","margin":"0px","color":"rgb(0, 0, 0)","borderRadius":"8rpx","flex":"1","background":"rgba(255, 255, 255, 0)","fontSize":"28rpx","height":"80rpx"}' :disabled="ro.tushumingcheng" v-model="ruleForm.tushumingcheng" placeholder="图书名称"></input>
+				<view :style='{"width":"160rpx","padding":"0 20rpx 0 0","lineHeight":"80rpx","fontSize":"28rpx","color":"#333","textAlign":"right"}' class="title">商品名称</view>
+				<input :style='{"border":"0","padding":"0px 24rpx","margin":"0px","color":"rgb(0, 0, 0)","borderRadius":"8rpx","flex":"1","background":"rgba(255, 255, 255, 0)","fontSize":"28rpx","height":"80rpx"}' :disabled="ro.shangpinmingcheng" v-model="ruleForm.shangpinmingcheng" placeholder="商品名称"></input>
 			</view>
 			<view :style='{"padding":"12rpx 0","margin":"0 0 24rpx 0","borderColor":"#ccc","alignItems":"center","borderWidth":"0 0 2rpx 0","display":"flex","width":"100%","borderStyle":"solid","height":"auto"}' class=" select">
-				<view :style='{"width":"160rpx","padding":"0 20rpx 0 0","lineHeight":"80rpx","fontSize":"28rpx","color":"#333","textAlign":"right"}' class="title">图书分类</view>
-				<picker :disabled="ro.tushufenlei" :style='{"width":"100%","flex":"1","height":"auto"}' @change="tushufenleiChange" :value="tushufenleiIndex" :range="tushufenleiOptions">
-					<view :style='{"width":"100%","lineHeight":"80rpx","fontSize":"28rpx","color":"#D4CF5D"}' class="uni-input">{{ruleForm.tushufenlei?ruleForm.tushufenlei:"请选择图书分类"}}</view>
+				<view :style='{"width":"160rpx","padding":"0 20rpx 0 0","lineHeight":"80rpx","fontSize":"28rpx","color":"#333","textAlign":"right"}' class="title">商品分类</view>
+				<picker :disabled="ro.shangpinfenlei" :style='{"width":"100%","flex":"1","height":"auto"}' @change="shangpinfenleiChange" :value="shangpinfenleiIndex" :range="shangpinfenleiOptions">
+					<view :style='{"width":"100%","lineHeight":"80rpx","fontSize":"28rpx","color":"#D4CF5D"}' class="uni-input">{{ruleForm.shangpinfenlei?ruleForm.shangpinfenlei:"请选择商品分类"}}</view>
 				</picker>
 			</view>
-			<view :style='{"padding":"12rpx 0","margin":"0 0 24rpx 0","borderColor":"#ccc","alignItems":"center","borderWidth":"0 0 2rpx 0","display":"flex","width":"100%","borderStyle":"solid","height":"auto"}' class="" @tap="tushufengmianTap">
-				<view :style='{"width":"160rpx","padding":"0 20rpx 0 0","lineHeight":"80rpx","fontSize":"28rpx","color":"#333","textAlign":"right"}' class="title">图书封面</view>
-				<image :style='{"width":"80rpx","borderRadius":"100%","objectFit":"cover","display":"block","height":"80rpx"}' class="avator" v-if="ruleForm.tushufengmian" :src="baseUrl+ruleForm.tushufengmian.split(',')[0]" mode="aspectFill"></image>
+			<view :style='{"padding":"12rpx 0","margin":"0 0 24rpx 0","borderColor":"#ccc","alignItems":"center","borderWidth":"0 0 2rpx 0","display":"flex","width":"100%","borderStyle":"solid","height":"auto"}' class="" @tap="tupianTap">
+				<view :style='{"width":"160rpx","padding":"0 20rpx 0 0","lineHeight":"80rpx","fontSize":"28rpx","color":"#333","textAlign":"right"}' class="title">图片</view>
+				<image :style='{"width":"80rpx","borderRadius":"100%","objectFit":"cover","display":"block","height":"80rpx"}' class="avator" v-if="ruleForm.tupian" :src="baseUrl+ruleForm.tupian.split(',')[0]" mode="aspectFill"></image>
 				<image :style='{"width":"80rpx","borderRadius":"100%","objectFit":"cover","display":"block","height":"80rpx"}' class="avator" v-else src="../../static/gen/upload.png" mode="aspectFill"></image>
 			</view>
 			<view :style='{"padding":"12rpx 0","margin":"0 0 24rpx 0","borderColor":"#ccc","alignItems":"center","borderWidth":"0 0 2rpx 0","display":"flex","width":"100%","borderStyle":"solid","height":"auto"}' class="">
@@ -75,9 +75,9 @@
 				cross:'',
 				ruleForm: {
 				qiugoubianhao: this.getUUID(),
-				tushumingcheng: '',
-				tushufenlei: '',
-				tushufengmian: '',
+				shangpinmingcheng: '',
+				shangpinfenlei: '',
+				tupian: '',
 				qiugoujiage: '',
 				qiugoushuliang: '',
 				qiugoushijian: '',
@@ -86,15 +86,15 @@
 				qiugouxiangqing: '',
 				discussnum: '',
 				},
-				tushufenleiOptions: [],
-				tushufenleiIndex: 0,
+				shangpinfenleiOptions: [],
+				shangpinfenleiIndex: 0,
 				// 登录用户信息
 				user: {},
                 ro:{
                    qiugoubianhao : false,
-                   tushumingcheng : false,
-                   tushufenlei : false,
-                   tushufengmian : false,
+                   shangpinmingcheng : false,
+                   shangpinfenlei : false,
+                   tupian : false,
                    qiugoujiage : false,
                    qiugoushuliang : false,
                    qiugoushijian : false,
@@ -133,9 +133,9 @@
 
 
 			// 下拉框
-			res = await this.$api.option(`tushufenlei`,`tushufenlei`,{});
-			this.tushufenleiOptions = res.data;
-            this.tushufenleiOptions.unshift("请选择图书分类");
+			res = await this.$api.option(`shangpinfenlei`,`shangpinfenlei`,{});
+			this.shangpinfenleiOptions = res.data;
+            this.shangpinfenleiOptions.unshift("请选择商品分类");
 
 			// 如果有登录，获取登录后保存的userid
 			this.ruleForm.userid = uni.getStorageSync("userid")
@@ -161,19 +161,19 @@
 					this.ro.qiugoubianhao = true;
 					continue;
 					}
-					if(o=='tushumingcheng'){
-					this.ruleForm.tushumingcheng = obj[o];
-					this.ro.tushumingcheng = true;
+					if(o=='shangpinmingcheng'){
+					this.ruleForm.shangpinmingcheng = obj[o];
+					this.ro.shangpinmingcheng = true;
 					continue;
 					}
-					if(o=='tushufenlei'){
-					this.ruleForm.tushufenlei = obj[o];
-					this.ro.tushufenlei = true;
+					if(o=='shangpinfenlei'){
+					this.ruleForm.shangpinfenlei = obj[o];
+					this.ro.shangpinfenlei = true;
 					continue;
 					}
-					if(o=='tushufengmian'){
-					this.ruleForm.tushufengmian = obj[o].split(",")[0];
-					this.ro.tushufengmian = true;
+					if(o=='tupian'){
+					this.ruleForm.tupian = obj[o].split(",")[0];
+					this.ro.tupian = true;
 					continue;
 					}
 					if(o=='qiugoujiage'){
@@ -237,15 +237,15 @@
 
 
 			// 下拉变化
-			tushufenleiChange(e) {
-				this.tushufenleiIndex = e.target.value
-				this.ruleForm.tushufenlei = this.tushufenleiOptions[this.tushufenleiIndex]
+			shangpinfenleiChange(e) {
+				this.shangpinfenleiIndex = e.target.value
+				this.ruleForm.shangpinfenlei = this.shangpinfenleiOptions[this.shangpinfenleiIndex]
 			},
 
-			tushufengmianTap() {
+			tupianTap() {
 				let _this = this;
 				this.$api.upload(function(res) {
-					_this.ruleForm.tushufengmian = 'upload/' + res.file;
+					_this.ruleForm.tupian = 'upload/' + res.file;
 					_this.$forceUpdate();
 					_this.$nextTick(()=>{
 						_this.styleChange()

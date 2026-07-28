@@ -148,9 +148,9 @@
 							for (let i = 0; i < _this.orderGoods.length; i++) {
 								// 如果有限次模块 ，则减少商品的库存信息，不够则提示库存不足
                                 // 当前商品是否相同表
-                                if(_this.orderGoods[i].tablename == `tushuxinxi`){
+                                if(_this.orderGoods[i].tablename == `shangpinxinxi`){
                                      // 获取数量 
-                                     let res = await _this.$api.info('tushuxinxi', _this.orderGoods[i].goodid);
+                                     let res = await _this.$api.info('shangpinxinxi', _this.orderGoods[i].goodid);
                                      // 单次限次
                                      if(res.data.onelimittimes>0){
                                         // 超过单次限次购买数量
@@ -169,12 +169,12 @@
                                          if(_this.seat!=1){
                                             res.data.alllimittimes = res.data.alllimittimes - _this.orderGoods[i].buynumber;
                                              // 库存充足则减少库存数量
-                                             await _this.$api.update(`tushuxinxi`,  res.data);
+                                             await _this.$api.update(`shangpinxinxi`,  res.data);
                                          }else{
                                             res.data.selected =  res.data.selected  + "," + _this.orderGoods[i].activeSeat
                                              if(isSuccess){
                                                  // 更新座位
-                                                 await _this.$api.update(`tushuxinxi`,  res.data);
+                                                 await _this.$api.update(`shangpinxinxi`,  res.data);
                                              }
                                          }
                                      }

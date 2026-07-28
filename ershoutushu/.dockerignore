@@ -1,0 +1,36 @@
+# 忽略 Python 缓存
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# 忽略本地开发环境配置和数据库
+config.ini
+*.sqlite3
+db.sqlite3
+
+# 忽略媒体文件（运行时生成）
+media/
+upload/
+
+# 忽略 IDE
+.idea/
+.vscode/
+
+# 忽略 Git
+.git/
+.gitignore
+
+# 忽略 Docker 相关文件本身
+Dockerfile
+docker-compose.yml
+docker-entrypoint.sh
+
+# 忽略 pycache 目录
+dj2/__pycache__/
+main/__pycache__/
+util/__pycache__/
+xmiddleware/__pycache__/
+
+# 忽略前端 node_modules
+node_modules/

@@ -1,8 +1,16 @@
 # coding: utf-8
 __author__ = 'ila'
 import configparser
-from hdfs.client import Client
+
+try:
+    from hdfs.client import Client
+except ImportError:
+    Client = None
+
 def upload_to_hdfs(filename):
+    if Client is None:
+        print('upload_to_hdfs error : hdfs 依赖未安装')
+        return
     try:
         port = 50070
         cp = configparser.ConfigParser()
@@ -15,6 +23,9 @@ def upload_to_hdfs(filename):
         print(f'upload_to_hdfs eror : {e}')
 
 def upload_file_to_hdfs(hdfs_url,dir,filename):
+    if Client is None:
+        print('upload_file_to_hdfs error : hdfs 依赖未安装')
+        return
     try:
 
         client = Client(hdfs_url)

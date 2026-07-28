@@ -3,11 +3,16 @@ __author__ = 'ila'
 
 import re
 
-import sqlparse
+try:
+    import sqlparse
+except ImportError:
+    sqlparse = None
 
 
 class ConvertMySQLToHive(object):
     def __init__(self, db_name):
+        if sqlparse is None:
+            raise ImportError("sqlparse 依赖未安装，无法使用 MySQL 转 Hive 功能")
         self.hive_datatype_mapping = {
             "int": "int",
             "integer": "int",

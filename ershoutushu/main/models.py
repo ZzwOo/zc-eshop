@@ -84,9 +84,9 @@ class shangjia(BaseModel):
     class Meta:
         db_table = 'shangjia'
         verbose_name = verbose_name_plural = '商家'
-class tushufenlei(BaseModel):
-    __doc__ = u'''tushufenlei'''
-    __tablename__ = 'tushufenlei'
+class shangpinfenlei(BaseModel):
+    __doc__ = u'''shangpinfenlei'''
+    __tablename__ = 'shangpinfenlei'
 
 
 
@@ -101,16 +101,16 @@ class tushufenlei(BaseModel):
     __foreEndList__='否'#表属性[foreEndList]前台list:和后台默认的list列表页相似,只是摆在前台,否:指没有此页,是:表示有此页(不需要登陆即可查看),前要登:表示有此页且需要登陆后才能查看
     __isAdmin__='否'#表属性isAdmin=”是”,刷出来的用户表也是管理员，即page和list可以查看所有人的考试记录(同时应用于其他表)
     addtime = models.DateTimeField(auto_now_add=False, verbose_name=u'创建时间')
-    tushufenlei=models.CharField ( max_length=255, null=True, unique=False, verbose_name='图书分类' )
+    shangpinfenlei=models.CharField ( max_length=255, null=True, unique=False, verbose_name='商品分类' )
     '''
-    tushufenlei=VARCHAR
+    shangpinfenlei=VARCHAR
     '''
     class Meta:
-        db_table = 'tushufenlei'
-        verbose_name = verbose_name_plural = '图书分类'
-class tushuxinxi(BaseModel):
-    __doc__ = u'''tushuxinxi'''
-    __tablename__ = 'tushuxinxi'
+        db_table = 'shangpinfenlei'
+        verbose_name = verbose_name_plural = '商品分类'
+class shangpinxinxi(BaseModel):
+    __doc__ = u'''shangpinxinxi'''
+    __tablename__ = 'shangpinxinxi'
 
 
 
@@ -125,14 +125,13 @@ class tushuxinxi(BaseModel):
     __foreEndList__='前要登'#表属性[foreEndList]前台list:和后台默认的list列表页相似,只是摆在前台,否:指没有此页,是:表示有此页(不需要登陆即可查看),前要登:表示有此页且需要登陆后才能查看
     __isAdmin__='否'#表属性isAdmin=”是”,刷出来的用户表也是管理员，即page和list可以查看所有人的考试记录(同时应用于其他表)
     addtime = models.DateTimeField(auto_now_add=False, verbose_name=u'创建时间')
-    tushubianhao=models.CharField ( max_length=255, null=True,unique=True, verbose_name='图书编号' )
-    tushumingcheng=models.CharField ( max_length=255, null=True, unique=False, verbose_name='图书名称' )
-    tushufenlei=models.CharField ( max_length=255, null=True, unique=False, verbose_name='图书分类' )
-    tushufengmian=models.TextField   (  null=True, unique=False, verbose_name='图书封面' )
-    zuozhe=models.CharField ( max_length=255, null=True, unique=False, verbose_name='作者' )
-    chubanshe=models.CharField ( max_length=255, null=True, unique=False, verbose_name='出版社' )
-    tushuxiangqing=models.TextField   (  null=True, unique=False, verbose_name='图书详情' )
-    faburiqi=models.DateField   (  null=True, unique=False, verbose_name='发布日期' )
+    shangpinbianhao=models.CharField ( max_length=255, null=True,unique=True, verbose_name='商品编号' )
+    shangpinmingcheng=models.CharField ( max_length=255, null=True, unique=False, verbose_name='商品名称' )
+    shangpinfenlei=models.CharField ( max_length=255, null=True, unique=False, verbose_name='商品分类' )
+    shangpinfengmian=models.TextField   (  null=True, unique=False, verbose_name='商品封面' )
+    shangpinleixing=models.CharField ( max_length=255, null=True, unique=False, verbose_name='商品类型' )
+    ziyuanwendang=models.TextField   (  null=True, unique=False, verbose_name='资源文档' )
+    shangpinxiangqing=models.TextField   (  null=True, unique=False, verbose_name='商品详情' )
     shangjiazhanghao=models.CharField ( max_length=255, null=True, unique=False, verbose_name='商家账号' )
     shangjiaxingming=models.CharField ( max_length=255, null=True, unique=False, verbose_name='商家姓名' )
     onelimittimes=models.IntegerField  (  null=True, unique=False, verbose_name='单限' )
@@ -143,14 +142,13 @@ class tushuxinxi(BaseModel):
     price=models.FloatField   ( null=False, unique=False, verbose_name='价格' )
     storeupnum=models.IntegerField  (  null=True, unique=False,default='0', verbose_name='收藏数' )
     '''
-    tushubianhao=VARCHAR
-    tushumingcheng=VARCHAR
-    tushufenlei=VARCHAR
-    tushufengmian=Text
-    zuozhe=VARCHAR
-    chubanshe=VARCHAR
-    tushuxiangqing=Text
-    faburiqi=Date
+    shangpinbianhao=VARCHAR
+    shangpinmingcheng=VARCHAR
+    shangpinfenlei=VARCHAR
+    shangpinfengmian=Text
+    shangpinleixing=VARCHAR
+    ziyuanwendang=Text
+    shangpinxiangqing=Text
     shangjiazhanghao=VARCHAR
     shangjiaxingming=VARCHAR
     onelimittimes=Integer
@@ -162,74 +160,8 @@ class tushuxinxi(BaseModel):
     storeupnum=Integer
     '''
     class Meta:
-        db_table = 'tushuxinxi'
-        verbose_name = verbose_name_plural = '图书信息'
-class ziyuanfenlei(BaseModel):
-    __doc__ = u'''ziyuanfenlei'''
-    __tablename__ = 'ziyuanfenlei'
-
-
-
-    __authTables__={}
-    __authPeople__='否'#用户表，表属性loginUserColumn对应的值就是用户名字段，mima就是密码字段
-    __sfsh__='否'#表sfsh(是否审核，”是”或”否”)字段和sfhf(审核回复)字段，后台列表(page)的操作中要多一个”审核”按钮，点击”审核”弹出一个页面，包含”是否审核”和”审核回复”，点击确定调用update接口，修改sfsh和sfhf两个字段。
-    __authSeparate__='否'#后台列表权限
-    __thumbsUp__='否'#表属性thumbsUp[是/否]，新增thumbsupnum赞和crazilynum踩字段
-    __intelRecom__='否'#智能推荐功能(表属性：[intelRecom（是/否）],新增clicktime[前端不显示该字段]字段（调用info/detail接口的时候更新），按clicktime排序查询)
-    __browseClick__='否'#表属性[browseClick:是/否]，点击字段（clicknum），调用info/detail接口的时候后端自动+1）、投票功能（表属性[vote:是/否]，投票字段（votenum）,调用vote接口后端votenum+1
-    __foreEndListAuth__='否'#前台列表权限foreEndListAuth[是/否]；当foreEndListAuth=是，刷的表新增用户字段userid，前台list列表接口仅能查看自己的记录和add接口后台赋值userid的值
-    __foreEndList__='否'#表属性[foreEndList]前台list:和后台默认的list列表页相似,只是摆在前台,否:指没有此页,是:表示有此页(不需要登陆即可查看),前要登:表示有此页且需要登陆后才能查看
-    __isAdmin__='否'#表属性isAdmin=”是”,刷出来的用户表也是管理员，即page和list可以查看所有人的考试记录(同时应用于其他表)
-    addtime = models.DateTimeField(auto_now_add=False, verbose_name=u'创建时间')
-    ziyuanfenlei=models.CharField ( max_length=255, null=True, unique=False, verbose_name='资源分类' )
-    '''
-    ziyuanfenlei=VARCHAR
-    '''
-    class Meta:
-        db_table = 'ziyuanfenlei'
-        verbose_name = verbose_name_plural = '资源分类'
-class ziyuanfenxiang(BaseModel):
-    __doc__ = u'''ziyuanfenxiang'''
-    __tablename__ = 'ziyuanfenxiang'
-
-
-
-    __authTables__={'shangjiazhanghao':'shangjia',}
-    __authPeople__='否'#用户表，表属性loginUserColumn对应的值就是用户名字段，mima就是密码字段
-    __sfsh__='否'#表sfsh(是否审核，”是”或”否”)字段和sfhf(审核回复)字段，后台列表(page)的操作中要多一个”审核”按钮，点击”审核”弹出一个页面，包含”是否审核”和”审核回复”，点击确定调用update接口，修改sfsh和sfhf两个字段。
-    __authSeparate__='否'#后台列表权限
-    __thumbsUp__='否'#表属性thumbsUp[是/否]，新增thumbsupnum赞和crazilynum踩字段
-    __intelRecom__='否'#智能推荐功能(表属性：[intelRecom（是/否）],新增clicktime[前端不显示该字段]字段（调用info/detail接口的时候更新），按clicktime排序查询)
-    __browseClick__='否'#表属性[browseClick:是/否]，点击字段（clicknum），调用info/detail接口的时候后端自动+1）、投票功能（表属性[vote:是/否]，投票字段（votenum）,调用vote接口后端votenum+1
-    __foreEndListAuth__='否'#前台列表权限foreEndListAuth[是/否]；当foreEndListAuth=是，刷的表新增用户字段userid，前台list列表接口仅能查看自己的记录和add接口后台赋值userid的值
-    __foreEndList__='前要登'#表属性[foreEndList]前台list:和后台默认的list列表页相似,只是摆在前台,否:指没有此页,是:表示有此页(不需要登陆即可查看),前要登:表示有此页且需要登陆后才能查看
-    __isAdmin__='否'#表属性isAdmin=”是”,刷出来的用户表也是管理员，即page和list可以查看所有人的考试记录(同时应用于其他表)
-    addtime = models.DateTimeField(auto_now_add=False, verbose_name=u'创建时间')
-    ziyuanbianhao=models.CharField ( max_length=255, null=True,unique=True, verbose_name='资源编号' )
-    ziyuanmingcheng=models.CharField ( max_length=255, null=True, unique=False, verbose_name='资源名称' )
-    ziyuanfenlei=models.CharField ( max_length=255, null=True, unique=False, verbose_name='资源分类' )
-    ziyuantupian=models.TextField   (  null=True, unique=False, verbose_name='资源图片' )
-    ziyuanwendang=models.TextField   (  null=True, unique=False, verbose_name='资源文档' )
-    fabushijian=models.DateField   (  null=True, unique=False, verbose_name='发布时间' )
-    ziyuanxiangqing=models.TextField   (  null=True, unique=False, verbose_name='资源详情' )
-    shangjiazhanghao=models.CharField ( max_length=255, null=True, unique=False, verbose_name='商家账号' )
-    shangjiaxingming=models.CharField ( max_length=255, null=True, unique=False, verbose_name='商家姓名' )
-    storeupnum=models.IntegerField  (  null=True, unique=False,default='0', verbose_name='收藏数' )
-    '''
-    ziyuanbianhao=VARCHAR
-    ziyuanmingcheng=VARCHAR
-    ziyuanfenlei=VARCHAR
-    ziyuantupian=Text
-    ziyuanwendang=Text
-    fabushijian=Date
-    ziyuanxiangqing=Text
-    shangjiazhanghao=VARCHAR
-    shangjiaxingming=VARCHAR
-    storeupnum=Integer
-    '''
-    class Meta:
-        db_table = 'ziyuanfenxiang'
-        verbose_name = verbose_name_plural = '资源分享'
+        db_table = 'shangpinxinxi'
+        verbose_name = verbose_name_plural = '商品信息'
 class qiugouxinxi(BaseModel):
     __doc__ = u'''qiugouxinxi'''
     __tablename__ = 'qiugouxinxi'
@@ -248,9 +180,9 @@ class qiugouxinxi(BaseModel):
     __isAdmin__='否'#表属性isAdmin=”是”,刷出来的用户表也是管理员，即page和list可以查看所有人的考试记录(同时应用于其他表)
     addtime = models.DateTimeField(auto_now_add=False, verbose_name=u'创建时间')
     qiugoubianhao=models.CharField ( max_length=255, null=True,unique=True, verbose_name='求购编号' )
-    tushumingcheng=models.CharField ( max_length=255, null=True, unique=False, verbose_name='图书名称' )
-    tushufenlei=models.CharField ( max_length=255, null=True, unique=False, verbose_name='图书分类' )
-    tushufengmian=models.TextField   (  null=True, unique=False, verbose_name='图书封面' )
+    shangpinmingcheng=models.CharField ( max_length=255, null=True, unique=False, verbose_name='商品名称' )
+    shangpinfenlei=models.CharField ( max_length=255, null=True, unique=False, verbose_name='商品分类' )
+    tupian=models.TextField   (  null=True, unique=False, verbose_name='图片' )
     qiugoujiage=models.FloatField   (  null=True, unique=False, verbose_name='求购价格' )
     qiugoushuliang=models.IntegerField  (  null=True, unique=False, verbose_name='求购数量' )
     qiugoushijian=models.DateField   (  null=True, unique=False, verbose_name='求购时间' )
@@ -260,9 +192,9 @@ class qiugouxinxi(BaseModel):
     discussnum=models.IntegerField  (  null=True, unique=False,default='0', verbose_name='评论数' )
     '''
     qiugoubianhao=VARCHAR
-    tushumingcheng=VARCHAR
-    tushufenlei=VARCHAR
-    tushufengmian=Text
+    shangpinmingcheng=VARCHAR
+    shangpinfenlei=VARCHAR
+    tupian=Text
     qiugoujiage=Float
     qiugoushuliang=Integer
     qiugoushijian=Date
@@ -357,7 +289,7 @@ class cart(BaseModel):
     __authTables__={}
     __authSeparate__='是'#后台列表权限
     addtime = models.DateTimeField(auto_now_add=False, verbose_name=u'创建时间')
-    tablename=models.CharField ( max_length=255, null=True, unique=False,default='tushuxinxi', verbose_name='商品表名' )
+    tablename=models.CharField ( max_length=255, null=True, unique=False,default='shangpinxinxi', verbose_name='商品表名' )
     userid=models.BigIntegerField  ( null=False, unique=False, verbose_name='用户id' )
     goodid=models.BigIntegerField  ( null=False, unique=False, verbose_name='商品id' )
     goodname=models.CharField ( max_length=255, null=True, unique=False, verbose_name='商品名称' )
@@ -390,7 +322,7 @@ class orders(BaseModel):
     __authSeparate__='是'#后台列表权限
     addtime = models.DateTimeField(auto_now_add=False, verbose_name=u'创建时间')
     orderid=models.CharField ( max_length=255,null=False,unique=True, verbose_name='订单编号' )
-    tablename=models.CharField ( max_length=255, null=True, unique=False,default='tushuxinxi', verbose_name='商品表名' )
+    tablename=models.CharField ( max_length=255, null=True, unique=False,default='shangpinxinxi', verbose_name='商品表名' )
     userid=models.BigIntegerField  ( null=False, unique=False, verbose_name='用户id' )
     goodid=models.BigIntegerField  ( null=False, unique=False, verbose_name='商品id' )
     goodname=models.CharField ( max_length=255, null=True, unique=False, verbose_name='商品名称' )
@@ -560,9 +492,9 @@ class smsregistercode(BaseModel):
     class Meta:
         db_table = 'smsregistercode'
         verbose_name = verbose_name_plural = '短信验证码'
-class discusstushuxinxi(BaseModel):
-    __doc__ = u'''discusstushuxinxi'''
-    __tablename__ = 'discusstushuxinxi'
+class discussshangpinxinxi(BaseModel):
+    __doc__ = u'''discussshangpinxinxi'''
+    __tablename__ = 'discussshangpinxinxi'
 
 
 
@@ -585,8 +517,8 @@ class discusstushuxinxi(BaseModel):
     reply=Text
     '''
     class Meta:
-        db_table = 'discusstushuxinxi'
-        verbose_name = verbose_name_plural = '图书信息评论表'
+        db_table = 'discussshangpinxinxi'
+        verbose_name = verbose_name_plural = '商品信息评论表'
 class discussqiugouxinxi(BaseModel):
     __doc__ = u'''discussqiugouxinxi'''
     __tablename__ = 'discussqiugouxinxi'

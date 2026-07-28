@@ -172,7 +172,7 @@
 							order.status = '已退款';
 							// 设置订单状态为取消
 							let res = await _this.$api.update('orders', order);
-                            if(order.tablename == `tushuxinxi` && order.type!=3){
+                            if(order.tablename == `shangpinxinxi` && order.type!=3){
                                 // 加回库存数量
                                 res = await _this.$api.info(order.tablename, order.goodid);
                                 if(res.code==0){
@@ -230,7 +230,7 @@
 							// 设置订单状态为取消
 							let res = await _this.$api.update('orders', order);
                             // 加回库存数量
-                            if(order.tablename == `tushuxinxi`){
+                            if(order.tablename == `shangpinxinxi`){
                                 res = await _this.$api.info(order.tablename, order.goodid);
                                 if(res.code==0){
                                     res.data.alllimittimes = res.data.alllimittimes + order.buynumber;

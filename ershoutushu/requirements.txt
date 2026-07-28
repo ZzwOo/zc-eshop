@@ -1,8 +1,6 @@
-django==2.0
-django-threadlocals
-pymysql
+Django>=5.2,<5.3
+pymysql>=1.1.1
+django-cors-headers>=4.0
 click
 requests
 xlrd==1.2.0
-django-cors-headers
-

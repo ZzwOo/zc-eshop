@@ -3,12 +3,25 @@ __author__ = 'ila'
 
 import json
 
-from flask import current_app as app
-from pyspark.ml.classification import LogisticRegression
-from pyspark.ml.clustering import KMeans
-from pyspark.ml.feature import VectorAssembler
-from pyspark.ml.regression import LinearRegression
-from pyspark.sql import SparkSession
+try:
+    from flask import current_app as app
+    from pyspark.ml.classification import LogisticRegression
+    from pyspark.ml.clustering import KMeans
+    from pyspark.ml.feature import VectorAssembler
+    from pyspark.ml.regression import LinearRegression
+    from pyspark.sql import SparkSession
+except ImportError:
+    app = None
+    LogisticRegression = None
+    KMeans = None
+    VectorAssembler = None
+    LinearRegression = None
+    SparkSession = None
+
+
+def _check_spark():
+    if SparkSession is None:
+        raise ImportError("pyspark 依赖未安装，无法使用 Spark 功能")
 
 
 def spark_read_mysql(sql, json_filename):
@@ -18,6 +31,7 @@ def spark_read_mysql(sql, json_filename):
     :param json_filename:
     :return:
     '''
+    _check_spark()
     df = app.spark.read.format("jdbc").options(url=app.jdbc_url,
                                                dbtable=sql).load()
     count = df.count()
@@ -38,6 +52,7 @@ def linear(table_name):
     :param table_name:
     :return:
     '''
+    _check_spark()
 
     spark = SparkSession.builder.appName("flask").getOrCreate()
 
@@ -64,6 +79,7 @@ def cluster(table_name):
     :param table_name:
     :return:
     '''
+    _check_spark()
 
     spark = SparkSession.builder.appName("flask").getOrCreate()
     dataset = spark.read.format("libsvm").table(table_name)
@@ -83,6 +99,8 @@ def selector(table_name, Cols):
     分类
     :return:
     '''
+    _check_spark()
+
     spark = SparkSession.builder.appName("flask").getOrCreate()
 
     data = spark.read.table(table_name)

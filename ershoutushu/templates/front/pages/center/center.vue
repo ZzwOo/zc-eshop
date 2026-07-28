@@ -229,15 +229,15 @@
 				}
 				let res;
 				if(uni.getStorageSync("userid")) {
-					res = await this.$api.recommend2('tushuxinxi', params);
+					res = await this.$api.recommend2('shangpinxinxi', params);
 				} else {
-					res = await this.$api.recommend('tushuxinxi', params);
+					res = await this.$api.recommend('shangpinxinxi', params);
 				}
 				console.log(res.data)
 				this.recommendList = res.data.list
-				this.recommendTable = 'tushuxinxi'
-				this.recommendTitle = 'tushumingcheng'
-				this.recommendPicture = 'tushufengmian'
+				this.recommendTable = 'shangpinxinxi'
+				this.recommendTitle = 'shangpinmingcheng'
+				this.recommendPicture = 'shangpinfengmian'
 				this.$forceUpdate()
 			},
 			recommendDetail(id) {

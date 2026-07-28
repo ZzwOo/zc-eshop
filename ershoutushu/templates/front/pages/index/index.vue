@@ -72,7 +72,7 @@
 			</view>
 			
 			<view class="title" :style='{"width":"100%","padding":"0 24rpx","margin":"0","background":"#D4CF5D"}'>
-				<view :style='{"fontSize":"48rpx","lineHeight":"88rpx","color":"#fff","textAlign":"center"}'>图书信息推荐</view>
+				<view :style='{"fontSize":"48rpx","lineHeight":"88rpx","color":"#fff","textAlign":"center"}'>商品信息推荐</view>
 			</view>
 			
 			<view v-if="false && 1 == 2" class="idea recommendIdea" :style='{"padding":"40rpx","flexWrap":"wrap","background":"#efefef","justifyContent":"space-between","display":"flex","height":"auto"}'>
@@ -89,11 +89,11 @@
 			<!-- 样式5 -->
 			<view class="list-box style5">
 				<swiper :style='{"width":"100%","padding":"30rpx 40rpx 50rpx","background":"#fff","height":"440rpx"}' class="swiper" :indicator-dots='true' :autoplay='true' :circular='true' indicator-active-color='#000000' indicator-color='rgba(0, 0, 0, .3)' :duration='500' :interval='5000' :vertical='true'>
-					<swiper-item :style='{"width":"100%","overflow":"hidden","borderRadius":"16rpx","background":"#fff","height":"360rpx"}' @tap="onDetailTap('tushuxinxi',product.id)" v-for="(product,index) in tushuxinxilist" :key="index">
-						<image :style='{"width":"100%","objectFit":"cover","display":"block","height":"360rpx"}' class="list-item-image" mode="aspectFill" v-if="product.tushufengmian.substring(0,4)=='http'" :src="product.tushufengmian"></image>
-						<image :style='{"width":"100%","objectFit":"cover","display":"block","height":"360rpx"}' class="list-item-image" mode="aspectFill" v-else :src="product.tushufengmian?baseUrl+product.tushufengmian.split(',')[0]:''"></image>
+					<swiper-item :style='{"width":"100%","overflow":"hidden","borderRadius":"16rpx","background":"#fff","height":"360rpx"}' @tap="onDetailTap('shangpinxinxi',product.id)" v-for="(product,index) in shangpinxinxilist" :key="index">
+						<image :style='{"width":"100%","objectFit":"cover","display":"block","height":"360rpx"}' class="list-item-image" mode="aspectFill" v-if="product.shangpinfengmian.substring(0,4)=='http'" :src="product.shangpinfengmian"></image>
+						<image :style='{"width":"100%","objectFit":"cover","display":"block","height":"360rpx"}' class="list-item-image" mode="aspectFill" v-else :src="product.shangpinfengmian?baseUrl+product.shangpinfengmian.split(',')[0]:''"></image>
 						<view :style='{"width":"100%","padding":"10rpx","position":"absolute","left":"0","background":"rgba(223,216,204,0.7)","bottom":"0"}'>
-							<view :style='{"padding":"0 20rpx","lineHeight":"1.5","fontSize":"28rpx","color":"#000000"}'>{{product.tushumingcheng}}</view>
+							<view :style='{"padding":"0 20rpx","lineHeight":"1.5","fontSize":"28rpx","color":"#000000"}'>{{product.shangpinmingcheng}}</view>
 							<view :style='{"padding":"0 20rpx"}'>
 							  <text class="icon iconfont icon-shijian21" :style='{"margin":"0 4rpx 0 0","lineHeight":"1.5","fontSize":"24rpx","color":"#000000"}'></text>
 							  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{product.addtime}}</text>
@@ -140,7 +140,7 @@
 		  
 			<view class="title" :style='{"width":"100%","padding":"0 24rpx","margin":"0","background":"#D4CF5D","justifyContent":"space-between","display":"flex"}'>
 				<view :style='{"color":"#fff","fontSize":"48rpx","lineHeight":"88rpx"}'>资源分享</view>
-				<view :style='{"alignItems":"center","justifyContent":"center","display":"flex"}' @tap="onPageTap('ziyuanfenxiang')">
+				<view :style='{"alignItems":"center","justifyContent":"center","display":"flex"}' @tap="onPageTap('shangpinxinxi')">
 				  <text :style='{"color":"#fff","fontSize":"28rpx"}'>更多</text>
 				  <text class="icon iconfont icon-gengduo1" :style='{"color":"#fff","fontSize":"28rpx"}'></text>
 				</view>
@@ -159,122 +159,122 @@
 		  <!-- 样式4 -->
 		  <view v-if="4 == 4" class="list-box style4" :style='{"width":"100%","padding":"24rpx","margin":"0","height":"auto"}'>
 			<view class="list-item" :style='{"width":"100%","padding":"0","margin":"0 0 20rpx","justifyContent":"space-between","display":"flex","height":"auto"}'>
-			  <view v-if="homeziyuanfenxianglist.length > 0" @tap="onDetailTap('ziyuanfenxiang',homeziyuanfenxianglist[0].id)" class="box box1" :style='{"padding":"0","margin":"0","overflow":"hidden","borderRadius":"20rpx","width":"60%","position":"relative","height":"auto"}'>
-				<image :style='{"width":"100%","objectFit":"cover","display":"block","height":"672rpx"}' class="list-item-image" mode="aspectFill" v-if="homeziyuanfenxianglist[0].ziyuantupian.substring(0,4)=='http'" :src="homeziyuanfenxianglist[0].ziyuantupian"></image>
-				<image :style='{"width":"100%","objectFit":"cover","display":"block","height":"672rpx"}' class="list-item-image" mode="aspectFill" v-else :src="homeziyuanfenxianglist[0].ziyuantupian?baseUrl+homeziyuanfenxianglist[0].ziyuantupian.split(',')[0]:''"></image>
+			  <view v-if="homeshangpinxinxilist.length > 0" @tap="onDetailTap('shangpinxinxi',homeshangpinxinxilist[0].id)" class="box box1" :style='{"padding":"0","margin":"0","overflow":"hidden","borderRadius":"20rpx","width":"60%","position":"relative","height":"auto"}'>
+				<image :style='{"width":"100%","objectFit":"cover","display":"block","height":"672rpx"}' class="list-item-image" mode="aspectFill" v-if="homeshangpinxinxilist[0].shangpinfengmian.substring(0,4)=='http'" :src="homeshangpinxinxilist[0].shangpinfengmian"></image>
+				<image :style='{"width":"100%","objectFit":"cover","display":"block","height":"672rpx"}' class="list-item-image" mode="aspectFill" v-else :src="homeshangpinxinxilist[0].shangpinfengmian?baseUrl+homeshangpinxinxilist[0].shangpinfengmian.split(',')[0]:''"></image>
 				<view :style='{"width":"100%","position":"absolute","left":"0","bottom":"0","background":"rgba(223,216,204,0.7)"}'>
-					<view :style='{"padding":"0 20rpx","lineHeight":"1.5","fontSize":"32rpx","color":"#000000"}' class="title ">{{homeziyuanfenxianglist[0].ziyuanmingcheng}}</view>
+					<view :style='{"padding":"0 20rpx","lineHeight":"1.5","fontSize":"32rpx","color":"#000000"}' class="title ">{{homeshangpinxinxilist[0].shangpinmingcheng}}</view>
 					<view :style='{"padding":"0 20rpx","display":"none"}'>
 					  <text class="icon iconfont icon-shijian21" :style='{"margin":"0 4rpx 0 0","lineHeight":"1.5","fontSize":"24rpx","color":"#000000"}'></text>
-					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeziyuanfenxianglist[0].addtime}}</text>
+					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeshangpinxinxilist[0].addtime}}</text>
 					</view>
 					<view :style='{"padding":"0 20rpx","display":"none"}'>
 					  <text class="icon iconfont icon-geren16" :style='{"margin":"0 4rpx 0 0","lineHeight":"1.5","fontSize":"24rpx","color":"#000000"}'></text>
-					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeziyuanfenxianglist[0].shangjiazhanghao}}</text>
+					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeshangpinxinxilist[0].shangjiazhanghao}}</text>
 					</view>
 					<view :style='{"padding":"0 20rpx","display":"none"}'>
 					  <text class="icon iconfont icon-shoucang10" :style='{"margin":"0 4rpx 0 0","lineHeight":"1.5","fontSize":"24rpx","color":"#000000"}'></text>
-					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeziyuanfenxianglist[0].storeupnum}}</text>
+					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeshangpinxinxilist[0].storeupnum}}</text>
 					</view>
 				</view>
 			  </view>
 			  <view class="list-item-body" :style='{"width":"38%","padding":"0","margin":"0","height":"auto"}'>
-				<view v-if="homeziyuanfenxianglist.length > 1" @tap="onDetailTap('ziyuanfenxiang',homeziyuanfenxianglist[1].id)" class="box box2" :style='{"padding":"0","margin":"0 0 20rpx","overflow":"hidden","borderRadius":"20rpx","width":"100%","position":"relative","height":"auto"}'>
-				  <image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-if="homeziyuanfenxianglist[1].ziyuantupian.substring(0,4)=='http'" :src="homeziyuanfenxianglist[1].ziyuantupian"></image>
-				  <image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-else :src="homeziyuanfenxianglist[1].ziyuantupian?baseUrl+homeziyuanfenxianglist[1].ziyuantupian.split(',')[0]:''"></image>
+				<view v-if="homeshangpinxinxilist.length > 1" @tap="onDetailTap('shangpinxinxi',homeshangpinxinxilist[1].id)" class="box box2" :style='{"padding":"0","margin":"0 0 20rpx","overflow":"hidden","borderRadius":"20rpx","width":"100%","position":"relative","height":"auto"}'>
+				  <image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-if="homeshangpinxinxilist[1].shangpinfengmian.substring(0,4)=='http'" :src="homeshangpinxinxilist[1].shangpinfengmian"></image>
+				  <image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-else :src="homeshangpinxinxilist[1].shangpinfengmian?baseUrl+homeshangpinxinxilist[1].shangpinfengmian.split(',')[0]:''"></image>
 				  <view :style='{"width":"100%","position":"absolute","left":"0","bottom":"0","background":"rgba(223,216,204,0.7)"}'>
-					<view :style='{"padding":"0 20rpx","lineHeight":"1.5","fontSize":"32rpx","color":"#000000"}' class="title ">{{homeziyuanfenxianglist[1].ziyuanmingcheng}}</view>
+					<view :style='{"padding":"0 20rpx","lineHeight":"1.5","fontSize":"32rpx","color":"#000000"}' class="title ">{{homeshangpinxinxilist[1].shangpinmingcheng}}</view>
 					<view :style='{"padding":"0 20rpx","display":"none"}'>
 					  <text class="icon iconfont icon-shijian21" :style='{"margin":"0 4rpx 0 0","lineHeight":"1.5","fontSize":"24rpx","color":"#000000"}'></text>
-					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeziyuanfenxianglist[1].addtime}}</text>
+					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeshangpinxinxilist[1].addtime}}</text>
 					</view>
 					<view :style='{"padding":"0 20rpx","display":"none"}'>
 					  <text class="icon iconfont icon-geren16" :style='{"margin":"0 4rpx 0 0","lineHeight":"1.5","fontSize":"24rpx","color":"#000000"}'></text>
-					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeziyuanfenxianglist[1].shangjiazhanghao}}</text>
+					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeshangpinxinxilist[1].shangjiazhanghao}}</text>
 					</view>
 					<view :style='{"padding":"0 20rpx","display":"none"}'>
 					  <text class="icon iconfont icon-shoucang10" :style='{"margin":"0 4rpx 0 0","lineHeight":"1.5","fontSize":"24rpx","color":"#000000"}'></text>
-					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeziyuanfenxianglist[1].storeupnum}}</text>
+					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeshangpinxinxilist[1].storeupnum}}</text>
 					</view>
 				  </view>
 				</view>
-				<view v-if="homeziyuanfenxianglist.length > 2" @tap="onDetailTap('ziyuanfenxiang',homeziyuanfenxianglist[2].id)" class="box box3" :style='{"padding":"0","margin":"0","overflow":"hidden","borderRadius":"20rpx","width":"100%","position":"relative","height":"auto"}'>
-				  <image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-if="homeziyuanfenxianglist[2].ziyuantupian.substring(0,4)=='http'" :src="homeziyuanfenxianglist[2].ziyuantupian"></image>
-				  <image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-else :src="homeziyuanfenxianglist[2].ziyuantupian?baseUrl+homeziyuanfenxianglist[2].ziyuantupian.split(',')[0]:''"></image>
+				<view v-if="homeshangpinxinxilist.length > 2" @tap="onDetailTap('shangpinxinxi',homeshangpinxinxilist[2].id)" class="box box3" :style='{"padding":"0","margin":"0","overflow":"hidden","borderRadius":"20rpx","width":"100%","position":"relative","height":"auto"}'>
+				  <image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-if="homeshangpinxinxilist[2].shangpinfengmian.substring(0,4)=='http'" :src="homeshangpinxinxilist[2].shangpinfengmian"></image>
+				  <image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-else :src="homeshangpinxinxilist[2].shangpinfengmian?baseUrl+homeshangpinxinxilist[2].shangpinfengmian.split(',')[0]:''"></image>
 				  <view :style='{"width":"100%","position":"absolute","left":"0","bottom":"0","background":"rgba(223,216,204,0.7)"}'>
-					<view :style='{"padding":"0 20rpx","lineHeight":"1.5","fontSize":"32rpx","color":"#000000"}' class="title ">{{homeziyuanfenxianglist[2].ziyuanmingcheng}}</view>
+					<view :style='{"padding":"0 20rpx","lineHeight":"1.5","fontSize":"32rpx","color":"#000000"}' class="title ">{{homeshangpinxinxilist[2].shangpinmingcheng}}</view>
 					<view :style='{"padding":"0 20rpx","display":"none"}'>
 					  <text class="icon iconfont icon-shijian21" :style='{"margin":"0 4rpx 0 0","lineHeight":"1.5","fontSize":"24rpx","color":"#000000"}'></text>
-					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeziyuanfenxianglist[2].addtime}}</text>
+					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeshangpinxinxilist[2].addtime}}</text>
 					</view>
 					<view :style='{"padding":"0 20rpx","display":"none"}'>
 					  <text class="icon iconfont icon-geren16" :style='{"margin":"0 4rpx 0 0","lineHeight":"1.5","fontSize":"24rpx","color":"#000000"}'></text>
-					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeziyuanfenxianglist[2].shangjiazhanghao}}</text>
+					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeshangpinxinxilist[2].shangjiazhanghao}}</text>
 					</view>
 					<view :style='{"padding":"0 20rpx","display":"none"}'>
 					  <text class="icon iconfont icon-shoucang10" :style='{"margin":"0 4rpx 0 0","lineHeight":"1.5","fontSize":"24rpx","color":"#000000"}'></text>
-					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeziyuanfenxianglist[2].storeupnum}}</text>
+					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeshangpinxinxilist[2].storeupnum}}</text>
 					</view>
 				  </view>
 				</view>
 			  </view>
 			</view>
 			<view class="list-item" :style='{"width":"100%","padding":"0","margin":"0 0 20rpx","justifyContent":"space-between","display":"flex","height":"auto"}'>
-			  <view v-if="homeziyuanfenxianglist.length > 3" @tap="onDetailTap('ziyuanfenxiang',homeziyuanfenxianglist[3].id)" class="box box4" :style='{"padding":"0","margin":"0","overflow":"hidden","borderRadius":"20rpx","width":"60%","position":"relative","height":"auto"}'>
-				<image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-if="homeziyuanfenxianglist[3].ziyuantupian.substring(0,4)=='http'" :src="homeziyuanfenxianglist[3].ziyuantupian"></image>
-				<image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-else :src="homeziyuanfenxianglist[3].ziyuantupian?baseUrl+homeziyuanfenxianglist[3].ziyuantupian.split(',')[0]:''"></image>
+			  <view v-if="homeshangpinxinxilist.length > 3" @tap="onDetailTap('shangpinxinxi',homeshangpinxinxilist[3].id)" class="box box4" :style='{"padding":"0","margin":"0","overflow":"hidden","borderRadius":"20rpx","width":"60%","position":"relative","height":"auto"}'>
+				<image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-if="homeshangpinxinxilist[3].shangpinfengmian.substring(0,4)=='http'" :src="homeshangpinxinxilist[3].shangpinfengmian"></image>
+				<image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-else :src="homeshangpinxinxilist[3].shangpinfengmian?baseUrl+homeshangpinxinxilist[3].shangpinfengmian.split(',')[0]:''"></image>
 				<view :style='{"width":"100%","position":"absolute","left":"0","bottom":"0","background":"rgba(223,216,204,0.7)"}'>
-					<view :style='{"padding":"0 20rpx","lineHeight":"1.5","fontSize":"32rpx","color":"#000000"}' class="title ">{{homeziyuanfenxianglist[3].ziyuanmingcheng}}</view>
+					<view :style='{"padding":"0 20rpx","lineHeight":"1.5","fontSize":"32rpx","color":"#000000"}' class="title ">{{homeshangpinxinxilist[3].shangpinmingcheng}}</view>
 					<view :style='{"padding":"0 20rpx","display":"none"}'>
 					  <text class="icon iconfont icon-shijian21" :style='{"margin":"0 4rpx 0 0","lineHeight":"1.5","fontSize":"24rpx","color":"#000000"}'></text>
-					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeziyuanfenxianglist[3].addtime}}</text>
+					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeshangpinxinxilist[3].addtime}}</text>
 					</view>
 					<view :style='{"padding":"0 20rpx","display":"none"}'>
 					  <text class="icon iconfont icon-geren16" :style='{"margin":"0 4rpx 0 0","lineHeight":"1.5","fontSize":"24rpx","color":"#000000"}'></text>
-					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeziyuanfenxianglist[3].shangjiazhanghao}}</text>
+					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeshangpinxinxilist[3].shangjiazhanghao}}</text>
 					</view>
 					<view :style='{"padding":"0 20rpx","display":"none"}'>
 					  <text class="icon iconfont icon-shoucang10" :style='{"margin":"0 4rpx 0 0","lineHeight":"1.5","fontSize":"24rpx","color":"#000000"}'></text>
-					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeziyuanfenxianglist[3].storeupnum}}</text>
+					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeshangpinxinxilist[3].storeupnum}}</text>
 					</view>
 				</view>
 			  </view>
-			  <view v-if="homeziyuanfenxianglist.length > 4" @tap="onDetailTap('ziyuanfenxiang',homeziyuanfenxianglist[4].id)" class="box box5" :style='{"padding":"0","margin":"0","overflow":"hidden","borderRadius":"20rpx","width":"38%","position":"relative","height":"auto"}'>
-				<image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-if="homeziyuanfenxianglist[4].ziyuantupian.substring(0,4)=='http'" :src="homeziyuanfenxianglist[4].ziyuantupian"></image>
-				<image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-else :src="homeziyuanfenxianglist[4].ziyuantupian?baseUrl+homeziyuanfenxianglist[4].ziyuantupian.split(',')[0]:''"></image>
+			  <view v-if="homeshangpinxinxilist.length > 4" @tap="onDetailTap('shangpinxinxi',homeshangpinxinxilist[4].id)" class="box box5" :style='{"padding":"0","margin":"0","overflow":"hidden","borderRadius":"20rpx","width":"38%","position":"relative","height":"auto"}'>
+				<image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-if="homeshangpinxinxilist[4].shangpinfengmian.substring(0,4)=='http'" :src="homeshangpinxinxilist[4].shangpinfengmian"></image>
+				<image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-else :src="homeshangpinxinxilist[4].shangpinfengmian?baseUrl+homeshangpinxinxilist[4].shangpinfengmian.split(',')[0]:''"></image>
 				<view :style='{"width":"100%","position":"absolute","left":"0","bottom":"0","background":"rgba(223,216,204,0.7)"}'>
-					<view :style='{"padding":"0 20rpx","lineHeight":"1.5","fontSize":"32rpx","color":"#000000"}' class="title ">{{homeziyuanfenxianglist[4].ziyuanmingcheng}}</view>
+					<view :style='{"padding":"0 20rpx","lineHeight":"1.5","fontSize":"32rpx","color":"#000000"}' class="title ">{{homeshangpinxinxilist[4].shangpinmingcheng}}</view>
 					<view :style='{"padding":"0 20rpx","display":"none"}'>
 					  <text class="icon iconfont icon-shijian21" :style='{"margin":"0 4rpx 0 0","lineHeight":"1.5","fontSize":"24rpx","color":"#000000"}'></text>
-					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeziyuanfenxianglist[4].addtime}}</text>
+					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeshangpinxinxilist[4].addtime}}</text>
 					</view>
 					<view :style='{"padding":"0 20rpx","display":"none"}'>
 					  <text class="icon iconfont icon-geren16" :style='{"margin":"0 4rpx 0 0","lineHeight":"1.5","fontSize":"24rpx","color":"#000000"}'></text>
-					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeziyuanfenxianglist[4].shangjiazhanghao}}</text>
+					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeshangpinxinxilist[4].shangjiazhanghao}}</text>
 					</view>
 					<view :style='{"padding":"0 20rpx","display":"none"}'>
 					  <text class="icon iconfont icon-shoucang10" :style='{"margin":"0 4rpx 0 0","lineHeight":"1.5","fontSize":"24rpx","color":"#000000"}'></text>
-					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeziyuanfenxianglist[4].storeupnum}}</text>
+					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeshangpinxinxilist[4].storeupnum}}</text>
 					</view>
 				</view>
 			  </view>
 			</view>
-			<view v-if="homeziyuanfenxianglist.length > 5" @tap="onDetailTap('ziyuanfenxiang',homeziyuanfenxianglist[5].id)" class="box box6" :style='{"padding":"0","margin":"0","overflow":"hidden","borderRadius":"20rpx","width":"100%","position":"relative","height":"auto"}'>
-			  <image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-if="homeziyuanfenxianglist[5].ziyuantupian.substring(0,4)=='http'" :src="homeziyuanfenxianglist[5].ziyuantupian"></image>
-			  <image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-else :src="homeziyuanfenxianglist[5].ziyuantupian?baseUrl+homeziyuanfenxianglist[5].ziyuantupian.split(',')[0]:''"></image>
+			<view v-if="homeshangpinxinxilist.length > 5" @tap="onDetailTap('shangpinxinxi',homeshangpinxinxilist[5].id)" class="box box6" :style='{"padding":"0","margin":"0","overflow":"hidden","borderRadius":"20rpx","width":"100%","position":"relative","height":"auto"}'>
+			  <image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-if="homeshangpinxinxilist[5].shangpinfengmian.substring(0,4)=='http'" :src="homeshangpinxinxilist[5].shangpinfengmian"></image>
+			  <image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-else :src="homeshangpinxinxilist[5].shangpinfengmian?baseUrl+homeshangpinxinxilist[5].shangpinfengmian.split(',')[0]:''"></image>
 				<view :style='{"width":"100%","position":"absolute","left":"0","bottom":"0","background":"rgba(223,216,204,0.7)"}'>
-					<view :style='{"padding":"0 20rpx","lineHeight":"1.5","fontSize":"32rpx","color":"#000000"}' class="title ">{{homeziyuanfenxianglist[5].ziyuanmingcheng}}</view>
+					<view :style='{"padding":"0 20rpx","lineHeight":"1.5","fontSize":"32rpx","color":"#000000"}' class="title ">{{homeshangpinxinxilist[5].shangpinmingcheng}}</view>
 					<view :style='{"padding":"0 20rpx","display":"none"}'>
 					  <text class="icon iconfont icon-shijian21" :style='{"margin":"0 4rpx 0 0","lineHeight":"1.5","fontSize":"24rpx","color":"#000000"}'></text>
-					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeziyuanfenxianglist[5].addtime}}</text>
+					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeshangpinxinxilist[5].addtime}}</text>
 					</view>
 					<view :style='{"padding":"0 20rpx","display":"none"}'>
 					  <text class="icon iconfont icon-geren16" :style='{"margin":"0 4rpx 0 0","lineHeight":"1.5","fontSize":"24rpx","color":"#000000"}'></text>
-					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeziyuanfenxianglist[5].shangjiazhanghao}}</text>
+					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeshangpinxinxilist[5].shangjiazhanghao}}</text>
 					</view>
 					<view :style='{"padding":"0 20rpx","display":"none"}'>
 					  <text class="icon iconfont icon-shoucang10" :style='{"margin":"0 4rpx 0 0","lineHeight":"1.5","fontSize":"24rpx","color":"#000000"}'></text>
-					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeziyuanfenxianglist[5].storeupnum}}</text>
+					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeshangpinxinxilist[5].storeupnum}}</text>
 					</view>
 				</view>
 			</view>
@@ -323,10 +323,10 @@
 		  <view v-if="4 == 4" class="list-box style4" :style='{"width":"100%","padding":"24rpx","margin":"0","height":"auto"}'>
 			<view class="list-item" :style='{"width":"100%","padding":"0","margin":"0 0 20rpx","justifyContent":"space-between","display":"flex","height":"auto"}'>
 			  <view v-if="homeqiugouxinxilist.length > 0" @tap="onDetailTap('qiugouxinxi',homeqiugouxinxilist[0].id)" class="box box1" :style='{"padding":"0","margin":"0","overflow":"hidden","borderRadius":"20rpx","width":"60%","position":"relative","height":"auto"}'>
-				<image :style='{"width":"100%","objectFit":"cover","display":"block","height":"672rpx"}' class="list-item-image" mode="aspectFill" v-if="homeqiugouxinxilist[0].tushufengmian.substring(0,4)=='http'" :src="homeqiugouxinxilist[0].tushufengmian"></image>
-				<image :style='{"width":"100%","objectFit":"cover","display":"block","height":"672rpx"}' class="list-item-image" mode="aspectFill" v-else :src="homeqiugouxinxilist[0].tushufengmian?baseUrl+homeqiugouxinxilist[0].tushufengmian.split(',')[0]:''"></image>
+				<image :style='{"width":"100%","objectFit":"cover","display":"block","height":"672rpx"}' class="list-item-image" mode="aspectFill" v-if="homeqiugouxinxilist[0].shangpinfengmian.substring(0,4)=='http'" :src="homeqiugouxinxilist[0].shangpinfengmian"></image>
+				<image :style='{"width":"100%","objectFit":"cover","display":"block","height":"672rpx"}' class="list-item-image" mode="aspectFill" v-else :src="homeqiugouxinxilist[0].shangpinfengmian?baseUrl+homeqiugouxinxilist[0].shangpinfengmian.split(',')[0]:''"></image>
 				<view :style='{"width":"100%","position":"absolute","left":"0","bottom":"0","background":"rgba(223,216,204,0.7)"}'>
-					<view :style='{"padding":"0 20rpx","lineHeight":"1.5","fontSize":"32rpx","color":"#000000"}' class="title ">{{homeqiugouxinxilist[0].tushumingcheng}}</view>
+					<view :style='{"padding":"0 20rpx","lineHeight":"1.5","fontSize":"32rpx","color":"#000000"}' class="title ">{{homeqiugouxinxilist[0].shangpinmingcheng}}</view>
 					<view :style='{"padding":"0 20rpx","display":"none"}'>
 					  <text class="icon iconfont icon-shijian21" :style='{"margin":"0 4rpx 0 0","lineHeight":"1.5","fontSize":"24rpx","color":"#000000"}'></text>
 					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeqiugouxinxilist[0].addtime}}</text>
@@ -339,10 +339,10 @@
 			  </view>
 			  <view class="list-item-body" :style='{"width":"38%","padding":"0","margin":"0","height":"auto"}'>
 				<view v-if="homeqiugouxinxilist.length > 1" @tap="onDetailTap('qiugouxinxi',homeqiugouxinxilist[1].id)" class="box box2" :style='{"padding":"0","margin":"0 0 20rpx","overflow":"hidden","borderRadius":"20rpx","width":"100%","position":"relative","height":"auto"}'>
-				  <image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-if="homeqiugouxinxilist[1].tushufengmian.substring(0,4)=='http'" :src="homeqiugouxinxilist[1].tushufengmian"></image>
-				  <image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-else :src="homeqiugouxinxilist[1].tushufengmian?baseUrl+homeqiugouxinxilist[1].tushufengmian.split(',')[0]:''"></image>
+				  <image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-if="homeqiugouxinxilist[1].shangpinfengmian.substring(0,4)=='http'" :src="homeqiugouxinxilist[1].shangpinfengmian"></image>
+				  <image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-else :src="homeqiugouxinxilist[1].shangpinfengmian?baseUrl+homeqiugouxinxilist[1].shangpinfengmian.split(',')[0]:''"></image>
 				  <view :style='{"width":"100%","position":"absolute","left":"0","bottom":"0","background":"rgba(223,216,204,0.7)"}'>
-					<view :style='{"padding":"0 20rpx","lineHeight":"1.5","fontSize":"32rpx","color":"#000000"}' class="title ">{{homeqiugouxinxilist[1].tushumingcheng}}</view>
+					<view :style='{"padding":"0 20rpx","lineHeight":"1.5","fontSize":"32rpx","color":"#000000"}' class="title ">{{homeqiugouxinxilist[1].shangpinmingcheng}}</view>
 					<view :style='{"padding":"0 20rpx","display":"none"}'>
 					  <text class="icon iconfont icon-shijian21" :style='{"margin":"0 4rpx 0 0","lineHeight":"1.5","fontSize":"24rpx","color":"#000000"}'></text>
 					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeqiugouxinxilist[1].addtime}}</text>
@@ -354,10 +354,10 @@
 				  </view>
 				</view>
 				<view v-if="homeqiugouxinxilist.length > 2" @tap="onDetailTap('qiugouxinxi',homeqiugouxinxilist[2].id)" class="box box3" :style='{"padding":"0","margin":"0","overflow":"hidden","borderRadius":"20rpx","width":"100%","position":"relative","height":"auto"}'>
-				  <image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-if="homeqiugouxinxilist[2].tushufengmian.substring(0,4)=='http'" :src="homeqiugouxinxilist[2].tushufengmian"></image>
-				  <image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-else :src="homeqiugouxinxilist[2].tushufengmian?baseUrl+homeqiugouxinxilist[2].tushufengmian.split(',')[0]:''"></image>
+				  <image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-if="homeqiugouxinxilist[2].shangpinfengmian.substring(0,4)=='http'" :src="homeqiugouxinxilist[2].shangpinfengmian"></image>
+				  <image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-else :src="homeqiugouxinxilist[2].shangpinfengmian?baseUrl+homeqiugouxinxilist[2].shangpinfengmian.split(',')[0]:''"></image>
 				  <view :style='{"width":"100%","position":"absolute","left":"0","bottom":"0","background":"rgba(223,216,204,0.7)"}'>
-					<view :style='{"padding":"0 20rpx","lineHeight":"1.5","fontSize":"32rpx","color":"#000000"}' class="title ">{{homeqiugouxinxilist[2].tushumingcheng}}</view>
+					<view :style='{"padding":"0 20rpx","lineHeight":"1.5","fontSize":"32rpx","color":"#000000"}' class="title ">{{homeqiugouxinxilist[2].shangpinmingcheng}}</view>
 					<view :style='{"padding":"0 20rpx","display":"none"}'>
 					  <text class="icon iconfont icon-shijian21" :style='{"margin":"0 4rpx 0 0","lineHeight":"1.5","fontSize":"24rpx","color":"#000000"}'></text>
 					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeqiugouxinxilist[2].addtime}}</text>
@@ -372,10 +372,10 @@
 			</view>
 			<view class="list-item" :style='{"width":"100%","padding":"0","margin":"0 0 20rpx","justifyContent":"space-between","display":"flex","height":"auto"}'>
 			  <view v-if="homeqiugouxinxilist.length > 3" @tap="onDetailTap('qiugouxinxi',homeqiugouxinxilist[3].id)" class="box box4" :style='{"padding":"0","margin":"0","overflow":"hidden","borderRadius":"20rpx","width":"60%","position":"relative","height":"auto"}'>
-				<image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-if="homeqiugouxinxilist[3].tushufengmian.substring(0,4)=='http'" :src="homeqiugouxinxilist[3].tushufengmian"></image>
-				<image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-else :src="homeqiugouxinxilist[3].tushufengmian?baseUrl+homeqiugouxinxilist[3].tushufengmian.split(',')[0]:''"></image>
+				<image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-if="homeqiugouxinxilist[3].shangpinfengmian.substring(0,4)=='http'" :src="homeqiugouxinxilist[3].shangpinfengmian"></image>
+				<image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-else :src="homeqiugouxinxilist[3].shangpinfengmian?baseUrl+homeqiugouxinxilist[3].shangpinfengmian.split(',')[0]:''"></image>
 				<view :style='{"width":"100%","position":"absolute","left":"0","bottom":"0","background":"rgba(223,216,204,0.7)"}'>
-					<view :style='{"padding":"0 20rpx","lineHeight":"1.5","fontSize":"32rpx","color":"#000000"}' class="title ">{{homeqiugouxinxilist[3].tushumingcheng}}</view>
+					<view :style='{"padding":"0 20rpx","lineHeight":"1.5","fontSize":"32rpx","color":"#000000"}' class="title ">{{homeqiugouxinxilist[3].shangpinmingcheng}}</view>
 					<view :style='{"padding":"0 20rpx","display":"none"}'>
 					  <text class="icon iconfont icon-shijian21" :style='{"margin":"0 4rpx 0 0","lineHeight":"1.5","fontSize":"24rpx","color":"#000000"}'></text>
 					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeqiugouxinxilist[3].addtime}}</text>
@@ -387,10 +387,10 @@
 				</view>
 			  </view>
 			  <view v-if="homeqiugouxinxilist.length > 4" @tap="onDetailTap('qiugouxinxi',homeqiugouxinxilist[4].id)" class="box box5" :style='{"padding":"0","margin":"0","overflow":"hidden","borderRadius":"20rpx","width":"38%","position":"relative","height":"auto"}'>
-				<image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-if="homeqiugouxinxilist[4].tushufengmian.substring(0,4)=='http'" :src="homeqiugouxinxilist[4].tushufengmian"></image>
-				<image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-else :src="homeqiugouxinxilist[4].tushufengmian?baseUrl+homeqiugouxinxilist[4].tushufengmian.split(',')[0]:''"></image>
+				<image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-if="homeqiugouxinxilist[4].shangpinfengmian.substring(0,4)=='http'" :src="homeqiugouxinxilist[4].shangpinfengmian"></image>
+				<image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-else :src="homeqiugouxinxilist[4].shangpinfengmian?baseUrl+homeqiugouxinxilist[4].shangpinfengmian.split(',')[0]:''"></image>
 				<view :style='{"width":"100%","position":"absolute","left":"0","bottom":"0","background":"rgba(223,216,204,0.7)"}'>
-					<view :style='{"padding":"0 20rpx","lineHeight":"1.5","fontSize":"32rpx","color":"#000000"}' class="title ">{{homeqiugouxinxilist[4].tushumingcheng}}</view>
+					<view :style='{"padding":"0 20rpx","lineHeight":"1.5","fontSize":"32rpx","color":"#000000"}' class="title ">{{homeqiugouxinxilist[4].shangpinmingcheng}}</view>
 					<view :style='{"padding":"0 20rpx","display":"none"}'>
 					  <text class="icon iconfont icon-shijian21" :style='{"margin":"0 4rpx 0 0","lineHeight":"1.5","fontSize":"24rpx","color":"#000000"}'></text>
 					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeqiugouxinxilist[4].addtime}}</text>
@@ -403,10 +403,10 @@
 			  </view>
 			</view>
 			<view v-if="homeqiugouxinxilist.length > 5" @tap="onDetailTap('qiugouxinxi',homeqiugouxinxilist[5].id)" class="box box6" :style='{"padding":"0","margin":"0","overflow":"hidden","borderRadius":"20rpx","width":"100%","position":"relative","height":"auto"}'>
-			  <image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-if="homeqiugouxinxilist[5].tushufengmian.substring(0,4)=='http'" :src="homeqiugouxinxilist[5].tushufengmian"></image>
-			  <image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-else :src="homeqiugouxinxilist[5].tushufengmian?baseUrl+homeqiugouxinxilist[5].tushufengmian.split(',')[0]:''"></image>
+			  <image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-if="homeqiugouxinxilist[5].shangpinfengmian.substring(0,4)=='http'" :src="homeqiugouxinxilist[5].shangpinfengmian"></image>
+			  <image :style='{"width":"100%","objectFit":"cover","display":"block","height":"328rpx"}' class="list-item-image" mode="aspectFill" v-else :src="homeqiugouxinxilist[5].shangpinfengmian?baseUrl+homeqiugouxinxilist[5].shangpinfengmian.split(',')[0]:''"></image>
 				<view :style='{"width":"100%","position":"absolute","left":"0","bottom":"0","background":"rgba(223,216,204,0.7)"}'>
-					<view :style='{"padding":"0 20rpx","lineHeight":"1.5","fontSize":"32rpx","color":"#000000"}' class="title ">{{homeqiugouxinxilist[5].tushumingcheng}}</view>
+					<view :style='{"padding":"0 20rpx","lineHeight":"1.5","fontSize":"32rpx","color":"#000000"}' class="title ">{{homeqiugouxinxilist[5].shangpinmingcheng}}</view>
 					<view :style='{"padding":"0 20rpx","display":"none"}'>
 					  <text class="icon iconfont icon-shijian21" :style='{"margin":"0 4rpx 0 0","lineHeight":"1.5","fontSize":"24rpx","color":"#000000"}'></text>
 					  <text :style='{"color":"#000000","lineHeight":"1.5","fontSize":"24rpx"}'>{{homeqiugouxinxilist[5].addtime}}</text>
@@ -673,8 +673,8 @@
 
 				//轮播
 				swiperList: [],
-				tushuxinxilist: [],
-				homeziyuanfenxianglist: [],
+				shangpinxinxilist: [],
+				homeshangpinxinxilist: [],
 				homeqiugouxinxilist: [],
 				homegonggaoxinxilist: [],
 				news: [],
@@ -1144,8 +1144,8 @@
 					page:1,
 					limit: 6,
 				}
-				res = await this.$api.list('ziyuanfenxiang', params);
-				this.homeziyuanfenxianglist = res.data.list
+				res = await this.$api.list('shangpinxinxi', params);
+				this.homeshangpinxinxilist = res.data.list
 				
 
 				params = {
@@ -1178,11 +1178,11 @@
 					limit: 4,
 				}
 				if(uni.getStorageSync("userid")) {
-					res = await this.$api.recommend2('tushuxinxi', params);
+					res = await this.$api.recommend2('shangpinxinxi', params);
 				} else {
-					res = await this.$api.recommend('tushuxinxi', params);
+					res = await this.$api.recommend('shangpinxinxi', params);
 				}
-				this.tushuxinxilist = res.data.list
+				this.shangpinxinxilist = res.data.list
 				
 
 			},

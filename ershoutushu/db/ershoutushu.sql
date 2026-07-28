@@ -94,7 +94,7 @@ DROP TABLE IF EXISTS `cart`;
 CREATE TABLE `cart` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键',
   `addtime` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `tablename` varchar(200) DEFAULT 'tushuxinxi' COMMENT '商品表名',
+  `tablename` varchar(200) DEFAULT 'shangpinxinxi' COMMENT '商品表名',
   `userid` bigint(20) NOT NULL COMMENT '用户id',
   `goodid` bigint(20) NOT NULL COMMENT '商品id',
   `goodname` varchar(200) DEFAULT NULL COMMENT '商品名称',
@@ -172,13 +172,13 @@ LOCK TABLES `discussqiugouxinxi` WRITE;
 UNLOCK TABLES;
 
 --
--- Table structure for table `discusstushuxinxi`
+-- Table structure for table `discussshangpinxinxi`
 --
 
-DROP TABLE IF EXISTS `discusstushuxinxi`;
+DROP TABLE IF EXISTS `discussshangpinxinxi`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `discusstushuxinxi` (
+CREATE TABLE `discussshangpinxinxi` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键',
   `addtime` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `refid` bigint(20) NOT NULL COMMENT '关联表id',
@@ -189,16 +189,16 @@ CREATE TABLE `discusstushuxinxi` (
   `score` double DEFAULT NULL COMMENT '评分',
   `reply` longtext COMMENT '回复内容',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='图书信息评论表';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='商品信息评论表';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Dumping data for table `discusstushuxinxi`
+-- Dumping data for table `discussshangpinxinxi`
 --
 
-LOCK TABLES `discusstushuxinxi` WRITE;
-/*!40000 ALTER TABLE `discusstushuxinxi` DISABLE KEYS */;
-/*!40000 ALTER TABLE `discusstushuxinxi` ENABLE KEYS */;
+LOCK TABLES `discussshangpinxinxi` WRITE;
+/*!40000 ALTER TABLE `discussshangpinxinxi` DISABLE KEYS */;
+/*!40000 ALTER TABLE `discussshangpinxinxi` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -243,7 +243,7 @@ CREATE TABLE `orders` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键',
   `addtime` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `orderid` varchar(200) NOT NULL COMMENT '订单编号',
-  `tablename` varchar(200) DEFAULT 'tushuxinxi' COMMENT '商品表名',
+  `tablename` varchar(200) DEFAULT 'shangpinxinxi' COMMENT '商品表名',
   `userid` bigint(20) NOT NULL COMMENT '用户id',
   `goodid` bigint(20) NOT NULL COMMENT '商品id',
   `goodname` varchar(200) DEFAULT NULL COMMENT '商品名称',
@@ -288,9 +288,9 @@ CREATE TABLE `qiugouxinxi` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键',
   `addtime` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `qiugoubianhao` varchar(200) DEFAULT NULL COMMENT '求购编号',
-  `tushumingcheng` varchar(200) DEFAULT NULL COMMENT '图书名称',
-  `tushufenlei` varchar(200) DEFAULT NULL COMMENT '图书分类',
-  `tushufengmian` longtext COMMENT '图书封面',
+  `shangpinmingcheng` varchar(200) DEFAULT NULL COMMENT '商品名称',
+  `shangpinfenlei` varchar(200) DEFAULT NULL COMMENT '商品分类',
+  `tupian` longtext COMMENT '图片',
   `qiugoujiage` double DEFAULT NULL COMMENT '求购价格',
   `qiugoushuliang` int(11) DEFAULT NULL COMMENT '求购数量',
   `qiugoushijian` date DEFAULT NULL COMMENT '求购时间',
@@ -309,7 +309,6 @@ CREATE TABLE `qiugouxinxi` (
 
 LOCK TABLES `qiugouxinxi` WRITE;
 /*!40000 ALTER TABLE `qiugouxinxi` DISABLE KEYS */;
-INSERT INTO `qiugouxinxi` VALUES (71,'2023-12-06 11:47:57','1111111111','图书名称1','图书分类1','upload/qiugouxinxi_tushufengmian1.jpg,upload/qiugouxinxi_tushufengmian2.jpg,upload/qiugouxinxi_tushufengmian3.jpg',1,1,'2023-12-06','用户账号1','用户姓名1','求购详情1',0),(72,'2023-12-06 11:47:57','2222222222','图书名称2','图书分类2','upload/qiugouxinxi_tushufengmian2.jpg,upload/qiugouxinxi_tushufengmian3.jpg,upload/qiugouxinxi_tushufengmian4.jpg',2,2,'2023-12-06','用户账号2','用户姓名2','求购详情2',0),(73,'2023-12-06 11:47:57','3333333333','图书名称3','图书分类3','upload/qiugouxinxi_tushufengmian3.jpg,upload/qiugouxinxi_tushufengmian4.jpg,upload/qiugouxinxi_tushufengmian5.jpg',3,3,'2023-12-06','用户账号3','用户姓名3','求购详情3',0),(74,'2023-12-06 11:47:57','4444444444','图书名称4','图书分类4','upload/qiugouxinxi_tushufengmian4.jpg,upload/qiugouxinxi_tushufengmian5.jpg,upload/qiugouxinxi_tushufengmian6.jpg',4,4,'2023-12-06','用户账号4','用户姓名4','求购详情4',0),(75,'2023-12-06 11:47:57','5555555555','图书名称5','图书分类5','upload/qiugouxinxi_tushufengmian5.jpg,upload/qiugouxinxi_tushufengmian6.jpg,upload/qiugouxinxi_tushufengmian7.jpg',5,5,'2023-12-06','用户账号5','用户姓名5','求购详情5',0),(76,'2023-12-06 11:47:57','6666666666','图书名称6','图书分类6','upload/qiugouxinxi_tushufengmian6.jpg,upload/qiugouxinxi_tushufengmian7.jpg,upload/qiugouxinxi_tushufengmian8.jpg',6,6,'2023-12-06','用户账号6','用户姓名6','求购详情6',0),(77,'2023-12-06 11:47:57','7777777777','图书名称7','图书分类7','upload/qiugouxinxi_tushufengmian7.jpg,upload/qiugouxinxi_tushufengmian8.jpg,upload/qiugouxinxi_tushufengmian9.jpg',7,7,'2023-12-06','用户账号7','用户姓名7','求购详情7',0),(78,'2023-12-06 11:47:57','8888888888','图书名称8','图书分类8','upload/qiugouxinxi_tushufengmian8.jpg,upload/qiugouxinxi_tushufengmian9.jpg,upload/qiugouxinxi_tushufengmian10.jpg',8,8,'2023-12-06','用户账号8','用户姓名8','求购详情8',0);
 /*!40000 ALTER TABLE `qiugouxinxi` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -466,48 +465,47 @@ INSERT INTO `tousuxinxi` VALUES (81,'2023-12-06 11:47:57','标题1','upload/tous
 UNLOCK TABLES;
 
 --
--- Table structure for table `tushufenlei`
+-- Table structure for table `shangpinfenlei`
 --
 
-DROP TABLE IF EXISTS `tushufenlei`;
+DROP TABLE IF EXISTS `shangpinfenlei`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `tushufenlei` (
+CREATE TABLE `shangpinfenlei` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键',
   `addtime` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `tushufenlei` varchar(200) DEFAULT NULL COMMENT '图书分类',
+  `shangpinfenlei` varchar(200) DEFAULT NULL COMMENT '商品分类',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=39 DEFAULT CHARSET=utf8 COMMENT='图书分类';
+) ENGINE=InnoDB AUTO_INCREMENT=39 DEFAULT CHARSET=utf8 COMMENT='商品分类';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Dumping data for table `tushufenlei`
+-- Dumping data for table `shangpinfenlei`
 --
 
-LOCK TABLES `tushufenlei` WRITE;
-/*!40000 ALTER TABLE `tushufenlei` DISABLE KEYS */;
-INSERT INTO `tushufenlei` VALUES (31,'2023-12-06 11:47:57','图书分类1'),(32,'2023-12-06 11:47:57','图书分类2'),(33,'2023-12-06 11:47:57','图书分类3'),(34,'2023-12-06 11:47:57','图书分类4'),(35,'2023-12-06 11:47:57','图书分类5'),(36,'2023-12-06 11:47:57','图书分类6'),(37,'2023-12-06 11:47:57','图书分类7'),(38,'2023-12-06 11:47:57','图书分类8');
-/*!40000 ALTER TABLE `tushufenlei` ENABLE KEYS */;
+LOCK TABLES `shangpinfenlei` WRITE;
+/*!40000 ALTER TABLE `shangpinfenlei` DISABLE KEYS */;
+INSERT INTO `shangpinfenlei` VALUES (31,'2023-12-06 11:47:57','商品分类1'),(32,'2023-12-06 11:47:57','商品分类2'),(33,'2023-12-06 11:47:57','商品分类3'),(34,'2023-12-06 11:47:57','商品分类4'),(35,'2023-12-06 11:47:57','商品分类5'),(36,'2023-12-06 11:47:57','商品分类6'),(37,'2023-12-06 11:47:57','商品分类7'),(38,'2023-12-06 11:47:57','商品分类8');
+/*!40000 ALTER TABLE `shangpinfenlei` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
--- Table structure for table `tushuxinxi`
+-- Table structure for table `shangpinxinxi`
 --
 
-DROP TABLE IF EXISTS `tushuxinxi`;
+DROP TABLE IF EXISTS `shangpinxinxi`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `tushuxinxi` (
+CREATE TABLE `shangpinxinxi` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键',
   `addtime` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `tushubianhao` varchar(200) DEFAULT NULL COMMENT '图书编号',
-  `tushumingcheng` varchar(200) DEFAULT NULL COMMENT '图书名称',
-  `tushufenlei` varchar(200) DEFAULT NULL COMMENT '图书分类',
-  `tushufengmian` longtext COMMENT '图书封面',
-  `zuozhe` varchar(200) DEFAULT NULL COMMENT '作者',
-  `chubanshe` varchar(200) DEFAULT NULL COMMENT '出版社',
-  `tushuxiangqing` longtext COMMENT '图书详情',
-  `faburiqi` date DEFAULT NULL COMMENT '发布日期',
+  `shangpinbianhao` varchar(200) DEFAULT NULL COMMENT '商品编号',
+  `shangpinmingcheng` varchar(200) DEFAULT NULL COMMENT '商品名称',
+  `shangpinfenlei` varchar(200) DEFAULT NULL COMMENT '商品分类',
+  `shangpinfengmian` longtext COMMENT '商品封面',
+  `shangpinleixing` varchar(200) DEFAULT NULL COMMENT '商品类型',
+  `ziyuanwendang` longtext COMMENT '资源文档',
+  `shangpinxiangqing` longtext COMMENT '商品详情',
   `shangjiazhanghao` varchar(200) DEFAULT NULL COMMENT '商家账号',
   `shangjiaxingming` varchar(200) DEFAULT NULL COMMENT '商家姓名',
   `onelimittimes` int(11) DEFAULT NULL COMMENT '单限',
@@ -518,18 +516,17 @@ CREATE TABLE `tushuxinxi` (
   `price` double NOT NULL COMMENT '价格',
   `storeupnum` int(11) DEFAULT '0' COMMENT '收藏数',
   PRIMARY KEY (`id`),
-  UNIQUE KEY `tushubianhao` (`tushubianhao`)
-) ENGINE=InnoDB AUTO_INCREMENT=49 DEFAULT CHARSET=utf8 COMMENT='图书信息';
+  UNIQUE KEY `shangpinbianhao` (`shangpinbianhao`)
+) ENGINE=InnoDB AUTO_INCREMENT=49 DEFAULT CHARSET=utf8 COMMENT='商品信息';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Dumping data for table `tushuxinxi`
+-- Dumping data for table `shangpinxinxi`
 --
 
-LOCK TABLES `tushuxinxi` WRITE;
-/*!40000 ALTER TABLE `tushuxinxi` DISABLE KEYS */;
-INSERT INTO `tushuxinxi` VALUES (41,'2023-12-06 11:47:57','1111111111','图书名称1','图书分类1','upload/tushuxinxi_tushufengmian1.jpg,upload/tushuxinxi_tushufengmian2.jpg,upload/tushuxinxi_tushufengmian3.jpg','作者1','出版社1','图书详情1','2023-12-06','商家账号1','商家姓名1',1,99,'2023-12-06 19:47:57',1,0,99.9,1),(42,'2023-12-06 11:47:57','2222222222','图书名称2','图书分类2','upload/tushuxinxi_tushufengmian2.jpg,upload/tushuxinxi_tushufengmian3.jpg,upload/tushuxinxi_tushufengmian4.jpg','作者2','出版社2','图书详情2','2023-12-06','商家账号2','商家姓名2',2,99,'2023-12-06 19:47:57',2,0,99.9,2),(43,'2023-12-06 11:47:57','3333333333','图书名称3','图书分类3','upload/tushuxinxi_tushufengmian3.jpg,upload/tushuxinxi_tushufengmian4.jpg,upload/tushuxinxi_tushufengmian5.jpg','作者3','出版社3','图书详情3','2023-12-06','商家账号3','商家姓名3',3,99,'2023-12-06 19:47:57',3,0,99.9,3),(44,'2023-12-06 11:47:57','4444444444','图书名称4','图书分类4','upload/tushuxinxi_tushufengmian4.jpg,upload/tushuxinxi_tushufengmian5.jpg,upload/tushuxinxi_tushufengmian6.jpg','作者4','出版社4','图书详情4','2023-12-06','商家账号4','商家姓名4',4,99,'2023-12-06 19:47:57',4,0,99.9,4),(45,'2023-12-06 11:47:57','5555555555','图书名称5','图书分类5','upload/tushuxinxi_tushufengmian5.jpg,upload/tushuxinxi_tushufengmian6.jpg,upload/tushuxinxi_tushufengmian7.jpg','作者5','出版社5','图书详情5','2023-12-06','商家账号5','商家姓名5',5,99,'2023-12-06 19:47:57',5,0,99.9,5),(46,'2023-12-06 11:47:57','6666666666','图书名称6','图书分类6','upload/tushuxinxi_tushufengmian6.jpg,upload/tushuxinxi_tushufengmian7.jpg,upload/tushuxinxi_tushufengmian8.jpg','作者6','出版社6','图书详情6','2023-12-06','商家账号6','商家姓名6',6,99,'2023-12-06 19:47:57',6,0,99.9,6),(47,'2023-12-06 11:47:57','7777777777','图书名称7','图书分类7','upload/tushuxinxi_tushufengmian7.jpg,upload/tushuxinxi_tushufengmian8.jpg,upload/tushuxinxi_tushufengmian9.jpg','作者7','出版社7','图书详情7','2023-12-06','商家账号7','商家姓名7',7,99,'2023-12-06 19:47:57',7,0,99.9,7),(48,'2023-12-06 11:47:57','8888888888','图书名称8','图书分类8','upload/tushuxinxi_tushufengmian8.jpg,upload/tushuxinxi_tushufengmian9.jpg,upload/tushuxinxi_tushufengmian10.jpg','作者8','出版社8','图书详情8','2023-12-06','商家账号8','商家姓名8',8,99,'2023-12-06 19:47:57',8,0,99.9,8);
-/*!40000 ALTER TABLE `tushuxinxi` ENABLE KEYS */;
+LOCK TABLES `shangpinxinxi` WRITE;
+/*!40000 ALTER TABLE `shangpinxinxi` DISABLE KEYS */;
+/*!40000 ALTER TABLE `shangpinxinxi` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -592,65 +589,6 @@ INSERT INTO `yonghu` VALUES (11,'2023-12-06 11:47:57','用户账号1','123456','
 /*!40000 ALTER TABLE `yonghu` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `ziyuanfenlei`
---
-
-DROP TABLE IF EXISTS `ziyuanfenlei`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `ziyuanfenlei` (
-  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键',
-  `addtime` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `ziyuanfenlei` varchar(200) DEFAULT NULL COMMENT '资源分类',
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=59 DEFAULT CHARSET=utf8 COMMENT='资源分类';
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `ziyuanfenlei`
---
-
-LOCK TABLES `ziyuanfenlei` WRITE;
-/*!40000 ALTER TABLE `ziyuanfenlei` DISABLE KEYS */;
-INSERT INTO `ziyuanfenlei` VALUES (51,'2023-12-06 11:47:57','资源分类1'),(52,'2023-12-06 11:47:57','资源分类2'),(53,'2023-12-06 11:47:57','资源分类3'),(54,'2023-12-06 11:47:57','资源分类4'),(55,'2023-12-06 11:47:57','资源分类5'),(56,'2023-12-06 11:47:57','资源分类6'),(57,'2023-12-06 11:47:57','资源分类7'),(58,'2023-12-06 11:47:57','资源分类8');
-/*!40000 ALTER TABLE `ziyuanfenlei` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
--- Table structure for table `ziyuanfenxiang`
---
-
-DROP TABLE IF EXISTS `ziyuanfenxiang`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `ziyuanfenxiang` (
-  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键',
-  `addtime` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `ziyuanbianhao` varchar(200) DEFAULT NULL COMMENT '资源编号',
-  `ziyuanmingcheng` varchar(200) DEFAULT NULL COMMENT '资源名称',
-  `ziyuanfenlei` varchar(200) DEFAULT NULL COMMENT '资源分类',
-  `ziyuantupian` longtext COMMENT '资源图片',
-  `ziyuanwendang` longtext COMMENT '资源文档',
-  `fabushijian` date DEFAULT NULL COMMENT '发布时间',
-  `ziyuanxiangqing` longtext COMMENT '资源详情',
-  `shangjiazhanghao` varchar(200) DEFAULT NULL COMMENT '商家账号',
-  `shangjiaxingming` varchar(200) DEFAULT NULL COMMENT '商家姓名',
-  `storeupnum` int(11) DEFAULT '0' COMMENT '收藏数',
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `ziyuanbianhao` (`ziyuanbianhao`)
-) ENGINE=InnoDB AUTO_INCREMENT=69 DEFAULT CHARSET=utf8 COMMENT='资源分享';
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `ziyuanfenxiang`
---
-
-LOCK TABLES `ziyuanfenxiang` WRITE;
-/*!40000 ALTER TABLE `ziyuanfenxiang` DISABLE KEYS */;
-INSERT INTO `ziyuanfenxiang` VALUES (61,'2023-12-06 11:47:57','1111111111','资源名称1','资源分类1','upload/ziyuanfenxiang_ziyuantupian1.jpg,upload/ziyuanfenxiang_ziyuantupian2.jpg,upload/ziyuanfenxiang_ziyuantupian3.jpg','','2023-12-06','资源详情1','商家账号1','商家姓名1',1),(62,'2023-12-06 11:47:57','2222222222','资源名称2','资源分类2','upload/ziyuanfenxiang_ziyuantupian2.jpg,upload/ziyuanfenxiang_ziyuantupian3.jpg,upload/ziyuanfenxiang_ziyuantupian4.jpg','','2023-12-06','资源详情2','商家账号2','商家姓名2',2),(63,'2023-12-06 11:47:57','3333333333','资源名称3','资源分类3','upload/ziyuanfenxiang_ziyuantupian3.jpg,upload/ziyuanfenxiang_ziyuantupian4.jpg,upload/ziyuanfenxiang_ziyuantupian5.jpg','','2023-12-06','资源详情3','商家账号3','商家姓名3',3),(64,'2023-12-06 11:47:57','4444444444','资源名称4','资源分类4','upload/ziyuanfenxiang_ziyuantupian4.jpg,upload/ziyuanfenxiang_ziyuantupian5.jpg,upload/ziyuanfenxiang_ziyuantupian6.jpg','','2023-12-06','资源详情4','商家账号4','商家姓名4',4),(65,'2023-12-06 11:47:57','5555555555','资源名称5','资源分类5','upload/ziyuanfenxiang_ziyuantupian5.jpg,upload/ziyuanfenxiang_ziyuantupian6.jpg,upload/ziyuanfenxiang_ziyuantupian7.jpg','','2023-12-06','资源详情5','商家账号5','商家姓名5',5),(66,'2023-12-06 11:47:57','6666666666','资源名称6','资源分类6','upload/ziyuanfenxiang_ziyuantupian6.jpg,upload/ziyuanfenxiang_ziyuantupian7.jpg,upload/ziyuanfenxiang_ziyuantupian8.jpg','','2023-12-06','资源详情6','商家账号6','商家姓名6',6),(67,'2023-12-06 11:47:57','7777777777','资源名称7','资源分类7','upload/ziyuanfenxiang_ziyuantupian7.jpg,upload/ziyuanfenxiang_ziyuantupian8.jpg,upload/ziyuanfenxiang_ziyuantupian9.jpg','','2023-12-06','资源详情7','商家账号7','商家姓名7',7),(68,'2023-12-06 11:47:57','8888888888','资源名称8','资源分类8','upload/ziyuanfenxiang_ziyuantupian8.jpg,upload/ziyuanfenxiang_ziyuantupian9.jpg,upload/ziyuanfenxiang_ziyuantupian10.jpg','','2023-12-06','资源详情8','商家账号8','商家姓名8',8);
-/*!40000 ALTER TABLE `ziyuanfenxiang` ENABLE KEYS */;
-UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;

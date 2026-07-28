@@ -5,7 +5,7 @@ from django.http import JsonResponse
 from django.apps import apps
 from django.db.models.aggregates import Count,Sum
 from django.db.models import Case, When, IntegerField
-from django.forms import model_to_dict
+from django.forms.models import model_to_dict
 
 from .models import yonghu
 from util.codes import *
@@ -21,12 +21,20 @@ from django.db.models import Q
 from util.baidubce_api import BaiDuBce
 from .config_model import config
 
-from aliyunsdkcore.client import AcsClient
-from aliyunsdkcore.acs_exception.exceptions import ClientException
-from aliyunsdkcore.acs_exception.exceptions import ServerException
-from aliyunsdkcore.auth.credentials import AccessKeyCredential
-from aliyunsdkcore.auth.credentials import StsTokenCredential
-from aliyunsdkdysmsapi.request.v20170525.SendSmsRequest import SendSmsRequest
+try:
+    from aliyunsdkcore.client import AcsClient
+    from aliyunsdkcore.acs_exception.exceptions import ClientException
+    from aliyunsdkcore.acs_exception.exceptions import ServerException
+    from aliyunsdkcore.auth.credentials import AccessKeyCredential
+    from aliyunsdkcore.auth.credentials import StsTokenCredential
+    from aliyunsdkdysmsapi.request.v20170525.SendSmsRequest import SendSmsRequest
+except ImportError:
+    AcsClient = None
+    ClientException = None
+    ServerException = None
+    AccessKeyCredential = None
+    StsTokenCredential = None
+    SendSmsRequest = None
 
 
 
@@ -822,6 +830,11 @@ def yonghu_sendsms(request):
         
         code = random.sample(['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'], 6)
         code = ''.join(code)
+
+        if AcsClient is None or AccessKeyCredential is None or SendSmsRequest is None:
+            msg['code'] = crud_error_code
+            msg['msg'] = "短信服务依赖未安装，无法发送短信"
+            return JsonResponse(msg)
 
         credentials = AccessKeyCredential(os.getenv("KEY"), os.getenv("KEY"))
         client = AcsClient(region_id='cn-shenzhen', credential=credentials)

@@ -5,7 +5,7 @@ from django.http import JsonResponse
 from django.apps import apps
 from django.db.models.aggregates import Count,Sum
 from django.db.models import Case, When, IntegerField
-from django.forms import model_to_dict
+from django.forms.models import model_to_dict
 
 from .models import systemintro
 from util.codes import *

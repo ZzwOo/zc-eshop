@@ -9,7 +9,7 @@ const base = {
     },
     getProjectName(){
         return {
-            projectName: "基于微信程序的校园二手图书交易系统"
+            projectName: "转厝商城"
         } 
     }
 }

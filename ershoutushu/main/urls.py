@@ -119,14 +119,7 @@ for i in os.listdir(mainDir):
                          eval("{}_v.{}_sendsms".format(tableName.capitalize(), tableName.lower()))),
                 ]
             )
-        if tableName.lower() == "tushuxinxi":
-            urlpatterns.extend(
-                [
-                    path(r'{}/baidu/ocr'.format(tableName.lower()),
-                         eval("{}_v.{}_baidu_ocr".format(tableName.capitalize(), tableName.lower())))
-                ]
-            )
-        if tableName.lower() == "tushuxinxi":
+        if tableName.lower() == "shangpinxinxi":
             urlpatterns.extend(
                 [
                     path(r'{}/baidu/ocr'.format(tableName.lower()),

@@ -1,7 +1,0 @@
-{
-  "navigationBarBackgroundColor": "#FAFAFA",
-  "navigationBarTextStyle": "black",
-  "usingComponents": {
-    "mescroll-uni": "/components/mescroll-uni/mescroll-uni"
-  }
-}

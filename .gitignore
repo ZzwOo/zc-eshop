@@ -18,14 +18,14 @@ db.sqlite3
 .DS_Store
 
 # 项目敏感配置和运行时数据
-ershoutushu/config.ini
-ershoutushu/media/
-ershoutushu/upload/
-ershoutushu/util/alipay_key/
-ershoutushu/db.sqlite3
+zc-eshop/config.ini
+zc-eshop/media/
+zc-eshop/upload/
+zc-eshop/util/alipay_key/
+zc-eshop/db.sqlite3
 
 # 前端依赖
-ershoutushu/templates/front/admin/node_modules/
+zc-eshop/templates/front/admin/node_modules/
 node_modules/
 
 # 微信小程序私有配置（开发者工具自动生成，包含本地设置）

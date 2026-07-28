@@ -4,13 +4,13 @@
 - **后端**: Django 5.2 LTS + MySQL 5.7, Python 3.13
 
 > 注意：后端已从 Django 2.0 升级到 Django 5.2 LTS，以适配 Python 3.13。若使用 Python 3.10~3.12 也能正常运行。
-- **前端**: 微信小程序 (`mp-weixin/`), 后台管理: Vue 2 + Element UI (`ershoutushu/templates/front/admin/`)
+- **前端**: 微信小程序 (`mp-weixin/`), 后台管理: Vue 2 + Element UI (`zc-eshop/templates/front/admin/`)
 - **可选**: PySpark/Hive/HDFS 大数据组件
 
 ## 目录结构
 ```
 .
-├── ershoutushu/              # Django 后端主项目
+├── zc-eshop/              # Django 后端主项目
 │   ├── dj2/                  # Django 项目配置 (settings, urls, wsgi)
 │   ├── main/                 # 主应用 (所有业务逻辑)
 │   │   ├── model.py          # BaseModel 基类 (CRUD 抽象、分页、统计)
@@ -28,7 +28,7 @@
 │   │   └── pages/...         # uni-app 小程序源码
 │   ├── util/                 # 工具模块 (auth、codes、baidu API、Hive 等)
 │   ├── xmiddleware/          # 自定义中间件 (xauth 认证、xparam 参数解析)
-│   ├── db/ershoutushu.sql    # 数据库初始化 SQL
+│   ├── db/zc_eshop.sql    # 数据库初始化 SQL
 │   └── manage.py             # Django 入口
 ├── mp-weixin/                # 微信小程序编译产物
 └── AGENTS.md                 # Agent 工作说明
@@ -98,7 +98,7 @@
 - `__thumbsUp__` — '是'时有点赞/踩功能
 
 ## API 接口规范
-- **URL 前缀**: `/{数据库名}/` (默认: `/ershoutushu/`)
+- **URL 前缀**: `/zc-eshop/` (与数据库名 `zc_eshop` 独立配置)
 - **请求方式**: 同时接受 GET 和 POST
 - **参数**: 通过 request body 传递 JSON, xparam 中间件解析后存入 `request.session["req_dict"]`
 - **响应格式**: `{"code": 0, "msg": "成功", "data": {...}}`
@@ -135,21 +135,21 @@
 > - 商品信息新增 `shangpinleixing`（实物/电子资料）和 `ziyuanwendang` 字段，用于后续扩展电子资料交易。
 
 ## 数据库配置
-- 数据库名: `ershoutushu`
+- 数据库名: `zc_eshop`
 - 配置来源: `config.ini` (host/port/user/passwd/db/charset)
 - 支持 Spark+Hive 读取 (通过 `hasHadoop` 配置)
 
 ## 首次启动与初始化
 
 ```bash
-cd ershoutushu
+cd zc-eshop
 
 # 1. 启动 MySQL 5.7（可用 Docker）
 # docker run -d --name mysql57 -p 3306:3306 -e MYSQL_ROOT_PASSWORD=root mysql:5.7
 
 # 2. 建库并导入初始 SQL
-mysql -u root -p -e "CREATE DATABASE ershoutushu CHARACTER SET utf8mb4;"
-mysql -u root -p ershoutushu < db/ershoutushu.sql
+mysql -u root -p -e "CREATE DATABASE zc_eshop CHARACTER SET utf8mb4;"
+mysql -u root -p zc_eshop < db/zc_eshop.sql
 
 # 3. 安装 Python 依赖（请使用 Python 3.10 ~ 3.13 环境）
 pip install -r requirements.txt
@@ -171,29 +171,29 @@ python manage.py runserver 0.0.0.0:8080
 ## 前端编译说明
 
 ### 微信小程序
-- 源码目录：`ershoutushu/templates/front/`
+- 源码目录：`zc-eshop/templates/front/`
 - 编译产物：`mp-weixin/`
 - `mp-weixin/` 已清理旧表名、旧菜单和旧标题残留；由于当前环境没有 HBuilderX，首页 `pages/index/index` 的编译产物是按旧版源码生成的，已手动 patch 为新的商品字段/标题。
 - **建议**：在 HBuilderX 中重新编译一次，以彻底同步 `pages/index/index.vue` 的最新首页布局。
 - 开发者工具直接导入 `mp-weixin/` 即可。
 
 ### H5
-- 源码目录：`ershoutushu/templates/front/`
-- 当前产物目录：`ershoutushu/templates/front/h5/`
+- 源码目录：`zc-eshop/templates/front/`
+- 当前产物目录：`zc-eshop/templates/front/h5/`
 - **注意**：`h5/static/js/` 下的编译产物仍是旧名称（`tushuxinxi`、`tushufenlei`、`ziyuanfenxiang` 等），是**当前唯一尚未重新编译的前端产物**。需要在 HBuilderX 或 uni-app CLI 中重新编译 H5。
 
 ### 后台管理
-- 源码目录：`ershoutushu/templates/front/admin/`
-- 产物目录：`ershoutushu/templates/front/admin/dist/`
+- 源码目录：`zc-eshop/templates/front/admin/`
+- 产物目录：`zc-eshop/templates/front/admin/dist/`
 - 已重新编译，产物中已无旧表名残留。
 - 由于原项目依赖的 `node-sass` 无法在当前 Node 22 环境编译，`package.json` 已改用 `sass@1.32.13`，并将源码中的 `/deep/` 深度选择器替换为 `::v-deep` 以兼容 Dart Sass。
 - 后续如需再次构建：
   ```bash
-  cd ershoutushu/templates/front/admin
+  cd zc-eshop/templates/front/admin
   npm install
   npm run build
   ```
-- 构建成功后访问：`http://localhost:8080/ershoutushu/admin/dist/index.html`
+- 构建成功后访问：`http://localhost:8080/zc-eshop/admin/dist/index.html`
 
 ## 微信小程序
 - 项目名: 转厝商城

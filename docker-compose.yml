@@ -7,15 +7,15 @@ services:
     # mysql:5.7 官方镜像没有 ARM 版本，会报 linux/arm64/v8 错误。
     # 这里默认使用 mysql:8.0，Django 5.2 完全支持。
     image: mysql:8.0
-    container_name: ershoutushu_mysql
+    container_name: zc-eshop-mysql
     environment:
       MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: ershoutushu
+      MYSQL_DATABASE: zc_eshop
     ports:
       - "3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
-      - ./ershoutushu/db/ershoutushu.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./zc-eshop/db/zc_eshop.sql:/docker-entrypoint-initdb.d/init.sql:ro
     command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot"]
@@ -25,13 +25,13 @@ services:
 
   backend:
     build:
-      context: ./ershoutushu
+      context: ./zc-eshop
       dockerfile: Dockerfile
-    container_name: ershoutushu_backend
+    container_name: zc-eshop-backend
     ports:
       - "8080:8080"
     volumes:
-      - ./ershoutushu:/app
+      - ./zc-eshop:/app
       - /app/__pycache__
       - /app/main/__pycache__
       - /app/dj2/__pycache__
@@ -42,7 +42,7 @@ services:
       - DB_PORT=3306
       - DB_USER=root
       - DB_PASSWORD=root
-      - DB_NAME=ershoutushu
+      - DB_NAME=zc_eshop
       - DB_CHARSET=utf8
     depends_on:
       mysql:

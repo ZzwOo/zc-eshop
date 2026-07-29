@@ -387,6 +387,134 @@ export const security = (tableName, data) => {
         data
     });
 }
+
+/**
+ * 积分商城业务接口
+ */
+export const wxauthLogin = (data) => {
+	return http.request({
+		url: 'wxauth/login',
+		method: 'GET',
+		data
+	})
+}
+export const wxauthMe = () => {
+	return http.request({
+		url: 'wxauth/me',
+		method: 'GET'
+	})
+}
+export const rewardsList = (data) => {
+	return http.request({
+		url: 'rewards/list',
+		method: 'GET',
+		data
+	})
+}
+export const rewardsInfo = (id) => {
+	return http.request({
+		url: `rewards/info/${id}`,
+		method: 'GET'
+	})
+}
+export const bannersList = (data) => {
+	return http.request({
+		url: 'banners/list',
+		method: 'GET',
+		data
+	})
+}
+export const ordersCreate = (data) => {
+	return http.request({
+		url: 'orders/create',
+		method: 'POST',
+		data
+	})
+}
+export const ordersMyList = (data) => {
+	return http.request({
+		url: 'orders/my_list',
+		method: 'GET',
+		data
+	})
+}
+export const ordersDetailByNo = (data) => {
+	return http.request({
+		url: 'orders/detail_by_no',
+		method: 'GET',
+		data
+	})
+}
+export const ordersVerify = (data) => {
+	return http.request({
+		url: 'orders/verify',
+		method: 'POST',
+		data
+	})
+}
+export const ordersRefund = (data) => {
+	return http.request({
+		url: 'orders/refund',
+		method: 'POST',
+		data
+	})
+}
+export const pointsMyList = (data) => {
+	return http.request({
+		url: 'points_records/my_list',
+		method: 'GET',
+		data
+	})
+}
+export const pointsGrant = (data) => {
+	return http.request({
+		url: 'points_records/grant',
+		method: 'POST',
+		data
+	})
+}
+/**
+ * 使用 wx.uploadFile 上传图片，返回 data.url
+ */
+export const uploadImage = (filePath) => {
+	return new Promise((resolve, reject) => {
+		wx.uploadFile({
+			url: `${base.url}upload/image`,
+			filePath: filePath,
+			name: 'file',
+			header: {
+				'Token': uni.getStorageSync("token")
+			},
+			success: (res) => {
+				let result = {}
+				try {
+					result = JSON.parse(res.data)
+				} catch (e) {
+					result = res.data
+				}
+				if (result.code === 0) {
+					resolve(result)
+				} else {
+					uni.showToast({
+						title: result.msg || '上传失败',
+						icon: 'none',
+						duration: 2000
+					})
+					reject(result)
+				}
+			},
+			fail: (err) => {
+				uni.showToast({
+					title: '上传失败',
+					icon: 'none',
+					duration: 2000
+				})
+				reject(err)
+			}
+		})
+	})
+}
+
 export default {
 	login, // 登陆
 	sendemail, //发送邮箱验证码
@@ -422,5 +550,18 @@ export default {
     faceMatch,
 	uploadMedia,
     faceLogin,
-    security
+    security,
+	wxauthLogin,
+	wxauthMe,
+	rewardsList,
+	rewardsInfo,
+	bannersList,
+	ordersCreate,
+	ordersMyList,
+	ordersDetailByNo,
+	ordersVerify,
+	ordersRefund,
+	pointsMyList,
+	pointsGrant,
+	uploadImage
 }

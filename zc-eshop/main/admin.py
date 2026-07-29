@@ -1,20 +1,19 @@
 from django.contrib import admin
 
 from django.apps import apps, AppConfig
-# Register your models here.
 
 from dj2.settings import SCHEMA_NAME as schemaName
-from main.users_model import users
+from main.admin_user_model import admin_user
 from main.config_model import config
 
 try:
     from main.models import *
 except:
     pass
-# change title
-admin.site.site_title = schemaName  # 设置页面标题
-admin.site.site_header = schemaName  # 设置网站页头
-admin.site.index_title = schemaName  # 设置首页标语
+
+admin.site.site_title = schemaName
+admin.site.site_header = schemaName
+admin.site.index_title = schemaName
 
 allModels = apps.get_app_config('main').get_models()
 

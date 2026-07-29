@@ -12,3 +12,10 @@ hasHadoop=否
 host = 127.0.0.1
 port = 6379
 passwd = your_password_here
+[wechat]
+appid = your_appid_here
+mch_id = your_mch_id_here
+api_key = your_api_key_here
+appsecret = your_appsecret_here
+notify_url = http://your-domain/zc-eshop/wxpay/notify
+mock = true

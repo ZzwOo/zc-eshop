@@ -44,6 +44,12 @@ services:
       - DB_PASSWORD=root
       - DB_NAME=zc_eshop
       - DB_CHARSET=utf8
+      - WECHAT_APPID=wxa989bca726373bd0
+      - WECHAT_MCH_ID=1114248753
+      - WECHAT_API_KEY=Zhuancuo2026miniprogrampaykey866
+      - WECHAT_APPSECRET=placeholder_replace_me
+      - WECHAT_NOTIFY_URL=http://localhost:8080/zc-eshop/wxpay/notify
+      - WECHAT_MOCK=true
     depends_on:
       mysql:
         condition: service_healthy

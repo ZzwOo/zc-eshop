@@ -4,6 +4,7 @@ normal_code = 0  # 正常
 redirect_code = 301  # 跳转
 temporary_redirect_code = 302  # 暂时跳转
 
+error_code = 10020  # 通用错误（与 other_code 同值）
 empty_param_code = 10001  # 请求参数为空或错误
 validate_param_code = 10002  # 请求参数不规范
 is_not_json_code = 10003  # 数据格式不是json

@@ -2,6 +2,11 @@
 	export default {
 		onLaunch: function() {
 			console.log('App Launch')
+			// 检查本地 token，但不在启动时强制跳转登录，由页面按需触发
+			const token = uni.getStorageSync("token")
+			if (!token) {
+				console.log('未登录')
+			}
 		},
 		onShow: function() {
 			console.log('App Show')
@@ -33,13 +38,5 @@
 	}
 	view, form, scroll-view, swiper, button, input, textarea, label, navigator, image {
 	    box-sizing: border-box;
-	}
-	
-	.uni-product-list {
-		display: flex;
-		width: 100%;
-		flex-wrap: wrap;
-		flex-direction: row;
-		margin-top: 60px;
 	}
 </style>

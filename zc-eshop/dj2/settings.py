@@ -169,7 +169,7 @@ if 'spark' in hasHadoop or 'hive' in hasHadoop:
 
 
 # Password validation
-# https://docs.djangoproject.com/en/2.0/ref/settings/#auth-password-validators
+# https://docs.djangoproject.com/en/2.0/topics/settings/#auth-password-validators
 
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -221,7 +221,25 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')  # 自定义
 if os.path.isdir(MEDIA_ROOT) == False:
     os.mkdir(MEDIA_ROOT)
 
-ALIPAY_APP_ID = ''
-APP_PRIVATE_KEY_STRING = open('{}/util/alipay_key/app_private_2048.txt'.format(BASE_DIR)).read()
-ALIPAY_PUBLIC_KEY_STRING = open('{}/util/alipay_key/alipay_public_2048.txt'.format(BASE_DIR)).read()
-ALIPAY_SIGN_TYPE = 'RSA2'
+# 微信支付配置（v2），支持环境变量覆盖 config.ini
+from configparser import ConfigParser
+_cfg = ConfigParser()
+_cfg.read(os.path.join(BASE_DIR, 'config.ini'), encoding='utf-8-sig')
+WECHAT_APPID = os.environ.get('WECHAT_APPID', _cfg.get('wechat', 'appid', fallback=''))
+WECHAT_MCH_ID = os.environ.get('WECHAT_MCH_ID', _cfg.get('wechat', 'mch_id', fallback=''))
+WECHAT_API_KEY = os.environ.get('WECHAT_API_KEY', _cfg.get('wechat', 'api_key', fallback=''))
+WECHAT_APPSECRET = os.environ.get('WECHAT_APPSECRET', _cfg.get('wechat', 'appsecret', fallback=''))
+WECHAT_NOTIFY_URL = os.environ.get('WECHAT_NOTIFY_URL', _cfg.get('wechat', 'notify_url', fallback=''))
+WECHAT_MOCK = os.environ.get('WECHAT_MOCK', _cfg.get('wechat', 'mock', fallback='false')).lower() in ('true', '1', 'yes')
+
+# 支付宝旧配置保留但改为可选，避免本地缺失密钥文件报错
+try:
+    ALIPAY_APP_ID = ''
+    APP_PRIVATE_KEY_STRING = open('{}/util/alipay_key/app_private_2048.txt'.format(BASE_DIR)).read()
+    ALIPAY_PUBLIC_KEY_STRING = open('{}/util/alipay_key/alipay_public_2048.txt'.format(BASE_DIR)).read()
+    ALIPAY_SIGN_TYPE = 'RSA2'
+except Exception as e:
+    ALIPAY_APP_ID = ''
+    APP_PRIVATE_KEY_STRING = ''
+    ALIPAY_PUBLIC_KEY_STRING = ''
+    ALIPAY_SIGN_TYPE = 'RSA2'

@@ -1,0 +1,79 @@
+<!-- pages/admin-banners/admin-banners.wxml - Banner 广告位管理 -->
+<view class="container">
+  <button class="btn-primary add-btn" bindtap="addBanner">+ 添加 Banner</button>
+
+  <view class="banners-list" wx:if="{{banners.length > 0}}">
+    <view class="banner-item card" wx:for="{{banners}}" wx:key="_id">
+      <view class="banner-preview">
+        <image class="banner-thumb" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="banner-meta">
+          <text class="banner-title-text">{{item.title}}</text>
+          <text class="banner-subtext" wx:if="{{item.subtitle}}">{{item.subtitle}}</text>
+          <text class="banner-sort">排序: {{item.sort || 0}}</text>
+        </view>
+      </view>
+      <view class="banner-actions">
+        <text class="action-tag {{item.status === 'active' ? 'tag-on' : 'tag-off'}}"
+          bindtap="toggleBanner" data-id="{{item._id}}">
+          {{item.status === 'active' ? '已上架' : '已下架'}}
+        </text>
+        <text class="action-edit" bindtap="editBanner" data-id="{{item._id}}">编辑</text>
+        <text class="action-delete" bindtap="deleteBanner" data-id="{{item._id}}" data-title="{{item.title}}">删除</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{banners.length === 0}}">
+    <text>暂无 Banner，点击上方添加</text>
+    <text class="empty-hint">添加后将自动在首页顶部轮播展示</text>
+  </view>
+</view>
+
+<!-- 添加/编辑弹窗 -->
+<view class="modal-mask" wx:if="{{showModal}}" bindtap="closeModal"></view>
+<view class="modal-content" wx:if="{{showModal}}">
+  <text class="modal-title">{{editingId ? '编辑 Banner' : '添加 Banner'}}</text>
+
+  <scroll-view class="modal-body" scroll-y="{{true}}" style="max-height: {{modalBodyHeight}}px;">
+    <!-- 图片上传 -->
+    <view class="form-item image-upload-item">
+      <text class="form-label">Banner 图片</text>
+      <view class="image-upload-area" bindtap="chooseBannerImage">
+        <image class="image-preview banner-preview-lg" wx:if="{{form.imageShow}}" src="{{form.imageShow}}" mode="aspectFill"></image>
+        <view class="image-upload-placeholder" wx:else>
+          <text class="upload-icon">🖼️</text>
+          <text class="upload-text">点击上传 Banner 图</text>
+          <text class="upload-tip">建议尺寸 690×200，≤ 2MB</text>
+        </view>
+        <view class="image-reupload" wx:if="{{form.imageShow}}">
+          <text class="reupload-text">更换图片</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">标题</text>
+      <input class="form-input" placeholder="如：星巴克储值卡上线" bindinput="onTitleInput" value="{{form.title}}" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">副标题（可选）</text>
+      <input class="form-input" placeholder="如：用闲置换一杯好咖啡" bindinput="onSubtitleInput" value="{{form.subtitle}}" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">跳转链接（可选）</text>
+      <input class="form-input" placeholder="如：/pages/shop-use/shop-use 或 http://..." bindinput="onLinkInput" value="{{form.link}}" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">排序权重（越大越靠前）</text>
+      <input class="form-input" type="number" placeholder="0" bindinput="onSortInput" value="{{form.sort}}" />
+    </view>
+  </scroll-view>
+
+  <view class="modal-buttons-fixed">
+    <button class="btn-cancel-modal" bindtap="closeModal">取消</button>
+    <button class="btn-save-modal" bindtap="saveBanner">保存</button>
+  </view>
+</view>

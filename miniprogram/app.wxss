@@ -1,0 +1,168 @@
+/* 全局样式 - 转厝积分商城 */
+
+page {
+  background-color: #F6F6F6;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* 主题色 */
+:root {
+  --primary: #2C7A5B;
+  --primary-light: #E8F5EF;
+  --primary-dark: #1D5A3F;
+  --accent: #D4A843;
+  --accent-light: #FDF6E3;
+  --danger: #E24B4A;
+  --danger-light: #FCEBEB;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-hint: #999999;
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F6F6F6;
+  --border: #EEEEEE;
+}
+
+/* 通用容器 */
+.container {
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+/* 卡片 */
+.card {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+/* 按钮 */
+.btn-primary {
+  background-color: var(--primary);
+  color: #FFFFFF;
+  border-radius: 44rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 500;
+  border: none;
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+.btn-primary[disabled] {
+  background-color: #B8D8C8;
+  color: #FFFFFF;
+}
+
+.btn-accent {
+  background-color: var(--accent);
+  color: #FFFFFF;
+  border-radius: 44rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 500;
+  border: none;
+}
+
+.btn-outline {
+  background-color: #FFFFFF;
+  color: var(--primary);
+  border: 2rpx solid var(--primary);
+  border-radius: 44rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 500;
+}
+
+/* 标签 */
+.tag {
+  display: inline-block;
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  margin-right: 8rpx;
+}
+
+.tag-brand {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.tag-barter {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.tag-experience {
+  background: #EDE7F6;
+  color: #5B3A8C;
+}
+
+.tag-secondhand {
+  background: #FFF3E0;
+  color: #E65100;
+}
+
+/* 积分数字 */
+.points-value {
+  font-size: 56rpx;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.points-label {
+  font-size: 24rpx;
+  color: var(--text-hint);
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 80rpx 40rpx;
+  color: var(--text-hint);
+}
+
+.empty-state image {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 20rpx;
+}
+
+/* 分割线 */
+.divider {
+  height: 1rpx;
+  background-color: var(--border);
+  margin: 20rpx 0;
+}
+
+/* Flex 工具 */
+.flex-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.flex-between {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

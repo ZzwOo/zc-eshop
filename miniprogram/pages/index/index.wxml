@@ -1,0 +1,93 @@
+<!-- pages/index/index.wxml - 商城首页 -->
+<view class="container">
+  <!-- Banner 轮播广告位（顶部黄金位置） -->
+  <view class="header-area">
+    <!-- 有 banner 数据时 — swiper 轮播 -->
+    <swiper
+      wx:if="{{banners.length > 0}}"
+      class="banner-swiper"
+      indicator-dots="{{banners.length > 1}}"
+      indicator-color="rgba(255,255,255,0.4)"
+      indicator-active-color="#fff"
+      autoplay="{{banners.length > 1}}"
+      interval="4000"
+      duration="500"
+      circular="{{banners.length > 1}}"
+      bindchange="onSwiperChange"
+    >
+      <swiper-item wx:for="{{banners}}" wx:key="_id">
+        <view class="banner-slide" bindtap="onBannerTap" data-index="{{index}}">
+          <image
+            class="banner-slide-img"
+            src="{{item.error ? '' : (item.image || '/images/default-reward.png')}}"
+            mode="aspectFill"
+            binderror="onBannerError"
+            data-index="{{index}}"
+          />
+          <!-- 图片加载失败 or 无图 → 文字兜底 -->
+          <view class="banner-overlay" wx:if="{{item.error || !item.image}}">
+            <text class="banner-title">{{item.title || '🎉 快闪活动即将开始'}}</text>
+            <text class="banner-subtitle" wx:if="{{item.subtitle}}">{{item.subtitle}}</text>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+
+    <!-- 无 banner 时显示占位 -->
+    <view class="banner-placeholder" wx:if="{{banners.length === 0}}">
+      <text class="placeholder-text">🎉 快闪活动中，敬请期待</text>
+    </view>
+  </view>
+
+  <!-- 分类导航 -->
+  <view class="category-nav">
+    <view class="category-item {{currentCategory === '' ? 'active' : ''}}" bindtap="switchCategory" data-cat="">
+      <text>全部</text>
+    </view>
+    <view class="category-item {{currentCategory === 'cycle_goods' ? 'active' : ''}}" bindtap="switchCategory" data-cat="cycle_goods">
+      <text>循环好物</text>
+    </view>
+    <view class="category-item {{currentCategory === 'quality_life' ? 'active' : ''}}" bindtap="switchCategory" data-cat="quality_life">
+      <text>品质生活</text>
+    </view>
+    <view class="category-item {{currentCategory === 'social_vitality' ? 'active' : ''}}" bindtap="switchCategory" data-cat="social_vitality">
+      <text>社交活力</text>
+    </view>
+    <view class="category-item {{currentCategory === 'mind_explore' ? 'active' : ''}}" bindtap="switchCategory" data-cat="mind_explore">
+      <text>身心探索</text>
+    </view>
+  </view>
+
+  <!-- 权益列表 -->
+  <view class="rewards-list" wx:if="{{rewards.length > 0}}">
+    <view class="reward-card card" wx:for="{{rewards}}" wx:key="_id" bindtap="goToDetail" data-id="{{item._id}}">
+      <image class="reward-image" src="{{item.image || '/images/default-reward.png'}}" mode="aspectFit"></image>
+      <view class="reward-info">
+        <view class="reward-top">
+          <text class="tag {{categoryMap[item.category].tagClass}}">{{categoryMap[item.category].label}}</text>
+          <text class="reward-name">{{item.name}}</text>
+        </view>
+        <view class="reward-bottom">
+          <view class="price-group">
+            <text class="price-points" wx:if="{{item.price_type === 'fixed' || !item.price_type}}">{{item.points_price}}积分</text>
+            <text class="price-points" wx:if="{{item.price_type === 'multi_price'}}">{{item.price_options[0]}}~{{item.price_options[item.price_options.length-1]}}积分</text>
+            <text class="price-points" wx:if="{{item.price_type === 'quantity'}}">{{item.unit_price}}积分/{{item.unit_label || '小时'}}起</text>
+            <text class="price-points price-flexible" wx:if="{{item.price_type === 'flexible'}}">到店询价</text>
+          </view>
+          <text class="reward-stock" wx:if="{{item.stock !== -1}}">剩余{{item.stock}}</text>
+        </view>
+        <text class="reward-brand" wx:if="{{item.brand_info}}">{{item.brand_info}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{rewards.length === 0 && !loading}}">
+    <text>暂无权益，敬请期待</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>

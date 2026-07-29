@@ -1,0 +1,37 @@
+<!-- pages/my-rewards/my-rewards.wxml - 我的兑换 -->
+<view class="container">
+  <view class="tabs">
+    <view class="tab {{currentTab === 'pending' ? 'active' : ''}}" bindtap="switchTab" data-tab="pending">待使用</view>
+    <view class="tab {{currentTab === 'used' ? 'active' : ''}}" bindtap="switchTab" data-tab="used">已使用</view>
+    <view class="tab {{currentTab === 'all' ? 'active' : ''}}" bindtap="switchTab" data-tab="all">全部</view>
+  </view>
+
+  <view class="orders-list" wx:if="{{orders.length > 0}}">
+    <view class="order-card card" wx:for="{{orders}}" wx:key="_id" bindtap="goToRedeemCode" data-id="{{item._id}}" data-code="{{item.redeem_code}}">
+      <view class="order-top">
+        <text class="order-name">{{item.reward_name || '门店好物消费'}}</text>
+        <text class="order-status status-{{item.status}}">{{statusMap[item.status].label}}</text>
+      </view>
+      <view class="order-bottom">
+        <text class="order-code">兑换码：{{item.redeem_code || item.verification_code}}</text>
+        <text class="order-time">{{item.created_at_str}}</text>
+      </view>
+      <!-- 有效期显示 -->
+      <view class="order-expiry" wx:if="{{item.status === 'pending' || item.status === 'pending_confirmation'}}">
+        <text class="expiry-text" wx:if="{{item.expiresStr}}">有效期至 {{item.expiresStr}}</text>
+        <text class="expiry-warning" wx:if="{{item.isExpiringSoon}}">⚠️ 即将到期！</text>
+      </view>
+      <view class="order-type" wx:if="{{item.redeem_type === 'brand_store'}}">
+        <text class="brand-hint">{{item.brand_info}} - 出示核销码使用</text>
+      </view>
+      <!-- 退款信息 -->
+      <view class="order-refund" wx:if="{{item.status === 'cancelled' && item.refunded_points}}">
+        <text class="refund-hint">已退回 {{item.refunded_points}} 积分</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{orders.length === 0}}">
+    <text>暂无兑换记录</text>
+  </view>
+</view>

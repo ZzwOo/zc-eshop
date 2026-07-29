@@ -1,0 +1,9 @@
+{
+  "name": "points-spend",
+  "version": "1.0.0",
+  "description": "用户兑换权益时扣减积分",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

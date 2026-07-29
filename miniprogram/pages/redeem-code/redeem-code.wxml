@@ -1,0 +1,97 @@
+<!-- pages/redeem-code/redeem-code.wxml - 兑换码/核销码展示 -->
+<view class="container">
+  <!-- 加载中 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- ─── 已核销 ─── -->
+  <view class="status-card card card-used" wx:if="{{order.status === 'used'}}">
+    <view class="used-icon">✅</view>
+    <text class="used-title">已核销</text>
+    <text class="used-detail" wx:if="{{verifiedTime}}">核销时间：{{verifiedTime}}</text>
+    <view class="used-info">
+      <text>权益：{{order.reward_name || '门店好物消费'}}</text>
+      <text wx:if="{{order.points_amount}}">已使用 {{order.points_amount}} 积分</text>
+    </view>
+  </view>
+
+  <!-- ─── 已退款 ─── -->
+  <view class="status-card card card-cancelled" wx:if="{{order.status === 'cancelled'}}">
+    <view class="used-icon">↩️</view>
+    <text class="used-title">已退款</text>
+    <text class="used-detail">此订单已退回积分，核销码已失效</text>
+  </view>
+
+  <!-- ─── 已过期 ─── -->
+  <view class="status-card card card-expired" wx:if="{{order.status === 'expired'}}">
+    <view class="used-icon">⏰</view>
+    <text class="used-title">已过期</text>
+    <text class="used-detail">有效期至 {{expiresStr}}</text>
+  </view>
+
+  <!-- ─── 门店好物待确认 ─── -->
+  <view class="wait-card card" wx:if="{{order.type === 'shop_use' && order.status === 'pending_confirmation'}}">
+    <view class="wait-icon">⏳</view>
+    <text class="wait-title">等待客服确认收款</text>
+    <view class="wait-detail">
+      <text>消费金额：¥{{order.amount}}</text>
+      <text>积分抵扣：{{order.points_deduction}} 积分</text>
+      <text wx:if="{{order.cash_to_pay > 0}}">需支付：¥{{order.cash_to_pay}}</text>
+    </view>
+    <text class="wait-tips">请向客服完成支付，确认后此页面将自动显示核销码</text>
+    <button class="btn-outline refresh-btn" bindtap="refreshStatus">刷新状态</button>
+  </view>
+
+  <!-- ─── 有效核销码（pending / confirmed） ─── -->
+  <view class="code-card card" wx:if="{{order.status === 'pending' || order.status === 'confirmed'}}">
+    
+    <!-- 实时时间戳（防截图） -->
+    <view class="live-stamp">
+      <view class="live-dot {{liveActive ? 'dot-beating' : ''}}"></view>
+      <text class="live-time">{{liveTime}}</text>
+    </view>
+    <text class="live-hint">店员核实：上方时间实时跳动即为本人出示</text>
+
+    <!-- 权益信息 -->
+    <view class="reward-badge">
+      <text class="reward-name">{{order.reward_name || '门店好物消费'}}</text>
+      <text class="reward-points" wx:if="{{order.points_amount}}">{{order.points_amount}} 积分</text>
+    </view>
+
+    <!-- 二维码 -->
+    <view class="qr-area">
+      <canvas type="2d" class="qr-canvas"></canvas>
+    </view>
+
+    <!-- 16位核销码 -->
+    <view class="code-display">
+      <text class="code-label">核销码</text>
+      <text class="code-value">{{displayCode}}</text>
+    </view>
+
+    <!-- 使用详情 -->
+    <view class="order-meta">
+      <view class="meta-row" wx:if="{{order.brand_info}}">
+        <text class="meta-label">使用地点</text>
+        <text class="meta-value">{{order.brand_info}}</text>
+      </view>
+      <view class="meta-row" wx:if="{{order.redeem_notice || order.redeem_type === 'brand_store'}}">
+        <text class="meta-label">使用方式</text>
+        <text class="meta-value">{{order.redeem_notice || '请到转厝门店出示此核销码'}}</text>
+      </view>
+      <view class="meta-row" wx:if="{{expiresStr}}">
+        <text class="meta-label">有效期至</text>
+        <text class="meta-value">{{expiresStr}}</text>
+      </view>
+    </view>
+
+    <!-- 使用提示 -->
+    <view class="code-tips">
+      <text class="tip-text">店员核验后请联系转厝小助手进行核销，核销后此码自动失效</text>
+    </view>
+  </view>
+
+  <!-- 返回商城 -->
+  <button class="btn-primary back-btn" bindtap="goBack">返回商城</button>
+</view>

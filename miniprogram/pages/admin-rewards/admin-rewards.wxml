@@ -1,0 +1,105 @@
+<!-- pages/admin-rewards/admin-rewards.wxml - 管理权益 -->
+<view class="container">
+  <button class="btn-primary add-btn" bindtap="addReward">+ 添加权益</button>
+  <view class="btn-row">
+    <button class="btn-accent batch-btn" bindtap="batchImport" loading="{{importing}}">📦 批量导入</button>
+    <button class="btn-danger clear-btn" bindtap="clearAllRewards">🗑️ 清空重导</button>
+  </view>
+
+  <view class="rewards-list" wx:if="{{rewards.length > 0}}">
+    <view class="reward-item card" wx:for="{{rewards}}" wx:key="_id">
+      <view class="reward-top">
+        <image class="reward-img" src="{{item.image || '/images/default-reward.png'}}" mode="aspectFill"></image>
+        <view class="reward-info">
+          <text class="reward-name">{{item.name}}</text>
+          <text class="reward-price">{{item.points_price}}积分 <text wx:if="{{item.cash_price}}">/ ¥{{item.cash_price/100}}</text></text>
+          <text class="reward-stock">库存: {{item.stock === -1 ? '不限' : item.stock}}</text>
+        </view>
+      </view>
+      <view class="reward-actions">
+        <text class="action-tag {{item.status === 'active' ? 'tag-on' : 'tag-off'}}"
+          bindtap="toggleReward" data-id="{{item._id}}" data-status="{{item.status}}">
+          {{item.status === 'active' ? '已上架' : '已下架'}}
+        </text>
+        <text class="action-edit" bindtap="editReward" data-id="{{item._id}}">编辑</text>
+        <text class="action-delete" bindtap="deleteReward" data-id="{{item._id}}" data-name="{{item.name}}">删除</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{rewards.length === 0}}">
+    <text>暂无权益，点击上方添加</text>
+  </view>
+</view>
+
+<!-- 添加/编辑弹窗 -->
+<view class="modal-mask" wx:if="{{showModal}}" bindtap="closeModal"></view>
+<view class="modal-content" wx:if="{{showModal}}">
+  <text class="modal-title">{{editingReward ? '编辑权益' : '添加权益'}}</text>
+
+  <scroll-view class="modal-body" scroll-y="{{true}}" style="max-height: {{modalBodyHeight}}px;">
+  <!-- 图片上传区域 -->
+  <view class="form-item image-upload-item">
+    <text class="form-label">权益封面图</text>
+    <view class="image-upload-area" bindtap="chooseRewardImage">
+      <image class="image-preview" wx:if="{{form.image}}" src="{{form.image}}" mode="aspectFill"></image>
+      <view class="image-upload-placeholder" wx:else>
+        <text class="upload-icon">📷</text>
+        <text class="upload-text">点击上传封面图</text>
+      </view>
+      <view class="image-reupload" wx:if="{{form.image}}">
+        <text class="reupload-text">更换图片</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="form-item">
+    <text class="form-label">名称</text>
+    <input class="form-input" placeholder="如：星巴克中杯券" bindinput="onNameInput" value="{{form.name}}" />
+  </view>
+
+  <view class="form-item">
+    <text class="form-label">分类</text>
+    <picker class="form-picker" bindchange="onCategoryChange" value="{{categoryIndex}}" range="{{categoryNames}}">
+      <text>{{categoryNames[categoryIndex] || '请选择'}}</text>
+    </picker>
+  </view>
+
+  <view class="form-item">
+    <text class="form-label">积分价格</text>
+    <input class="form-input" type="digit" placeholder="1积分=1元" bindinput="onPointsPriceInput" value="{{form.pointsPrice}}" />
+  </view>
+
+  <view class="form-item">
+    <text class="form-label">现金价格（元，不填则不支持现金购买）</text>
+    <input class="form-input" type="digit" placeholder="如：25.00" bindinput="onCashPriceInput" value="{{form.cashPrice}}" />
+  </view>
+
+  <view class="form-item">
+    <text class="form-label">库存（-1=不限）</text>
+    <input class="form-input" type="number" placeholder="-1" bindinput="onStockInput" value="{{form.stock}}" />
+  </view>
+
+  <view class="form-item">
+    <text class="form-label">核销方式</text>
+    <picker class="form-picker" bindchange="onRedeemTypeChange" value="{{redeemTypeIndex}}" range="{{redeemTypeNames}}">
+      <text>{{redeemTypeNames[redeemTypeIndex]}}</text>
+    </picker>
+  </view>
+
+  <view class="form-item" wx:if="{{form.redeemType === 'brand_store'}}">
+    <text class="form-label">品牌门店信息</text>
+    <input class="form-input" placeholder="如：福州荟聚星巴克" bindinput="onBrandInfoInput" value="{{form.brandInfo}}" />
+  </view>
+
+  <view class="form-item">
+    <text class="form-label">使用说明</text>
+    <textarea class="form-textarea" placeholder="权益的使用规则和说明" bindinput="onDescInput" value="{{form.description}}" />
+  </view>
+  </scroll-view>
+
+  <view class="modal-buttons-fixed">
+    <button class="btn-cancel-modal" bindtap="closeModal">取消</button>
+    <button class="btn-save-modal" bindtap="saveReward">保存</button>
+  </view>
+</view>

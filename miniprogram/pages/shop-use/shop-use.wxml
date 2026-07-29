@@ -1,0 +1,99 @@
+<!-- pages/shop-use/shop-use.wxml - 门店好物介绍页（动态品牌展示） -->
+<view class="container">
+
+  <!-- 加载中 -->
+  <view class="loading-box" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <block wx:else>
+    <!-- 顶部品牌卡片（动态） -->
+    <view class="hero-card card" wx:if="{{partnerInfo}}">
+      <text class="hero-icon">{{partnerInfo.icon}}</text>
+      <text class="hero-title">{{partnerInfo.name}}</text>
+      <text class="hero-subtitle">{{partnerInfo.subtitle}}</text>
+      <view class="hero-address">
+        <text>📍 {{partnerInfo.address}}</text>
+      </view>
+      <view class="hero-desc">{{partnerInfo.desc}}</view>
+    </view>
+
+    <!-- 顶部通用卡片（无 partner 信息时的兜底） -->
+    <view class="hero-card card" wx:else>
+      <text class="hero-icon">🔄</text>
+      <text class="hero-title">{{rewardName || '门店好物'}}</text>
+      <text class="hero-subtitle">用积分换走心仪的循环好物</text>
+    </view>
+
+    <!-- 当前权益名称 -->
+    <view class="reward-badge card" wx:if="{{rewardName && partnerInfo}}">
+      <text class="badge-label">当前权益</text>
+      <text class="badge-name">{{rewardName}}</text>
+    </view>
+
+    <!-- 使用步骤 -->
+    <view class="steps-card card">
+      <text class="section-title">📋 使用流程</text>
+
+      <view class="step-item">
+        <view class="step-num">1</view>
+        <view class="step-content">
+          <text class="step-title">到店选购</text>
+          <text class="step-desc" wx:if="{{partnerInfo}}">前往<text class="highlight">{{partnerInfo.address}}</text>，挑选心仪的好物，确认价格</text>
+          <text class="step-desc" wx:else>在转厝门店挑选心仪的循环好物，确认价格标签</text>
+        </view>
+      </view>
+
+      <view class="step-item">
+        <view class="step-num">2</view>
+        <view class="step-content">
+          <text class="step-title">拍照发给小助手</text>
+          <text class="step-desc">微信联系「转厝小助手」，发送商品照片和价格，<text class="highlight">务必留下你的手机号</text></text>
+        </view>
+      </view>
+
+      <view class="step-item">
+        <view class="step-num">3</view>
+        <view class="step-content">
+          <text class="step-title">补差价（如需）</text>
+          <text class="step-desc">积分不够抵扣全额？直接扫店里付款码补差价即可</text>
+        </view>
+      </view>
+
+      <view class="step-item">
+        <view class="step-num">4</view>
+        <view class="step-content">
+          <text class="step-title">积分自动抵扣</text>
+          <text class="step-desc">小助手确认后，后台将扣除相应积分<br/>你可在「积分明细」中查看扣减记录</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 常见问题 -->
+    <view class="faq-card card">
+      <text class="section-title">💡 常见问题</text>
+      <view class="faq-item">
+        <text class="faq-q">我的积分够抵扣全部吗？</text>
+        <text class="faq-a">进「我的」页面查看积分余额，1积分=1元。</text>
+      </view>
+      <view class="faq-item" wx:if="{{partnerInfo}}">
+        <text class="faq-q">门店在哪里？</text>
+        <text class="faq-a">{{partnerInfo.address}}，具体位置可在首页获取或联系我们。</text>
+      </view>
+      <view class="faq-item" wx:else>
+        <text class="faq-q">商品去哪里看？</text>
+        <text class="faq-a">直接来店里看实物！门店地址可在首页或联系我们获取。</text>
+      </view>
+      <view class="faq-item">
+        <text class="faq-q">没积分也能买吗？</text>
+        <text class="faq-a">当然！直接店里扫码付全款就行，积分只是额外福利。</text>
+      </view>
+    </view>
+
+    <!-- 联系方式 -->
+    <view class="contact-card card">
+      <text class="section-title">📞 联系小助手</text>
+      <text class="contact-text">微信搜索或扫码添加「转厝小助手」，随时联系</text>
+    </view>
+  </block>
+</view>

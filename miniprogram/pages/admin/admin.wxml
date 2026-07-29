@@ -1,0 +1,51 @@
+<!-- pages/admin/admin.wxml - 管理后台首页 -->
+<view class="container">
+  <view class="admin-header card">
+    <text class="admin-title">转厝管理后台</text>
+  </view>
+
+  <view class="quick-actions">
+    <view class="action-card card" bindtap="goToVerify">
+      <text class="action-icon">✅</text>
+      <text class="action-name">核销订单</text>
+      <text class="action-desc">输入兑换码或扫码核销</text>
+    </view>
+
+    <view class="action-card card" bindtap="goToPoints">
+      <text class="action-icon">💰</text>
+      <text class="action-name">发放积分</text>
+      <text class="action-desc">评估闲置物品后发放</text>
+    </view>
+
+    <view class="action-card card" bindtap="goToRewards">
+      <text class="action-icon">🎁</text>
+      <text class="action-name">管理权益</text>
+      <text class="action-desc">添加/编辑/上下架权益</text>
+    </view>
+
+    <view class="action-card card" bindtap="goToBanners">
+      <text class="action-icon">🖼️</text>
+      <text class="action-name">管理 Banner</text>
+      <text class="action-desc">首页轮播广告位</text>
+    </view>
+  </view>
+
+  <!-- 今日数据 -->
+  <view class="stats-card card">
+    <text class="stats-title">今日概况</text>
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-value">{{todayStats.pointsIssued || 0}}</text>
+        <text class="stat-label">发放积分</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{todayStats.ordersCreated || 0}}</text>
+        <text class="stat-label">兑换订单</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{todayStats.ordersVerified || 0}}</text>
+        <text class="stat-label">已核销</text>
+      </view>
+    </view>
+  </view>
+</view>

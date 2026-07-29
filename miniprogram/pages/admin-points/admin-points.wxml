@@ -1,0 +1,101 @@
+<view class="container">
+  <!-- 模式切换 -->
+  <view class="mode-tabs">
+    <view class="mode-tab {{currentMode === 'issue' ? 'active' : ''}}" bindtap="switchMode" data-mode="issue">
+      <text class="mode-tab-text">发放积分</text>
+    </view>
+    <view class="mode-tab {{currentMode === 'revoke' ? 'active revoke-active' : ''}}" bindtap="switchMode" data-mode="revoke">
+      <text class="mode-tab-text">撤回积分</text>
+    </view>
+  </view>
+
+  <!-- 发放积分区域 -->
+  <block wx:if="{{currentMode === 'issue'}}">
+    <view class="form-card card">
+      <text class="form-title">向用户发放积分</text>
+      <text class="form-hint">1 积分 = 1 元；不填手机号则发放到当前登录账号</text>
+
+      <view class="form-item">
+        <text class="form-label">用户手机号（选填）</text>
+        <input class="form-input" type="number" placeholder="输入用户手机号，留空则发给当前账号"
+          bindinput="onPhoneInput" value="{{phone}}" maxlength="11" />
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">积分数量 *</text>
+        <input class="form-input" type="digit" placeholder="输入积分数量（1积分=1元）"
+          bindinput="onAmountInput" value="{{amount}}" />
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">备注（物品描述）</text>
+        <textarea class="form-textarea" placeholder="如：优衣库外套x1、ZARA裙子x2"
+          bindinput="onNoteInput" value="{{note}}" maxlength="200" />
+      </view>
+
+      <!-- 目标用户提示 -->
+      <view class="target-box">
+        <text class="target-label">发放目标：</text>
+        <text class="target-value">{{phone ? '手机号 ' + phone : '当前登录账号'}}</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 撤回积分区域 -->
+  <block wx:if="{{currentMode === 'revoke'}}">
+    <view class="form-card card revoke-form">
+      <view class="revoke-warning">
+        <text class="warning-icon">⚠️</text>
+        <text class="warning-text">撤回操作不可撤销，请确认后再操作</text>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">用户手机号 *（必填）</text>
+        <input class="form-input" type="number" placeholder="输入要撤回积分的用户手机号"
+          bindinput="onPhoneInput" value="{{phone}}" maxlength="11" />
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">撤回积分数量 *</text>
+        <input class="form-input" type="digit" placeholder="输入要撤回的积分数量"
+          bindinput="onAmountInput" value="{{amount}}" />
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">撤回原因 *</text>
+        <textarea class="form-textarea" placeholder="如：物品评估错误、重复发放等"
+          bindinput="onNoteInput" value="{{note}}" maxlength="200" />
+      </view>
+    </view>
+  </block>
+
+  <!-- 最近发放记录 -->
+  <view class="records-section">
+    <text class="section-title">最近操作记录</text>
+    <view wx:if="{{loading}}" class="loading-text">加载中...</view>
+    <view wx:elif="{{recentRecords.length === 0}}" class="empty-text">暂无记录</view>
+    <block wx:else>
+      <view class="record-item card" wx:for="{{recentRecords}}" wx:key="_id">
+        <view class="record-top">
+          <text class="record-phone">{{item.phone || item.openid}}</text>
+          <text class="record-amount {{item.amount < 0 ? 'negative' : 'positive'}}">{{item.amount < 0 ? item.amount : '+' + item.amount}}积分</text>
+        </view>
+        <text class="record-note">{{item.note}}</text>
+        <text class="record-time">{{item.created_at_str}}</text>
+      </view>
+    </block>
+  </view>
+
+  <!-- 底部占位，确保记录不被按钮遮挡 -->
+  <view class="bottom-spacer"></view>
+</view>
+
+<!-- 底部固定按钮：放在 container 外，避免层级被内容覆盖 -->
+<view class="btn-bar" wx:if="{{currentMode}}">
+  <button wx:if="{{currentMode === 'issue'}}" class="btn-primary btn-full" bindtap="submitIssue" disabled="{{!canSubmit}}">
+    {{issueTargetText}}
+  </button>
+  <button wx:if="{{currentMode === 'revoke'}}" class="btn-revoke btn-full" bindtap="submitRevoke" disabled="{{!canSubmit}}">
+    确认撤回 {{amount || 0}} 积分
+  </button>
+</view>

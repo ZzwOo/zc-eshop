@@ -1,0 +1,31 @@
+<!-- pages/my-points/my-points.wxml - 积分明细 -->
+<view class="container">
+  <!-- 积分余额卡片 -->
+  <view class="points-header card">
+    <text class="points-label">当前积分</text>
+    <text class="points-value">{{balance}}</text>
+    <text class="points-hint">1积分 = 1元</text>
+  </view>
+
+  <!-- 明细列表 -->
+  <view class="section-title">积分明细</view>
+
+  <view class="records-list" wx:if="{{records.length > 0}}">
+    <view class="record-item card" wx:for="{{records}}" wx:key="_id">
+      <view class="record-left">
+        <text class="record-note">{{item.note}}</text>
+        <text class="record-date">{{item.dateStr}}</text>
+      </view>
+      <view class="record-right">
+        <text class="record-amount {{item.colorClass}}">{{item.prefix}}{{item.amount}}</text>
+        <text class="record-balance">余额 {{item.balanceAfter}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{records.length === 0}}">
+    <text class="empty-icon">💰</text>
+    <text class="empty-text">暂无积分记录</text>
+    <text class="empty-hint">回收闲置物品即可获取积分</text>
+  </view>
+</view>

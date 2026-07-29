@@ -1,0 +1,60 @@
+<!-- pages/admin-verify/admin-verify.wxml - 核销管理 -->
+<view class="container">
+  <!-- 核销输入 -->
+  <view class="verify-card card">
+    <text class="verify-title">核销订单</text>
+    <view class="verify-input-row">
+      <input class="verify-input" placeholder="输入6位兑换码" maxlength="6"
+        bindinput="onCodeInput" value="{{redeemCode}}" />
+      <button class="btn-primary verify-btn" bindtap="verifyByCode"
+        disabled="{{redeemCode.length < 6}}">核销</button>
+    </view>
+  </view>
+
+  <!-- 核销结果 -->
+  <view class="verify-result card" wx:if="{{verifyResult}}">
+    <text class="result-title">核销成功!</text>
+    <text class="result-name">{{verifyResult.rewardName}}</text>
+    <text class="result-time">{{verifyResult.time}}</text>
+  </view>
+
+  <!-- 待处理列表 -->
+  <view class="list-section">
+    <view class="list-tabs">
+      <text class="list-tab {{currentTab === 'pending' ? 'active' : ''}}" bindtap="switchTab" data-tab="pending">待核销</text>
+      <text class="list-tab {{currentTab === 'shop_use' ? 'active' : ''}}" bindtap="switchTab" data-tab="shop_use">门店好物</text>
+      <text class="list-tab {{currentTab === 'verified' ? 'active' : ''}}" bindtap="switchTab" data-tab="verified">已核销</text>
+    </view>
+
+    <view class="order-list" wx:if="{{orders.length > 0}}">
+      <!-- 常规权益订单 -->
+      <view class="order-item card" wx:for="{{orders}}" wx:key="_id">
+        <view class="order-main" bindtap="viewOrder" data-id="{{item._id}}">
+          <view class="order-top">
+            <text class="order-name">{{item.reward_name || '门店好物消费'}}</text>
+            <text class="order-code">{{item.redeem_code || item.verification_code}}</text>
+          </view>
+          <view class="order-meta">
+            <text class="order-time">{{item.created_at_str}}</text>
+            <text class="order-type" wx:if="{{item.type !== 'shop_use'}}">{{item.redeem_type === 'brand_store' ? '品牌门店' : '转厝门店'}}</text>
+            <text class="order-type" wx:else>{{item.partner_info.name}}</text>
+          </view>
+          <view class="order-amount" wx:if="{{item.type === 'shop_use'}}">
+            <text>消费 ¥{{item.amount}} · 抵扣 {{item.points_deduction}} 积分</text>
+            <text wx:if="{{item.cash_to_pay > 0}}"> · 应收 ¥{{item.cash_to_pay}}</text>
+          </view>
+        </view>
+        <view class="order-actions" wx:if="{{currentTab === 'pending'}}">
+          <button class="btn-outline verify-item-btn" bindtap="verifyById" data-id="{{item._id}}">核销</button>
+          <button class="btn-refund" bindtap="refundOrder" data-id="{{item._id}}">退款</button>
+        </view>
+        <button class="btn-primary verify-item-btn" wx:if="{{currentTab === 'shop_use'}}"
+          bindtap="confirmShopUse" data-id="{{item._id}}">确认收款</button>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{orders.length === 0}}">
+      <text>{{currentTab === 'pending' ? '暂无待核销订单' : currentTab === 'shop_use' ? '暂无待确认订单' : '暂无核销记录'}}</text>
+    </view>
+  </view>
+</view>

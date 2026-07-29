@@ -1,0 +1,107 @@
+/* pages/my-rewards/my-rewards.wxss */
+
+.tabs {
+  display: flex;
+  background: #fff;
+  border-radius: 12rpx;
+  margin-bottom: 20rpx;
+  overflow: hidden;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.tab.active {
+  color: #2C7A5B;
+  font-weight: 600;
+  border-bottom: 4rpx solid #2C7A5B;
+}
+
+.order-card {
+  padding: 24rpx;
+}
+
+.order-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.order-name {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.order-status {
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+.status-pending { color: #D4A843; }
+.status-pending_confirmation { color: #D4A843; }
+.status-used { color: #2C7A5B; }
+.status-expired { color: #999; }
+.status-cancelled { color: #E24B4A; }
+
+.order-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12rpx;
+}
+
+.order-code {
+  font-size: 26rpx;
+  color: #2C7A5B;
+  font-weight: 500;
+  letter-spacing: 2rpx;
+}
+
+.order-time {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.order-type {
+  margin-top: 12rpx;
+}
+
+.brand-hint {
+  font-size: 22rpx;
+  color: #D4A843;
+}
+
+/* 有效期显示 */
+.order-expiry {
+  display: flex;
+  align-items: center;
+  margin-top: 8rpx;
+}
+
+.expiry-text {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.expiry-warning {
+  font-size: 22rpx;
+  color: #E24B4A;
+  margin-left: 12rpx;
+  font-weight: 500;
+}
+
+/* 退款信息 */
+.order-refund {
+  margin-top: 8rpx;
+}
+
+.refund-hint {
+  font-size: 22rpx;
+  color: #2C7A5B;
+}

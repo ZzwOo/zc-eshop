@@ -1,0 +1,210 @@
+/* pages/redeem-code/redeem-code.wxss */
+
+/* ── 实时时间戳（防截图） ── */
+.live-stamp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  background: #F2F7F5;
+  border: 2rpx solid #D4E8DF;
+  border-radius: 16rpx;
+  padding: 16rpx 24rpx;
+  margin-bottom: 8rpx;
+}
+
+.live-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: #2C7A5B;
+  flex-shrink: 0;
+}
+
+.dot-beating {
+  animation: dotPulse 1s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+.live-time {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #2C7A5B;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 1rpx;
+}
+
+.live-hint {
+  display: block;
+  text-align: center;
+  font-size: 22rpx;
+  color: #999;
+  margin-bottom: 24rpx;
+}
+
+/* ── 权益信息 ── */
+.reward-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.reward-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.reward-points {
+  font-size: 24rpx;
+  color: #2C7A5B;
+  background: #E8F5EF;
+  padding: 4rpx 16rpx;
+  border-radius: 12rpx;
+  font-weight: 600;
+}
+
+/* ── 二维码 ── */
+.qr-area {
+  display: flex;
+  justify-content: center;
+  margin: 16rpx 0 24rpx;
+}
+
+.qr-canvas {
+  width: 360rpx;
+  height: 360rpx;
+  border: 2rpx solid #eee;
+  border-radius: 12rpx;
+}
+
+/* ── 核销码 ── */
+.code-display {
+  text-align: center;
+  margin: 16rpx 0 24rpx;
+}
+
+.code-label {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.code-value {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #2C7A5B;
+  letter-spacing: 8rpx;
+  font-family: 'Courier New', monospace;
+}
+
+/* ── 订单详情 ── */
+.order-meta {
+  background: #FAFAFA;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin: 16rpx 0;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.meta-row:last-child {
+  margin-bottom: 0;
+}
+
+.meta-label {
+  font-size: 24rpx;
+  color: #999;
+  flex-shrink: 0;
+}
+
+.meta-value {
+  font-size: 24rpx;
+  color: #333;
+  text-align: right;
+}
+
+/* ── 使用提示 ── */
+.code-tips {
+  background: #FFF9E6;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  margin-top: 16rpx;
+}
+
+.tip-text {
+  font-size: 24rpx;
+  color: #B8961F;
+  line-height: 1.6;
+}
+
+/* ── 状态卡片（已核销/已退款/已过期） ── */
+.status-card {
+  text-align: center;
+  padding: 60rpx 40rpx;
+}
+
+.used-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.used-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.used-detail {
+  font-size: 26rpx;
+  color: #999;
+  display: block;
+  margin-bottom: 24rpx;
+}
+
+.used-info {
+  background: #FAFAFA;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  text-align: center;
+}
+
+.used-info text {
+  display: block;
+  font-size: 26rpx;
+  color: #666;
+  line-height: 2;
+}
+
+.card-used .used-title { color: #2C7A5B; }
+.card-cancelled .used-title { color: #E24B4A; }
+.card-expired .used-title { color: #999; }
+
+/* ── 门店好物待确认 ── */
+.wait-card {
+  text-align: center;
+  padding: 60rpx 40rpx;
+}
+
+.wait-icon { font-size: 80rpx; margin-bottom: 20rpx; }
+.wait-title { font-size: 34rpx; font-weight: 600; display: block; margin-bottom: 20rpx; color: #333; }
+.wait-detail { background: #FAFAFA; border-radius: 12rpx; padding: 20rpx; text-align: center; margin-bottom: 16rpx; }
+.wait-detail text { display: block; font-size: 28rpx; color: #666; margin-bottom: 8rpx; }
+.wait-tips { font-size: 24rpx; color: #999; display: block; margin-bottom: 20rpx; }
+.refresh-btn { width: 60%; }
+
+/* ── 通用 ── */
+.loading-state { text-align: center; padding: 100rpx 0; color: #999; font-size: 28rpx; }
+.back-btn { margin-top: 40rpx; }

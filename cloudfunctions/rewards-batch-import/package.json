@@ -1,0 +1,9 @@
+{
+  "name": "rewards-batch-import",
+  "version": "1.0.0",
+  "description": "批量导入权益",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

@@ -1,0 +1,21 @@
+# 微信小程序第三方库
+miniprogram_npm/
+
+# 微信开发者工具个人配置（每人不同）
+project.private.config.json
+
+# macOS 系统文件
+.DS_Store
+Thumbs.db
+
+# IDE 配置
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 敏感密钥文件（部署时替换真实值）
+# cloudfunctions/wxpay/index.js 中的密钥已设为占位符
+
+# 不要提交的本地文件
+node_modules/

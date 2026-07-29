@@ -1,0 +1,163 @@
+/* pages/admin-verify/admin-verify.wxss */
+
+.verify-card {
+  padding: 24rpx;
+}
+
+.verify-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.verify-input-row {
+  display: flex;
+  gap: 16rpx;
+  align-items: center;
+}
+
+.verify-input {
+  flex: 1;
+  height: 80rpx;
+  border: 2rpx solid #eee;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  letter-spacing: 4rpx;
+  text-transform: uppercase;
+}
+
+.verify-btn {
+  width: 160rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 28rpx;
+  flex-shrink: 0;
+}
+
+.verify-result {
+  text-align: center;
+  padding: 32rpx;
+  background: #E8F5EF;
+}
+
+.result-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #2C7A5B;
+  display: block;
+}
+
+.result-name {
+  font-size: 28rpx;
+  color: #333;
+  margin-top: 8rpx;
+  display: block;
+}
+
+.result-time {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 8rpx;
+  display: block;
+}
+
+.list-section {
+  margin-top: 24rpx;
+}
+
+.list-tabs {
+  display: flex;
+  gap: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.list-tab {
+  font-size: 28rpx;
+  color: #999;
+  padding-bottom: 8rpx;
+}
+
+.list-tab.active {
+  color: #2C7A5B;
+  font-weight: 600;
+  border-bottom: 4rpx solid #2C7A5B;
+}
+
+.order-item {
+  padding: 20rpx 24rpx;
+}
+
+.order-main {
+  flex: 1;
+}
+
+.order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.order-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.order-code {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2C7A5B;
+  letter-spacing: 2rpx;
+}
+
+.order-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8rpx;
+}
+
+.order-time {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.order-type {
+  font-size: 22rpx;
+  color: #D4A843;
+}
+
+.verify-item-btn {
+  width: 120rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  font-size: 24rpx;
+  margin-top: 12rpx;
+}
+
+/* 订单操作按钮组 */
+.order-actions {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 12rpx;
+}
+
+.order-actions .verify-item-btn {
+  margin-top: 0;
+}
+
+.btn-refund {
+  width: 120rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  font-size: 24rpx;
+  background: #FFF3F3 !important;
+  color: #E24B4A !important;
+  border: 2rpx solid #E24B4A !important;
+  border-radius: 8rpx !important;
+  padding: 0 !important;
+  text-align: center;
+}

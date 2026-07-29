@@ -1,0 +1,298 @@
+/* pages/admin-points/admin-points.wxss */
+
+/* 发放目标提示 */
+.target-box {
+  display: flex;
+  align-items: flex-start;
+  padding: 20rpx;
+  background: #F5FAF7;
+  border-radius: 12rpx;
+  margin-top: 8rpx;
+}
+
+.target-label {
+  font-size: 26rpx;
+  color: #666;
+  flex-shrink: 0;
+}
+
+.target-value {
+  font-size: 26rpx;
+  color: #2C7A5B;
+  font-weight: 600;
+  flex: 1;
+  word-break: break-all;
+}
+
+/* 模式切换标签 */
+.mode-tabs {
+  display: flex;
+  margin-bottom: 24rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 8rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.06);
+}
+
+.mode-tab {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  border-radius: 8rpx;
+  transition: all 0.2s;
+}
+
+.mode-tab-text {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.mode-tab.active {
+  background: #2C7A5B;
+}
+
+.mode-tab.active .mode-tab-text {
+  color: #fff;
+  font-weight: 600;
+}
+
+.mode-tab.revoke-active {
+  background: #E24B4A;
+}
+
+.mode-tab.revoke-active .mode-tab-text {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* 快速给自己发放 */
+.quick-issue {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.quick-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: #2C7A5B;
+  color: #fff;
+  font-size: 44rpx;
+  font-weight: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.quick-info {
+  flex: 1;
+  margin-left: 20rpx;
+}
+
+.quick-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  display: block;
+}
+
+.quick-hint {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 4rpx;
+  display: block;
+}
+
+.quick-arrow {
+  font-size: 30rpx;
+  color: #ccc;
+  flex-shrink: 0;
+}
+
+/* 表单卡片 */
+.form-card {
+  padding: 32rpx 24rpx;
+}
+
+.form-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.form-hint {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 24rpx;
+  display: block;
+}
+
+.form-item {
+  margin-bottom: 24rpx;
+}
+
+.form-label {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.form-input {
+  height: 80rpx;
+  border: 2rpx solid #eee;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+}
+
+.form-textarea {
+  width: 100%;
+  height: 160rpx;
+  border: 2rpx solid #eee;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.records-section {
+  margin-top: 32rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.loading-text,
+.empty-text {
+  text-align: center;
+  color: #999;
+  font-size: 26rpx;
+  padding: 40rpx 0;
+  display: block;
+}
+
+.record-item {
+  padding: 20rpx 24rpx;
+}
+
+.record-top {
+  display: flex;
+  justify-content: space-between;
+}
+
+.record-phone {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.record-amount {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.record-amount.positive {
+  color: #2C7A5B;
+}
+
+.record-amount.negative {
+  color: #E24B4A;
+}
+
+/* 撤回积分表单 */
+.revoke-form {
+  border: 2rpx solid #E24B4A;
+}
+
+.revoke-warning {
+  display: flex;
+  align-items: center;
+  padding: 16rpx;
+  background: #FFF3F3;
+  border-radius: 8rpx;
+  margin-bottom: 24rpx;
+}
+
+.warning-icon {
+  font-size: 28rpx;
+  flex-shrink: 0;
+}
+
+.warning-text {
+  font-size: 24rpx;
+  color: #E24B4A;
+  margin-left: 8rpx;
+}
+
+.btn-revoke {
+  background: #E24B4A !important;
+  color: #fff !important;
+  border-radius: 12rpx !important;
+  font-size: 30rpx !important;
+  height: 88rpx !important;
+  line-height: 88rpx !important;
+  border: none !important;
+}
+
+.btn-revoke[disabled] {
+  background: #ccc !important;
+  color: #fff !important;
+}
+
+.record-note {
+  font-size: 24rpx;
+  color: #666;
+  margin-top: 8rpx;
+  display: block;
+}
+
+.record-time {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 4rpx;
+  display: block;
+}
+
+/* 底部占位：避免固定按钮遮挡内容 */
+.bottom-spacer {
+  height: 140rpx;
+}
+
+/* ===== 底部固定按钮 ===== */
+.btn-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16rpx 24rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  box-shadow: 0 -2rpx 12rpx rgba(0,0,0,0.06);
+  z-index: 9999;
+}
+
+.btn-full {
+  width: 100%;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+  border: none;
+}
+
+/* container 底部留出按钮高度 */
+.container {
+  padding: 24rpx;
+  padding-bottom: 160rpx;
+  box-sizing: border-box;
+}

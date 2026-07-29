@@ -1,0 +1,185 @@
+<!-- pages/reward-detail/reward-detail.wxml -->
+<view class="container" wx:if="{{reward}}">
+
+  <!-- 大图英雄区 -->
+  <view class="hero-section">
+    <image class="hero-image"
+           src="{{reward.image || '/images/default-reward.png'}}"
+           mode="widthFix"
+           bindtap="previewImage"
+           bindload="onImageLoad"></image>
+    <!-- 渐变遮罩 + 标题 -->
+    <view class="hero-overlay">
+      <view class="hero-tag">{{categoryMap[reward.category].label}}</view>
+      <view class="hero-title">{{reward.name}}</view>
+    </view>
+    <!-- 返回按钮 -->
+    <view class="hero-back" bindtap="goBack">
+      <text class="back-arrow">←</text>
+    </view>
+  </view>
+
+  <!-- 价格 + 兑换区域 -->
+  <view class="price-card card">
+    <!-- 固定价 -->
+    <view class="price-display" wx:if="{{reward.price_type === 'fixed' || !reward.price_type}}">
+      <view class="price-big">{{reward.points_price}}</view>
+      <view class="price-unit">积分</view>
+    </view>
+
+    <!-- 多价位 -->
+    <view class="price-display" wx:if="{{reward.price_type === 'multi_price'}}">
+      <view class="price-big">{{currentPrice}}</view>
+      <view class="price-unit">积分</view>
+    </view>
+    <view class="price-tabs" wx:if="{{reward.price_type === 'multi_price'}}">
+      <view class="price-tab {{selectedPriceIndex === index ? 'active' : ''}}"
+            wx:for="{{reward.price_options}}" wx:key="*this"
+            bindtap="selectPrice" data-index="{{index}}">
+        <text class="tab-value">{{item}}</text>
+        <text class="tab-label" wx:if="{{reward.price_labels[index]}}">{{reward.price_labels[index]}}</text>
+      </view>
+    </view>
+
+    <!-- 按数量 -->
+    <view class="price-display" wx:if="{{reward.price_type === 'quantity'}}">
+      <view class="price-big">{{currentPrice}}</view>
+      <view class="price-unit">积分（{{reward.unit_price}}/{{reward.unit_label || '小时'}} × {{quantity}}）</view>
+    </view>
+    <view class="qty-row" wx:if="{{reward.price_type === 'quantity'}}">
+      <view class="qty-btn-minus" bindtap="decreaseQty">−</view>
+      <view class="qty-num">{{quantity}}</view>
+      <view class="qty-btn-plus" bindtap="increaseQty">+</view>
+      <view class="qty-hint">最少{{minQuantity}}{{reward.unit_label || '小时'}}起</view>
+    </view>
+
+    <!-- 变价好物 -->
+    <view class="price-display" wx:if="{{reward.price_type === 'flexible'}}">
+      <view class="price-big" style="color:#D4A843;">到店询价</view>
+    </view>
+
+    <!-- 库存 -->
+    <view class="stock-row" wx:if="{{reward.stock !== -1}}">
+      <text class="stock-text">剩余 {{reward.stock}} 份</text>
+    </view>
+    <view class="stock-row" wx:if="{{reward.stock === -1}}">
+      <text class="stock-text unlimited">不限量</text>
+    </view>
+  </view>
+
+  <!-- 权益信息 -->
+  <view class="info-card card" wx:if="{{reward.brand_info || reward.redeem_notice}}">
+    <view class="info-item" wx:if="{{reward.brand_info}}">
+      <view class="info-icon">📍</view>
+      <view class="info-content">
+        <view class="info-label">适用门店</view>
+        <view class="info-value">{{reward.brand_info}}</view>
+      </view>
+    </view>
+    <view class="info-divider" wx:if="{{reward.brand_info && reward.redeem_notice}}"></view>
+    <view class="info-item" wx:if="{{reward.redeem_notice}}">
+      <view class="info-icon">📋</view>
+      <view class="info-content">
+        <view class="info-label">使用说明</view>
+        <view class="info-value">{{reward.redeem_notice}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 详细描述 -->
+  <view class="desc-card card" wx:if="{{reward.description}}">
+    <view class="card-title">详情介绍</view>
+    <view class="desc-text">{{reward.description}}</view>
+  </view>
+
+  <!-- 使用流程 -->
+  <view class="steps-card card">
+    <view class="card-title">使用流程</view>
+    <!-- flexible 权益的使用流程 -->
+    <view class="steps-flow" wx:if="{{reward.price_type === 'flexible'}}">
+      <view class="flow-step">
+        <view class="flow-dot active">1</view>
+        <view class="flow-text">查看说明</view>
+      </view>
+      <view class="flow-line"></view>
+      <view class="flow-step">
+        <view class="flow-dot active">2</view>
+        <view class="flow-text">到店选购</view>
+      </view>
+      <view class="flow-line"></view>
+      <view class="flow-step">
+        <view class="flow-dot active">3</view>
+        <view class="flow-text">联系小助手</view>
+      </view>
+      <view class="flow-line"></view>
+      <view class="flow-step">
+        <view class="flow-dot active">4</view>
+        <view class="flow-text">积分抵扣 ✅</view>
+      </view>
+    </view>
+    <!-- 标准权益的使用流程 -->
+    <view class="steps-flow" wx:else>
+      <view class="flow-step">
+        <view class="flow-dot active">1</view>
+        <view class="flow-text">点击兑换</view>
+      </view>
+      <view class="flow-line"></view>
+      <view class="flow-step">
+        <view class="flow-dot active">2</view>
+        <view class="flow-text">获取核销码</view>
+      </view>
+      <view class="flow-line"></view>
+      <view class="flow-step">
+        <view class="flow-dot active">3</view>
+        <view class="flow-text">到店出示核销码</view>
+      </view>
+      <view class="flow-line"></view>
+      <view class="flow-step">
+        <view class="flow-dot active">4</view>
+        <view class="flow-text">核验完成 ✅</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部兑换栏 -->
+  <view class="bottom-bar">
+    <view class="points-badge">
+      <text class="points-icon">💰</text>
+      <text class="points-num">{{pointsBalance}}</text>
+      <text class="points-label">可用积分</text>
+    </view>
+
+    <view class="btn-group">
+      <!-- 固定价/多价位/按数量 -->
+      <block wx:if="{{reward.price_type !== 'flexible'}}">
+        <view class="btn-exchange {{!canRedeem && !cashNeeded ? 'btn-disabled' : ''}}"
+              bindtap="redeemByPoints">
+          <block wx:if="{{canRedeem}}">
+            <text class="btn-main">{{currentPrice}}积分兑换</text>
+          </block>
+          <block wx:elif="{{cashNeeded > 0}}">
+            <text class="btn-main">{{pointsBalance}}积分 + ¥{{cashNeeded}}</text>
+            <text class="btn-sub">积分不足，微信补差价</text>
+          </block>
+          <block wx:else>
+            <text class="btn-main">{{currentPrice}}积分兑换</text>
+          </block>
+        </view>
+      </block>
+      <!-- 变价好物（门店好物/可持续衣帽间/考拉音乐）→ 不调支付，联系小助手 -->
+      <block wx:if="{{reward.price_type === 'flexible'}}">
+        <view class="btn-exchange btn-flexible" bindtap="contactHelper">
+          <text class="btn-main">联系小助手</text>
+          <text class="btn-sub">到店选购，小助手协助扣积分</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+</view>
+
+<!-- 加载中 -->
+<view class="loading-container" wx:if="{{!reward}}">
+  <view class="loading-spinner"></view>
+  <text class="loading-text">加载中...</text>
+</view>

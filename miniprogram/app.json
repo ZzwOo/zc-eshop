@@ -1,0 +1,46 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/reward-detail/reward-detail",
+    "pages/my/my",
+    "pages/my-points/my-points",
+    "pages/my-rewards/my-rewards",
+    "pages/redeem-code/redeem-code",
+    "pages/shop-use/shop-use",
+    "pages/admin/admin",
+    "pages/admin-points/admin-points",
+    "pages/admin-rewards/admin-rewards",
+    "pages/admin-verify/admin-verify",
+    "pages/admin-order-detail/admin-order-detail",
+    "pages/admin-banners/admin-banners"
+  ],
+  "window": {
+    "backgroundColor": "#F6F6F6",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#2C7A5B",
+    "navigationBarTitleText": "转厝积分商城",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#2C7A5B",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "商城",
+        "iconPath": "images/tab-home.png",
+        "selectedIconPath": "images/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/my/my",
+        "text": "我的",
+        "iconPath": "images/tab-my.png",
+        "selectedIconPath": "images/tab-my-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "cloud": true
+}

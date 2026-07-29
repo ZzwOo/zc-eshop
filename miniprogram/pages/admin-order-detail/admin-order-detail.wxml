@@ -1,0 +1,82 @@
+<!-- pages/admin-order-detail/admin-order-detail.wxml - 管理员订单详情 -->
+<view class="container">
+  <view wx:if="{{loading}}" class="loading-state">加载中...</view>
+
+  <block wx:if="{{!loading && order}}">
+    <!-- 状态卡片 -->
+    <view class="status-card card">
+      <text class="status-label">订单状态</text>
+      <text class="status-value status-{{order.status}}">{{order.statusLabel}}</text>
+      <text class="status-hint" wx:if="{{order.status === 'pending' && order.daysLeft > 0 && order.daysLeft <= 7}}">⚠️ 即将到期（剩余 {{order.daysLeft}} 天）</text>
+    </view>
+
+    <!-- 权益信息 -->
+    <view class="reward-card card">
+      <text class="section-title">权益信息</text>
+      <view class="reward-row">
+        <text class="reward-name">{{order.reward_name}}</text>
+      </view>
+      <view class="reward-row" wx:if="{{order.redeem_type}}">
+        <text class="reward-meta">核销方式：{{redeemTypeMap[order.redeem_type]}}</text>
+      </view>
+      <view class="reward-row" wx:if="{{order.brand_info}}">
+        <text class="reward-meta">品牌信息：{{order.brand_info}}</text>
+      </view>
+      <view class="reward-row" wx:if="{{order.points_amount > 0}}">
+        <text class="reward-meta">积分支付：{{order.points_amount}} 积分</text>
+      </view>
+      <view class="reward-row" wx:if="{{order.cash_amount > 0}}">
+        <text class="reward-meta">现金支付：¥{{order.cash_amount}}</text>
+      </view>
+    </view>
+
+    <!-- 顾客信息 -->
+    <view class="customer-card card" wx:if="{{customerInfo}}">
+      <text class="section-title">顾客信息</text>
+      <view class="customer-row">
+        <text class="customer-label">手机号</text>
+        <text class="customer-value">{{customerInfo.phone || '未绑定'}}</text>
+      </view>
+      <view class="customer-row">
+        <text class="customer-label">昵称</text>
+        <text class="customer-value">{{customerInfo.nickname || '未设置'}}</text>
+      </view>
+    </view>
+
+    <!-- 核销码 -->
+    <view class="code-card card" wx:if="{{order.redeem_code || order.verification_code}}">
+      <text class="section-title">核销码</text>
+      <view class="code-row" bindtap="copyCode" data-code="{{order.redeem_code || order.verification_code}}">
+        <text class="code-value">{{order.redeem_code || order.verification_code}}</text>
+        <text class="copy-hint">点击复制</text>
+      </view>
+    </view>
+
+    <!-- 订单时间线 -->
+    <view class="timeline-card card">
+      <text class="section-title">订单时间</text>
+      <view class="timeline-row">
+        <text class="timeline-label">下单时间</text>
+        <text class="timeline-value">{{order.created_at_str}}</text>
+      </view>
+      <view class="timeline-row" wx:if="{{order.expires_at_str}}">
+        <text class="timeline-label">有效期至</text>
+        <text class="timeline-value">{{order.expires_at_str}}</text>
+      </view>
+      <view class="timeline-row" wx:if="{{order.used_at_str}}">
+        <text class="timeline-label">核销时间</text>
+        <text class="timeline-value">{{order.used_at_str}}</text>
+      </view>
+      <view class="timeline-row" wx:if="{{order.cancelled_at_str}}">
+        <text class="timeline-label">退款时间</text>
+        <text class="timeline-value">{{order.cancelled_at_str}}</text>
+      </view>
+    </view>
+
+    <!-- 管理操作 -->
+    <view class="action-card card" wx:if="{{order.status === 'pending'}}">
+      <button class="btn-primary btn-full" bindtap="verifyOrder">确认核销</button>
+      <button class="btn-refund btn-full" bindtap="refundOrder">退款</button>
+    </view>
+  </block>
+</view>

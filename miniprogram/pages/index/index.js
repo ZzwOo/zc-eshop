@@ -1,5 +1,5 @@
 // pages/index/index.js - 商城首页
-const { callCloud } = require('../../utils/cloud')
+const { callCloud, CFN } = require('../../utils/cloud')
 const { CATEGORIES } = require('../../utils/constants')
 const { resolveImage, resolveImages } = require('../../utils/image')
 
@@ -39,7 +39,7 @@ Page({
     if (this.data.currentCategory) {
       params.category = this.data.currentCategory
     }
-    const data = await callCloud('rewards-list', params)
+    const data = await callCloud(CFN.REWARDS_LIST, params)
     if (data) {
       const list = data.list || []
       const images = list.map((r) => r.image || '')
@@ -60,7 +60,7 @@ Page({
 
   // 从云数据库加载所有 active 的 banner
   async loadBanners() {
-    const data = await callCloud('banners-manage', { action: 'list' })
+    const data = await callCloud(CFN.BANNERS_MANAGE, { action: 'list' })
     if (data && data.list && data.list.length > 0) {
       // 把 cloud:// 转 https，并注入兜底状态
       const images = data.list.map((b) => b.image || '')

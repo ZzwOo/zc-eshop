@@ -1,5 +1,6 @@
 /**
  * 常量定义
+ * 仅包含真正与代码逻辑耦合的枚举常量，不涉及配置数据。
  */
 
 // 权益分类（与PDF一致，共4类）
@@ -48,15 +49,9 @@ const POINTS_TYPE = {
   adjust: { label: '调整', prefix: '', color: '#999999' }
 }
 
-// 管理员 openid（部署后应从云数据库读取，这里是初始值）
-const ADMIN_OPENIDS = [
-  // 'oXXXX_huijing_openid'  // 惠靖
-]
-
 module.exports = {
   CATEGORIES,
   ORDER_STATUS,
   REDEEM_TYPE,
-  POINTS_TYPE,
-  ADMIN_OPENIDS
+  POINTS_TYPE
 }

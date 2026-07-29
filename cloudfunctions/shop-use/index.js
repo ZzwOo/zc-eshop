@@ -1,16 +1,11 @@
+// cloudfunctions：shop-use
+// 门店好物消费（到店询价 + 积分抵扣 + 现金支付）
 const cloud = require('wx-server-sdk')
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 const db = cloud.database()
-
-// 合作方配置
-const PARTNERS = {
-  tangmeng: { name: '中华唐梦', location: '文儒坊16号' },
-  huiju: { name: '荟聚LIVAT', location: '门店点位' },
-  chenger: { name: '橙二空间', location: '华润万象1期' },
-  jiangshang: { name: '江上图', location: '江上图店' },
-  comfufu: { name: 'COMFUFU', location: '五四路门店' },
-  kaola: { name: '考拉音乐', location: '台江区延平路82号' }
-}
+const { checkAdmin } = require('../common/admin')
+const { PARTNERS, getPartner } = require('../common/partners')
+const { ORDER_STATUS, PAY_TYPE } = require('../common/order-status')
 
 exports.main = async (event, context) => {
   try {
@@ -27,7 +22,7 @@ exports.main = async (event, context) => {
     } catch (e) {
       console.error('查询用户失败:', e)
     }
-    const isAdmin = userRes.data.length > 0 && userRes.data[0].is_admin
+    const user = userRes.data.length > 0 ? userRes.data[0] : null
 
     // ===== 取消订单（支付失败/取消时调用） =====
     if (action === 'cancel') {
@@ -45,13 +40,13 @@ exports.main = async (event, context) => {
       if (order.user_id !== openid) {
         return { code: -1, msg: '无权操作此订单' }
       }
-      if (order.status !== 'pending_confirmation') {
+      if (order.status !== ORDER_STATUS.PENDING_CONFIRMATION) {
         return { code: -1, msg: '订单状态不可取消' }
       }
 
       await db.collection('orders').doc(orderId).update({
         data: {
-          status: 'cancelled',
+          status: ORDER_STATUS.CANCELLED,
           cancelled_at: db.serverDate(),
           cancel_reason: '支付取消',
           updated_at: db.serverDate()
@@ -69,11 +64,11 @@ exports.main = async (event, context) => {
       if (!amount || amount <= 0) {
         return { code: -1, msg: '金额无效' }
       }
-      if (!partner || !PARTNERS[partner]) {
+      const partnerInfo = getPartner(partner)
+      if (!partner || !partnerInfo) {
         return { code: -1, msg: '请选择消费地点' }
       }
 
-      const user = userRes.data.length > 0 ? userRes.data[0] : null
       const actualPoints = user ? (user.points_balance || 0) : 0
       const actualDeduction = Math.min(pointsDeduction || 0, actualPoints)
 
@@ -82,8 +77,7 @@ exports.main = async (event, context) => {
         '前端传的cashToPay': cashToPay,
         '数据库查到的actualPoints': actualPoints,
         '计算后的actualDeduction': actualDeduction,
-        '用户是否存在': !!user,
-        '用户完整数据': user ? JSON.stringify(user).slice(0, 300) : 'null'
+        '用户是否存在': !!user
       })
 
       const order = {
@@ -93,8 +87,8 @@ exports.main = async (event, context) => {
         points_deduction: actualDeduction,
         cash_to_pay: Math.max(0, amount - actualDeduction),
         partner: partner,
-        partner_info: PARTNERS[partner],
-        status: 'pending_confirmation',
+        partner_info: partnerInfo,
+        status: ORDER_STATUS.PENDING_CONFIRMATION,
         verification_code: '',
         expires_at: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000), // 3个月有效期
         created_at: db.serverDate(),
@@ -129,7 +123,6 @@ exports.main = async (event, context) => {
               updated_at: db.serverDate()
             }
           })
-          // 写入 points_records（统一积分流水）
           await db.collection('points_records').add({
             data: {
               user_id: user._id,
@@ -137,7 +130,7 @@ exports.main = async (event, context) => {
               type: 'spend',
               amount: -finalDeduction,
               balance_after: newBalance,
-              note: `门店好物消费（${PARTNERS[partner].name}）`,
+              note: `门店好物消费（${partnerInfo.name}）`,
               reference_id: orderId,
               created_at: db.serverDate()
             }
@@ -147,7 +140,7 @@ exports.main = async (event, context) => {
         const verifyCode = generateVerifyCode()
         await db.collection('orders').doc(orderId).update({
           data: {
-            status: 'pending',
+            status: ORDER_STATUS.PENDING,
             verification_code: verifyCode,
             confirmed_at: db.serverDate(),
             updated_at: db.serverDate()
@@ -167,7 +160,7 @@ exports.main = async (event, context) => {
             action: 'unifiedorder',
             orderId,
             amount: finalCashNeeded,
-            description: `转厝门店消费（${PARTNERS[partner].name}）`,
+            description: `转厝门店消费（${partnerInfo.name}）`,
             openid
           }
         })
@@ -187,8 +180,14 @@ exports.main = async (event, context) => {
       return { code: 0, data: { orderId, autoConfirmed: false, payment, cashToPay: finalCashNeeded } }
     }
 
+    // 以下操作需管理员权限
+    const isAdmin = await checkAdmin()
+
     // ===== 确认收款（管理员） =====
-    if (action === 'confirm_payment' && isAdmin) {
+    if (action === 'confirm_payment') {
+      if (!isAdmin) {
+        return { code: -1, msg: '无管理员权限' }
+      }
       const { orderId } = event
 
       let orderRes
@@ -199,11 +198,10 @@ exports.main = async (event, context) => {
       }
 
       const order = orderRes.data
-      if (order.status !== 'pending_confirmation') {
+      if (order.status !== ORDER_STATUS.PENDING_CONFIRMATION) {
         return { code: -1, msg: '订单状态异常' }
       }
 
-      // 扣除积分（先查出 user._id）
       if (order.points_deduction > 0) {
         const uRes = await db.collection('users').where({ openid: order.user_id }).get()
         const uDoc = uRes.data.length > 0 ? uRes.data[0] : null
@@ -215,7 +213,6 @@ exports.main = async (event, context) => {
               updated_at: db.serverDate()
             }
           })
-          // 写入 points_records（统一积分流水）
           await db.collection('points_records').add({
             data: {
               user_id: uDoc._id,
@@ -235,7 +232,7 @@ exports.main = async (event, context) => {
 
       await db.collection('orders').doc(orderId).update({
         data: {
-          status: 'pending',
+          status: ORDER_STATUS.PENDING,
           verification_code: verifyCode,
           confirmed_at: db.serverDate(),
           updated_at: db.serverDate()
@@ -246,8 +243,11 @@ exports.main = async (event, context) => {
     }
 
     // ===== 查看待确认订单列表（管理员） =====
-    if (action === 'list_pending' && isAdmin) {
-      const query = { type: 'shop_use', status: 'pending_confirmation' }
+    if (action === 'list_pending') {
+      if (!isAdmin) {
+        return { code: -1, msg: '无管理员权限' }
+      }
+      const query = { type: 'shop_use', status: ORDER_STATUS.PENDING_CONFIRMATION }
 
       const res = await db.collection('orders')
         .where(query)
@@ -289,7 +289,6 @@ exports.main = async (event, context) => {
       const order = orderRes.data
       console.log('查询到的订单:', JSON.stringify(order))
 
-      // 权限检查
       const orderOwnerId = order.user_id || order.openid || ''
       if (orderOwnerId !== openid && !isAdmin) {
         return { code: -1, msg: '无权查看' }
@@ -311,11 +310,10 @@ exports.main = async (event, context) => {
       }
 
       const order = orderRes.data
-      if (order.status !== 'pending_confirmation') {
+      if (order.status !== ORDER_STATUS.PENDING_CONFIRMATION) {
         return { code: 0, data: { success: true, alreadyDone: true } }
       }
 
-      // 如果有现金支付，先查微信支付状态
       if (order.cash_to_pay > 0) {
         try {
           const queryRes = await cloud.callFunction({
@@ -338,7 +336,6 @@ exports.main = async (event, context) => {
         }
       }
 
-      // 扣除积分（先查出 user._id）
       if (order.points_deduction > 0) {
         const uRes = await db.collection('users').where({ openid: order.user_id }).get()
         const uDoc = uRes.data.length > 0 ? uRes.data[0] : null
@@ -350,7 +347,6 @@ exports.main = async (event, context) => {
               updated_at: db.serverDate()
             }
           })
-          // 写入 points_records（统一积分流水）
           await db.collection('points_records').add({
             data: {
               user_id: uDoc._id,
@@ -369,7 +365,7 @@ exports.main = async (event, context) => {
       const verifyCode = generateVerifyCode()
       await db.collection('orders').doc(orderId).update({
         data: {
-          status: 'pending',
+          status: ORDER_STATUS.PENDING,
           verification_code: verifyCode,
           confirmed_at: db.serverDate(),
           updated_at: db.serverDate()

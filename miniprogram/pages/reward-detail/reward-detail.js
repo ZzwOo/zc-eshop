@@ -1,5 +1,5 @@
 // pages/reward-detail/reward-detail.js
-const { callCloud } = require('../../utils/cloud')
+const { callCloud, CFN } = require('../../utils/cloud')
 const { CATEGORIES } = require('../../utils/constants')
 const { formatDate } = require('../../utils/format')
 const { resolveImage } = require('../../utils/image')
@@ -31,7 +31,7 @@ Page({
   },
 
   async loadReward(id) {
-    const data = await callCloud('rewards-list', { action: 'detail', id: id })
+    const data = await callCloud(CFN.REWARDS_LIST, { action: 'detail', id: id })
     if (data) {
       const reward = data
       if (reward.valid_until) {
@@ -66,7 +66,7 @@ Page({
   },
 
   async loadUserInfo() {
-    const data = await callCloud('user-info', { action: 'get' })
+    const data = await callCloud(CFN.USER_INFO, { action: 'get' })
     if (data) {
       this.setData({ pointsBalance: data.points_balance })
       this.updateCanRedeem()
@@ -167,7 +167,7 @@ Page({
     this.setData({ isPaying: true })
     wx.showLoading({ title: '兑换中...' })
 
-    const data = await callCloud('order-create', {
+    const data = await callCloud(CFN.ORDER_CREATE, {
       rewardId: reward._id,
       payType: 'points',
       pointsAmount: currentPrice,
@@ -197,7 +197,7 @@ Page({
     this.setData({ isPaying: true })
     wx.showLoading({ title: '创建订单...' })
 
-    const data = await callCloud('order-create', {
+    const data = await callCloud(CFN.ORDER_CREATE, {
       rewardId: reward._id,
       payType: 'mixed',
       pointsAmount: pointsBalance,       // 能扣多少扣多少
@@ -223,7 +223,7 @@ Page({
         ...data.payment,
         success: async () => {
           wx.showLoading({ title: '确认中...' })
-          const confirmRes = await callCloud('order-create', {
+          const confirmRes = await callCloud(CFN.ORDER_CREATE, {
             action: 'confirm_by_payment',
             orderId: data.orderId
           })
@@ -244,7 +244,7 @@ Page({
         fail: async (err) => {
           // 支付取消/失败 → 取消订单，防止僵尸订单
           console.log('[reward-detail] 支付失败，取消订单:', data.orderId)
-          await callCloud('order-create', {
+          await callCloud(CFN.ORDER_CREATE, {
             action: 'cancel',
             orderId: data.orderId
           })

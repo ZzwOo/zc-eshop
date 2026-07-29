@@ -1,5 +1,5 @@
 // pages/admin-points/admin-points.js - 积分管理（发放 + 撤回）
-const { callCloud } = require('../../utils/cloud')
+const { callCloud, CFN } = require('../../utils/cloud')
 const { formatDate } = require('../../utils/format')
 
 Page({
@@ -84,7 +84,7 @@ Page({
             params.phone = phone
           }
 
-          const data = await callCloud('points-earn', params)
+          const data = await callCloud(CFN.POINTS_EARN, params)
 
           wx.hideLoading()
 
@@ -127,7 +127,7 @@ Page({
         if (res.confirm) {
           wx.showLoading({ title: '撤回中...' })
 
-          const data = await callCloud('points-earn', {
+          const data = await callCloud(CFN.POINTS_EARN, {
             action: 'revoke',
             phone,
             amount: numAmount,
@@ -148,7 +148,7 @@ Page({
 
   async loadRecentRecords() {
     this.setData({ loading: true })
-    const data = await callCloud('points-earn', { action: 'recent' })
+    const data = await callCloud(CFN.POINTS_EARN, { action: 'recent' })
     if (data) {
       const records = data.map(r => ({
         ...r,

@@ -3,6 +3,22 @@
  * 封装 wx.cloud.callFunction，统一错误处理
  */
 
+// 云函数名常量，避免页面中硬编码字符串
+const CFN = {
+  LOGIN: 'login',
+  USER_INFO: 'user-info',
+  REWARDS_LIST: 'rewards-list',
+  REWARDS_CREATE: 'rewards-create',
+  REWARDS_BATCH_IMPORT: 'rewards-batch-import',
+  POINTS_EARN: 'points-earn',
+  POINTS_SPEND: 'points-spend',
+  ORDER_CREATE: 'order-create',
+  ORDER_VERIFY: 'order-verify',
+  SHOP_USE: 'shop-use',
+  BANNERS_MANAGE: 'banners-manage',
+  WXPAY: 'wxpay'
+}
+
 const callCloud = async (name, data = {}) => {
   try {
     const res = await wx.cloud.callFunction({
@@ -24,4 +40,4 @@ const callCloud = async (name, data = {}) => {
   }
 }
 
-module.exports = { callCloud }
+module.exports = { callCloud, CFN }

@@ -1,5 +1,5 @@
 // pages/admin-verify/admin-verify.js
-const { callCloud } = require('../../utils/cloud')
+const { callCloud, CFN } = require('../../utils/cloud')
 const { formatDate } = require('../../utils/format')
 
 Page({
@@ -27,7 +27,7 @@ Page({
     if (redeemCode.length < 6) return
 
     wx.showLoading({ title: '核销中...' })
-    const data = await callCloud('order-verify', {
+    const data = await callCloud(CFN.ORDER_VERIFY, {
       action: 'verifyByCode',
       redeemCode
     })
@@ -48,7 +48,7 @@ Page({
   async verifyById(e) {
     const id = e.currentTarget.dataset.id
     wx.showLoading({ title: '核销中...' })
-    const data = await callCloud('order-verify', {
+    const data = await callCloud(CFN.ORDER_VERIFY, {
       action: 'verifyById',
       orderId: id
     })
@@ -69,7 +69,7 @@ Page({
       success: async (res) => {
         if (res.confirm) {
           wx.showLoading({ title: '确认中...' })
-          const data = await callCloud('shop-use', {
+          const data = await callCloud(CFN.SHOP_USE, {
             action: 'confirm_payment',
             orderId: id
           })
@@ -95,10 +95,10 @@ Page({
     let data
 
     if (currentTab === 'shop_use') {
-      data = await callCloud('shop-use', { action: 'list_pending' })
+      data = await callCloud(CFN.SHOP_USE, { action: 'list_pending' })
     } else {
       const action = currentTab === 'pending' ? 'listPending' : 'listVerified'
-      data = await callCloud('order-verify', { action })
+      data = await callCloud(CFN.ORDER_VERIFY, { action })
     }
 
     if (data) {
@@ -127,7 +127,7 @@ Page({
       success: async (res) => {
         if (res.confirm) {
           wx.showLoading({ title: '退款中...' })
-          const data = await callCloud('order-verify', {
+          const data = await callCloud(CFN.ORDER_VERIFY, {
             action: 'refund',
             orderId: id
           })

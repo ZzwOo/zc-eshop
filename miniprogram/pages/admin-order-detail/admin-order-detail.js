@@ -1,5 +1,5 @@
 // pages/admin-order-detail/admin-order-detail.js - 管理员订单详情
-const { callCloud } = require('../../utils/cloud')
+const { callCloud, CFN } = require('../../utils/cloud')
 const { formatDate, daysRemaining } = require('../../utils/format')
 const { ORDER_STATUS, REDEEM_TYPE } = require('../../utils/constants')
 
@@ -25,7 +25,7 @@ Page({
 
   async loadOrder() {
     const { orderId } = this.data
-    const data = await callCloud('order-verify', { action: 'orderDetail', orderId })
+    const data = await callCloud(CFN.ORDER_VERIFY, { action: 'orderDetail', orderId })
 
     if (data) {
       const order = data
@@ -64,7 +64,7 @@ Page({
       success: async (res) => {
         if (res.confirm) {
           wx.showLoading({ title: '核销中...' })
-          const data = await callCloud('order-verify', { action: 'verifyById', orderId })
+          const data = await callCloud(CFN.ORDER_VERIFY, { action: 'verifyById', orderId })
           wx.hideLoading()
 
           if (data !== null) {
@@ -86,7 +86,7 @@ Page({
       success: async (res) => {
         if (res.confirm) {
           wx.showLoading({ title: '退款中...' })
-          const data = await callCloud('order-verify', { action: 'refund', orderId })
+          const data = await callCloud(CFN.ORDER_VERIFY, { action: 'refund', orderId })
           wx.hideLoading()
 
           if (data) {

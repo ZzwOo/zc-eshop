@@ -1,6 +1,6 @@
 // pages/redeem-code/redeem-code.js
 const { formatDate } = require('../../utils/format')
-const { callCloud } = require('../../utils/cloud')
+const { callCloud, CFN } = require('../../utils/cloud')
 const { drawQRCode } = require('../../utils/qrcode')
 
 Page({
@@ -100,7 +100,7 @@ Page({
 
     if (this.data.orderType === 'shop_use') {
       try {
-        const data = await callCloud('shop-use', { action: 'detail', orderId })
+        const data = await callCloud(CFN.SHOP_USE, { action: 'detail', orderId })
         if (data && data.order) order = data.order
       } catch (e) {
         console.error('[redeem-code] shop-use error:', e)
@@ -109,7 +109,7 @@ Page({
 
     if (!order && this.data.orderType !== 'shop_use') {
       try {
-        order = await callCloud('order-verify', { action: 'orderDetail', orderId })
+        order = await callCloud(CFN.ORDER_VERIFY, { action: 'orderDetail', orderId })
       } catch (e) {
         console.error('[redeem-code] order-verify error:', e)
       }
@@ -118,7 +118,7 @@ Page({
     // 回退：未知类型双路径都试
     if (!order && !this.data.orderType) {
       try {
-        const data = await callCloud('shop-use', { action: 'detail', orderId })
+        const data = await callCloud(CFN.SHOP_USE, { action: 'detail', orderId })
         if (data && data.order) {
           order = data.order
           this.setData({ orderType: 'shop_use' })

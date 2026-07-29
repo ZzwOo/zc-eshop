@@ -19,3 +19,5 @@ Thumbs.db
 
 # 不要提交的本地文件
 node_modules/
+cloudfunctions/common/wxpay-secrets.json
+

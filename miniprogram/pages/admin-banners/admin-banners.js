@@ -1,5 +1,5 @@
 // pages/admin-banners/admin-banners.js
-const { callCloud } = require('../../utils/cloud')
+const { callCloud, CFN } = require('../../utils/cloud')
 const { resolveImages, resolveImage, clearImageCache } = require('../../utils/image')
 
 Page({
@@ -30,7 +30,7 @@ Page({
 
   // 加载全部 banner（含已下架）
   async loadBanners() {
-    const data = await callCloud('banners-manage', { action: 'admin_list' })
+    const data = await callCloud(CFN.BANNERS_MANAGE, { action: 'admin_list' })
     if (data) {
       const list = data.list || []
       // 把 cloud:// 转成 https 临时 URL 以便 wxml 渲染
@@ -77,7 +77,7 @@ Page({
   // 上/下架
   async toggleBanner(e) {
     const id = e.currentTarget.dataset.id
-    const data = await callCloud('banners-manage', { action: 'toggle', id })
+    const data = await callCloud(CFN.BANNERS_MANAGE, { action: 'toggle', id })
     if (data !== null) {
       wx.showToast({ title: data.msg, icon: 'success' })
       this.loadBanners()
@@ -95,7 +95,7 @@ Page({
       success: async (res) => {
         if (!res.confirm) return
         wx.showLoading({ title: '删除中...' })
-        const data = await callCloud('banners-manage', { action: 'delete', id })
+        const data = await callCloud(CFN.BANNERS_MANAGE, { action: 'delete', id })
         wx.hideLoading()
         if (data !== null) {
           wx.showToast({ title: '已删除', icon: 'success' })
@@ -179,7 +179,7 @@ Page({
     }
     if (editingId) params.id = editingId
 
-    const data = await callCloud('banners-manage', params)
+    const data = await callCloud(CFN.BANNERS_MANAGE, params)
     wx.hideLoading()
 
     if (data !== null) {

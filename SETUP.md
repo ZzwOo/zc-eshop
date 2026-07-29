@@ -35,10 +35,18 @@ git clone [GitHub 仓库地址]
 
 ## 微信支付配置（⚠️ 仅惠靖可操作）
 
-`cloudfunctions/wxpay/index.js` 中的密钥已被脱敏。部署云函数前：
+微信支付配置已从代码中解耦。支持两种方式填入真实密钥：
 
-1. 将 `YOUR_APPID`、`YOUR_MCH_ID`、`YOUR_API_KEY` 替换为真实值
-2. ⚠️ 不要将真实密钥提交到 Git
+1. **环境变量（推荐，生产环境）**：在微信云函数控制台为 `wxpay` 云函数配置环境变量：
+   - `WXPAY_APPID`
+   - `WXPAY_MCH_ID`
+   - `WXPAY_API_KEY`
+   - `WXPAY_NOTIFY_URL`（可选，默认自动生成）
+
+2. **本地配置文件（开发/测试）**：复制 `cloudfunctions/common/wxpay-secrets.json.example` 为 `cloudfunctions/common/wxpay-secrets.json`，填入真实值。
+   - ⚠️ `wxpay-secrets.json` 已加入 `.gitignore`，不会提交到 Git。
+
+> 不要直接修改 `cloudfunctions/wxpay/index.js` 写入真实密钥。
 
 ## 技术栈
 

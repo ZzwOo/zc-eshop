@@ -5,25 +5,22 @@ const cloud = require('wx-server-sdk')
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 const db = cloud.database()
 const _ = db.command
+const { checkAdmin } = require('../common/admin')
 
 exports.main = async (event, context) => {
-  const adminOpenid = cloud.getWXContext().OPENID
+  const { OPENID } = cloud.getWXContext()
   const { action, targetOpenid, phone, amount, note } = event
 
-  // 获取用户自己的积分明细
+  // 获取用户自己的积分明细（无需管理员权限）
   if (action === 'my_records') {
     try {
-      const openid = adminOpenid // 这里 adminOpenid 就是当前用户的 openid
-
-      // 查询当前用户的积分流水
       const res = await db.collection('points_records')
-        .where({ openid })
+        .where({ openid: OPENID })
         .orderBy('created_at', 'desc')
         .limit(50)
         .get()
 
-      // 同时查询用户当前余额
-      const userRes = await db.collection('users').where({ openid }).get()
+      const userRes = await db.collection('users').where({ openid: OPENID }).get()
       const balance = userRes.data.length > 0 ? (userRes.data[0].points_balance || 0) : 0
 
       return { code: 0, data: { records: res.data, balance } }
@@ -33,18 +30,15 @@ exports.main = async (event, context) => {
     }
   }
 
+  // 以下操作均需管理员权限
+  const admin = await checkAdmin()
+  if (!admin) {
+    return { code: -1, msg: '无管理员权限' }
+  }
+
   // 获取最近发放记录
   if (action === 'recent') {
     try {
-      const adminRes = await db.collection('users').where({
-        openid: adminOpenid,
-        is_admin: true
-      }).get()
-
-      if (adminRes.data.length === 0) {
-        return { code: -1, msg: '无管理员权限' }
-      }
-
       const res = await db.collection('points_records')
         .where({ type: 'earn' })
         .orderBy('created_at', 'desc')
@@ -61,28 +55,13 @@ exports.main = async (event, context) => {
   // 积分撤回（管理员扣减用户积分）
   if (action === 'revoke') {
     try {
-      // 验证管理员权限
-      const adminRes = await db.collection('users').where({
-        openid: adminOpenid,
-        is_admin: true
-      }).get()
-
-      if (adminRes.data.length === 0) {
-        return { code: -1, msg: '无管理员权限' }
-      }
-
-      // 确定目标用户
       let targetUser = null
       if (targetOpenid) {
         const targetRes = await db.collection('users').where({ openid: targetOpenid }).get()
-        if (targetRes.data.length > 0) {
-          targetUser = targetRes.data[0]
-        }
+        if (targetRes.data.length > 0) targetUser = targetRes.data[0]
       } else if (phone) {
         const targetRes = await db.collection('users').where({ phone }).get()
-        if (targetRes.data.length > 0) {
-          targetUser = targetRes.data[0]
-        }
+        if (targetRes.data.length > 0) targetUser = targetRes.data[0]
       }
 
       if (!targetUser) {
@@ -93,14 +72,12 @@ exports.main = async (event, context) => {
         return { code: -1, msg: '扣减积分数量必须大于0' }
       }
 
-      // 检查用户余额是否够扣
       if (targetUser.points_balance < amount) {
         return { code: -1, msg: `用户余额不足，当前余额: ${targetUser.points_balance}积分` }
       }
 
       const newBalance = targetUser.points_balance - amount
 
-      // 更新余额
       await db.collection('users').doc(targetUser._id).update({
         data: {
           points_balance: newBalance,
@@ -108,7 +85,6 @@ exports.main = async (event, context) => {
         }
       })
 
-      // 写积分流水
       await db.collection('points_records').add({
         data: {
           user_id: targetUser._id,
@@ -118,7 +94,7 @@ exports.main = async (event, context) => {
           amount: -amount,
           balance_after: newBalance,
           note: note || '管理员撤回积分',
-          operator: adminOpenid,
+          operator: OPENID,
           created_at: db.serverDate()
         }
       })
@@ -130,34 +106,19 @@ exports.main = async (event, context) => {
     }
   }
 
-  // 发放积分
+  // 发放积分（默认 action）
   try {
-    // 验证管理员权限
-    const adminRes = await db.collection('users').where({
-      openid: adminOpenid,
-      is_admin: true
-    }).get()
-
-    if (adminRes.data.length === 0) {
-      return { code: -1, msg: '无管理员权限' }
-    }
-
-    // 确定目标用户：优先用openid，没有就按手机号查找
     let targetUser = null
 
     if (targetOpenid) {
       const targetRes = await db.collection('users').where({ openid: targetOpenid }).get()
-      if (targetRes.data.length > 0) {
-        targetUser = targetRes.data[0]
-      }
+      if (targetRes.data.length > 0) targetUser = targetRes.data[0]
     } else if (phone) {
       const targetRes = await db.collection('users').where({ phone }).get()
-      if (targetRes.data.length > 0) {
-        targetUser = targetRes.data[0]
-      }
+      if (targetRes.data.length > 0) targetUser = targetRes.data[0]
     } else {
       // 没有指定目标，默认给管理员自己发放（测试用）
-      targetUser = adminRes.data[0]
+      targetUser = admin
     }
 
     if (!targetUser) {
@@ -168,20 +129,17 @@ exports.main = async (event, context) => {
       return { code: -1, msg: '积分数量必须大于0' }
     }
 
-    // 使用事务：更新余额 + 写流水
     const transaction = await db.startTransaction()
 
     try {
       const newBalance = targetUser.points_balance + amount
 
-      // 更新余额
       await transaction.collection('users')
         .doc(targetUser._id)
         .update({
           data: { points_balance: newBalance, updated_at: db.serverDate() }
         })
 
-      // 写积分流水
       await transaction.collection('points_records').add({
         data: {
           user_id: targetUser._id,
@@ -191,7 +149,7 @@ exports.main = async (event, context) => {
           amount: amount,
           balance_after: newBalance,
           note: note || '闲置物品评估',
-          operator: adminOpenid,
+          operator: OPENID,
           created_at: db.serverDate()
         }
       })

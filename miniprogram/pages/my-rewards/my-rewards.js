@@ -1,7 +1,7 @@
 // pages/my-rewards/my-rewards.js - 我的兑换
 const { ORDER_STATUS } = require('../../utils/constants')
 const { formatDate, daysRemaining } = require('../../utils/format')
-const { callCloud } = require('../../utils/cloud')
+const { callCloud, CFN } = require('../../utils/cloud')
 
 Page({
   data: {
@@ -20,7 +20,7 @@ Page({
 
   async loadOrders() {
     const status = this.data.currentTab
-    const data = await callCloud('order-verify', {
+    const data = await callCloud(CFN.ORDER_VERIFY, {
       action: 'myOrders',
       status
     })

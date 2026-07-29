@@ -3,6 +3,8 @@
 const cloud = require('wx-server-sdk')
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 const db = cloud.database()
+const { checkAdmin } = require('../common/admin')
+const { ORDER_STATUS } = require('../common/order-status')
 
 exports.main = async (event, context) => {
   const openid = cloud.getWXContext().OPENID
@@ -27,21 +29,18 @@ exports.main = async (event, context) => {
         return { code: -1, msg: '订单不存在' }
       }
 
-      // 权限检查：只有订单所有者或管理员可以查看
       const orderOpenid = order.openid || ''
       const isOwner = orderOpenid === openid
-      const isAdmin = (await db.collection('users').where({ openid, is_admin: true }).count()).total > 0
+      const isAdmin = isOwner ? false : await checkAdmin()
 
       if (!isOwner && !isAdmin) {
         return { code: -1, msg: '订单不存在' }
       }
 
-      // 兼容门店好物订单（没有 reward_name 字段）
       if (!order.reward_name) {
         order.reward_name = '门店好物消费'
       }
 
-      // 管理员查看时，附加顾客信息便于核对
       if (isAdmin) {
         try {
           const userRes = await db.collection('users').where({ openid: orderOpenid }).limit(1).get()
@@ -75,19 +74,14 @@ exports.main = async (event, context) => {
         .limit(50)
         .get()
 
-      // 排除门店好物订单（走独立流程，不在「我的兑换」展示）
       const list = res.data.filter(o => o.type !== 'shop_use')
 
       return { code: 0, data: { list } }
     }
 
-    // 管理员操作：验证管理员权限
-    const adminRes = await db.collection('users').where({
-      openid: openid,
-      is_admin: true
-    }).get()
-
-    if (adminRes.data.length === 0) {
+    // 以下操作均需管理员权限
+    const admin = await checkAdmin()
+    if (!admin) {
       return { code: -1, msg: '无管理员权限' }
     }
 
@@ -105,23 +99,20 @@ exports.main = async (event, context) => {
 
       const order = orderRes.data[0]
 
-      // 过期检查
       if (order.expires_at && new Date(order.expires_at) < new Date()) {
-        // 标记为过期
         await db.collection('orders').doc(order._id).update({
-          data: { status: 'expired', updated_at: db.serverDate() }
+          data: { status: ORDER_STATUS.EXPIRED, updated_at: db.serverDate() }
         })
         return { code: -1, msg: '该核销码已过期（有效期3个月）' }
       }
 
-      if (order.status !== 'pending') {
+      if (order.status !== ORDER_STATUS.PENDING) {
         return { code: -1, msg: '该订单已核销或已失效' }
       }
 
-      // 核销
       await db.collection('orders').doc(order._id).update({
         data: {
-          status: 'used',
+          status: ORDER_STATUS.USED,
           brand_confirmed: true,
           used_at: db.serverDate(),
           verified_by: openid
@@ -148,21 +139,20 @@ exports.main = async (event, context) => {
       const orderDoc = await db.collection('orders').doc(orderId).get()
       const order = orderDoc.data
 
-      // 过期检查
       if (order.expires_at && new Date(order.expires_at) < new Date()) {
         await db.collection('orders').doc(orderId).update({
-          data: { status: 'expired', updated_at: db.serverDate() }
+          data: { status: ORDER_STATUS.EXPIRED, updated_at: db.serverDate() }
         })
         return { code: -1, msg: '该核销码已过期（有效期3个月）' }
       }
 
-      if (order.status !== 'pending') {
+      if (order.status !== ORDER_STATUS.PENDING) {
         return { code: -1, msg: '该订单已核销或已失效' }
       }
 
       await db.collection('orders').doc(orderId).update({
         data: {
-          status: 'used',
+          status: ORDER_STATUS.USED,
           brand_confirmed: true,
           used_at: db.serverDate(),
           verified_by: openid
@@ -187,20 +177,16 @@ exports.main = async (event, context) => {
 
       const order = orderDoc.data
 
-      // 只能退 pending 状态的订单
-      if (order.status !== 'pending') {
+      if (order.status !== ORDER_STATUS.PENDING) {
         return { code: -1, msg: '只能退未使用的订单' }
       }
 
-      // 3个月有效期检查：超过3个月不可退
       if (order.expires_at && new Date(order.expires_at) < new Date()) {
         return { code: -1, msg: '已超过3个月有效期，不可退款' }
       }
 
-      // 退回积分
       const refundPoints = order.points_amount || order.points_deduction || 0
       if (refundPoints > 0) {
-        // 找到用户
         const orderOpenid = order.openid || order.user_id || ''
         const uRes = await db.collection('users').where({ openid: orderOpenid }).get()
         if (uRes.data.length > 0) {
@@ -214,7 +200,6 @@ exports.main = async (event, context) => {
             }
           })
 
-          // 写积分流水
           await db.collection('points_records').add({
             data: {
               user_id: uDoc._id,
@@ -231,10 +216,9 @@ exports.main = async (event, context) => {
         }
       }
 
-      // 标记订单为已退款
       await db.collection('orders').doc(orderId).update({
         data: {
-          status: 'cancelled',
+          status: ORDER_STATUS.CANCELLED,
           cancelled_at: db.serverDate(),
           cancel_reason: '管理员退款',
           refunded_points: refundPoints,
@@ -242,7 +226,6 @@ exports.main = async (event, context) => {
         }
       })
 
-      // 恢复库存（如果是标准权益订单）
       if (order.reward_id && order.pay_type !== 'shop_use') {
         try {
           await db.collection('rewards').doc(order.reward_id).update({
@@ -262,7 +245,7 @@ exports.main = async (event, context) => {
     // 获取待核销订单列表
     if (action === 'listPending') {
       const res = await db.collection('orders')
-        .where({ status: 'pending' })
+        .where({ status: ORDER_STATUS.PENDING })
         .orderBy('created_at', 'desc')
         .limit(50)
         .get()
@@ -273,7 +256,7 @@ exports.main = async (event, context) => {
     // 获取核销记录
     if (action === 'listVerified') {
       const res = await db.collection('orders')
-        .where({ status: 'used' })
+        .where({ status: ORDER_STATUS.USED })
         .orderBy('used_at', 'desc')
         .limit(50)
         .get()

@@ -3,9 +3,15 @@
 const cloud = require('wx-server-sdk')
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 const db = cloud.database()
+const { checkAdmin } = require('../common/admin')
+const { REWARD_STATUS, buildRewardDoc } = require('../common/reward-schema')
 
 exports.main = async (event, context) => {
-  const adminOpenid = cloud.getWXContext().OPENID
+  const admin = await checkAdmin()
+  if (!admin) {
+    return { code: -1, msg: '无管理员权限' }
+  }
+
   const {
     action, rewardId,
     name, category, image,
@@ -14,51 +20,46 @@ exports.main = async (event, context) => {
   } = event
 
   try {
-    // 验证管理员权限
-    const adminRes = await db.collection('users').where({
-      openid: adminOpenid,
-      is_admin: true
-    }).get()
-
-    if (adminRes.data.length === 0) {
-      return { code: -1, msg: '无管理员权限' }
-    }
-
     if (action === 'create') {
-      const reward = {
-        name,
-        category,
-        image: image || '',
+      const reward = buildRewardDoc({
+        name, category, image, description,
         points_price: pointsPrice,
-        cash_price: cashPrice || null,
-        stock: stock || -1,
+        cash_price: cashPrice,
+        stock,
         valid_until: validUntil ? new Date(validUntil) : null,
-        description: description || '',
-        redeem_notice: redeemNotice || '',
-        redeem_type: redeemType || 'in_store',
-        brand_info: brandInfo || '',
-        status: 'active',
-        created_at: db.serverDate(),
-        updated_at: db.serverDate()
-      }
+        redeem_type: redeemType,
+        brand_info: brandInfo,
+        redeem_notice: redeemNotice
+      }, true)
+      reward.status = REWARD_STATUS.ACTIVE
+      reward.created_at = db.serverDate()
+      reward.updated_at = db.serverDate()
 
       const res = await db.collection('rewards').add({ data: reward })
       return { code: 0, data: { _id: res._id }, msg: '权益创建成功' }
     }
 
     if (action === 'update') {
-      const updateData = { updated_at: db.serverDate() }
-      if (name) updateData.name = name
-      if (category) updateData.category = category
-      if (image !== undefined) updateData.image = image
-      if (pointsPrice !== undefined) updateData.points_price = pointsPrice
-      if (cashPrice !== undefined) updateData.cash_price = cashPrice
-      if (stock !== undefined) updateData.stock = stock
-      if (validUntil !== undefined) updateData.valid_until = validUntil ? new Date(validUntil) : null
-      if (description !== undefined) updateData.description = description
-      if (redeemType) updateData.redeem_type = redeemType
-      if (brandInfo !== undefined) updateData.brand_info = brandInfo
-      if (redeemNotice !== undefined) updateData.redeem_notice = redeemNotice
+      const updateData = buildRewardDoc({
+        name, category, image, description,
+        points_price: pointsPrice,
+        cash_price: cashPrice,
+        stock,
+        valid_until: validUntil ? new Date(validUntil) : null,
+        redeem_type: redeemType,
+        brand_info: brandInfo,
+        redeem_notice: redeemNotice
+      })
+      // buildRewardDoc 会默认填充 status，更新时不应覆盖原状态
+      delete updateData.status
+      updateData.updated_at = db.serverDate()
+
+      // 只保留有值的字段用于更新
+      Object.keys(updateData).forEach(k => {
+        if (updateData[k] === undefined || updateData[k] === null) {
+          delete updateData[k]
+        }
+      })
 
       await db.collection('rewards').doc(rewardId).update({ data: updateData })
       return { code: 0, data: null, msg: '权益更新成功' }
@@ -66,11 +67,13 @@ exports.main = async (event, context) => {
 
     if (action === 'toggle') {
       const rewardRes = await db.collection('rewards').doc(rewardId).get()
-      const newStatus = rewardRes.data.status === 'active' ? 'inactive' : 'active'
+      const newStatus = rewardRes.data.status === REWARD_STATUS.ACTIVE
+        ? REWARD_STATUS.INACTIVE
+        : REWARD_STATUS.ACTIVE
       await db.collection('rewards').doc(rewardId).update({
         data: { status: newStatus, updated_at: db.serverDate() }
       })
-      return { code: 0, data: { status: newStatus }, msg: newStatus === 'active' ? '已上架' : '已下架' }
+      return { code: 0, data: { status: newStatus }, msg: newStatus === REWARD_STATUS.ACTIVE ? '已上架' : '已下架' }
     }
 
     if (action === 'delete') {

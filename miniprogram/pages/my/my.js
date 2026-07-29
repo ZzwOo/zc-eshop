@@ -1,5 +1,5 @@
 // pages/my/my.js - 个人中心
-const { callCloud } = require('../../utils/cloud')
+const { callCloud, CFN } = require('../../utils/cloud')
 const { resolveImage } = require('../../utils/image')
 
 Page({
@@ -14,7 +14,7 @@ Page({
   },
 
   async loadUserInfo() {
-    const data = await callCloud('user-info', { action: 'get' })
+    const data = await callCloud(CFN.USER_INFO, { action: 'get' })
     if (data) {
       // 头像如果是 cloud:// 也转成 https
       if (data.avatar) data.avatar = await resolveImage(data.avatar, '/images/default-avatar.png')
@@ -43,7 +43,7 @@ Page({
       })
       
       // 更新用户信息
-      await callCloud('user-info', { 
+      await callCloud(CFN.USER_INFO, { 
         action: 'update', 
         avatar: uploadRes.fileID 
       })
@@ -64,7 +64,7 @@ Page({
     if (!nickname || nickname === this.data.userInfo.nickname) return
 
     wx.showLoading({ title: '保存中...' })
-    const result = await callCloud('user-info', { 
+    const result = await callCloud(CFN.USER_INFO, { 
       action: 'update', 
       nickname: nickname 
     })
@@ -101,7 +101,7 @@ Page({
     }
 
     wx.showLoading({ title: '绑定中...' })
-    const result = await callCloud('user-info', { 
+    const result = await callCloud(CFN.USER_INFO, { 
       action: 'update', 
       phone: phone 
     })
@@ -130,7 +130,7 @@ Page({
             return
           }
           wx.showLoading({ title: '更新中...' })
-          callCloud('user-info', { action: 'update', phone }).then((result) => {
+          callCloud(CFN.USER_INFO, { action: 'update', phone }).then((result) => {
             wx.hideLoading()
             if (result !== null) {
               wx.showToast({ title: '手机号已更新', icon: 'success' })

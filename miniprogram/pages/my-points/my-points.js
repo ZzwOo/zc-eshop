@@ -1,5 +1,5 @@
 // pages/my-points/my-points.js - 积分明细页
-const { callCloud } = require('../../utils/cloud')
+const { callCloud, CFN } = require('../../utils/cloud')
 const { formatDate } = require('../../utils/format')
 
 Page({
@@ -19,7 +19,7 @@ Page({
   },
 
   async loadRecords() {
-    const data = await callCloud('points-earn', { action: 'my_records' })
+    const data = await callCloud(CFN.POINTS_EARN, { action: 'my_records' })
     if (!data) return
 
     this.setData({ balance: data.balance || 0 })

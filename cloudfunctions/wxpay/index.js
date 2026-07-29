@@ -2,21 +2,17 @@ const cloud = require('wx-server-sdk')
 const crypto = require('crypto')
 const https = require('https')
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
-
-// ⚠️ 部署前请替换为真实值，不要提交到公开仓库
-const APPID = 'YOUR_APPID'        // 小程序 AppID
-const MCH_ID = 'YOUR_MCH_ID'      // 微信支付商户号
-const API_KEY = 'YOUR_API_KEY'    // 微信支付 API 密钥
+const { getPayConfig, isPayConfigReady } = require('../common/wxpay-config')
 
 const UNIFIED_ORDER_URL = 'https://api.mch.weixin.qq.com/pay/unifiedorder'
 const ORDER_QUERY_URL = 'https://api.mch.weixin.qq.com/pay/orderquery'
 
-function signMD5(params) {
+function signMD5(params, apiKey) {
   const sorted = Object.keys(params).sort()
     .filter(k => params[k] !== undefined && params[k] !== '' && params[k] !== null)
     .map(k => `${k}=${params[k]}`)
     .join('&')
-  const str = sorted + '&key=' + API_KEY
+  const str = sorted + '&key=' + apiKey
   return crypto.createHash('md5').update(str, 'utf-8').digest('hex').toUpperCase()
 }
 
@@ -84,6 +80,13 @@ exports.main = async (event) => {
   const wxContext = cloud.getWXContext()
   const userOpenid = openid || wxContext.OPENID
 
+  const { appid, mchId, apiKey, notifyUrl } = getPayConfig()
+
+  if (!isPayConfigReady()) {
+    console.error('[wxpay] 支付配置不完整:', { appid, mchId, hasKey: !!apiKey })
+    return { code: -1, msg: '支付配置未初始化' }
+  }
+
   if (action === 'unifiedorder') {
     if (!amount || amount <= 0) return { code: -1, msg: '金额不能为空' }
 
@@ -95,8 +98,8 @@ exports.main = async (event) => {
 
     try {
       const params = {
-        appid: APPID,
-        mch_id: MCH_ID,
+        appid: appid,
+        mch_id: mchId,
         nonce_str: nonceStr,
         body: description || '转厝消费',
         out_trade_no: outTradeNo,
@@ -104,10 +107,10 @@ exports.main = async (event) => {
         spbill_create_ip: '127.0.0.1',
         trade_type: 'JSAPI',
         openid: userOpenid,
-        notify_url: 'https://servicewechat.com/wxa989bca726373bd0/pay/callback'
+        notify_url: notifyUrl
       }
 
-      params.sign = signMD5(params)
+      params.sign = signMD5(params, apiKey)
       const xmlBody = objToXml(params)
 
       console.log('[wxpay] 发送HTTPS请求...')
@@ -120,13 +123,13 @@ exports.main = async (event) => {
         const timeStamp = String(Math.floor(Date.now() / 1000))
         const payNonceStr = Math.random().toString(36).slice(2, 16)
         const payParams = {
-          appId: APPID,
+          appId: appid,
           timeStamp,
           nonceStr: payNonceStr,
           package: 'prepay_id=' + prepayId,
           signType: 'MD5'
         }
-        payParams.paySign = signMD5(payParams)
+        payParams.paySign = signMD5(payParams, apiKey)
 
         console.log('[wxpay] 支付参数生成成功')
         return { code: 0, data: { orderId: outTradeNo, payment: payParams } }
@@ -147,12 +150,12 @@ exports.main = async (event) => {
     try {
       const nonceStr = Math.random().toString(36).slice(2, 16)
       const params = {
-        appid: APPID,
-        mch_id: MCH_ID,
+        appid: appid,
+        mch_id: mchId,
         out_trade_no: orderId,
         nonce_str: nonceStr
       }
-      params.sign = signMD5(params)
+      params.sign = signMD5(params, apiKey)
 
       const xmlBody = objToXml(params)
       const resBody = await httpsPost(ORDER_QUERY_URL, xmlBody)

@@ -56,7 +56,8 @@
 1. 先在模拟器/真机上打开小程序，完成一次登录（让系统创建用户记录）
 2. 在云开发控制台 → 数据库 → `users` 集合中找到你的记录
 3. 将 `is_admin` 字段改为 `true`
-4. 同时记录你的 `openid`，填入 `miniprogram/utils/constants.js` 的 `ADMIN_OPENIDS` 数组
+
+> 现在管理员权限统一由数据库 `users.is_admin` 字段控制，不再需要在代码中维护 `ADMIN_OPENIDS`。
 
 ## 第六步：添加测试权益
 
@@ -65,7 +66,7 @@
 ```json
 {
   "name": "星巴克中杯券",
-  "category": "brand_voucher",
+  "category": "quality_life",
   "image": "",
   "points_price": 35,
   "cash_price": null,
@@ -85,7 +86,7 @@
 ```json
 {
   "name": "华丰贺氏端午粽子礼盒",
-  "category": "barter",
+  "category": "cycle_goods",
   "image": "",
   "points_price": 88,
   "cash_price": 5800,

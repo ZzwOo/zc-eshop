@@ -38,7 +38,7 @@
   },
   "appid": "wxa989bca726373bd0",
   "projectname": "zhuancuo-points-mall",
-  "libVersion": "3.3.4",
+  "libVersion": "3.16.1",
   "cloudfunctionTemplateRoot": "cloudfunctionTemplate/",
   "condition": {},
   "compileType": "miniprogram",

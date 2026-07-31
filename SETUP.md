@@ -29,9 +29,28 @@ git clone [GitHub 仓库地址]
 
 ## 云函数部署
 
-每个云函数首次使用前需要上传部署：
+每个云函数首次使用前需要上传部署。
+
+### 1. 同步公共模块（必须）
+
+由于云函数之间不支持跨目录引用，项目把公共模块放在 `cloudfunctions/common/`，
+部署前需要先把它们复制到每个云函数目录下：
+
+```bash
+cd cloudfunctions
+node sync-common.js
+```
+
+> 复制生成的 `cloudfunctions/*/common/` 目录已加入 `.gitignore`，不会提交到 Git。
+
+### 2. 在微信开发者工具中部署
 
 在开发者工具左侧文件列表 → 右键 `cloudfunctions/` 下的每个文件夹 → 选择「上传并部署」
+
+### 3. 修改公共代码后重新同步
+
+如果改了 `cloudfunctions/common/` 里的文件（比如权限判断、支付配置等），
+必须重新运行 `node sync-common.js`，然后再重新上传部署所有相关云函数。
 
 ## 微信支付配置（⚠️ 仅惠靖可操作）
 

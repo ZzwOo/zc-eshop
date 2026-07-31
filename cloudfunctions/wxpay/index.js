@@ -2,7 +2,7 @@ const cloud = require('wx-server-sdk')
 const crypto = require('crypto')
 const https = require('https')
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
-const { getPayConfig, isPayConfigReady } = require('../common/wxpay-config')
+const { getPayConfig, isPayConfigReady } = require('./common/wxpay-config')
 
 const UNIFIED_ORDER_URL = 'https://api.mch.weixin.qq.com/pay/unifiedorder'
 const ORDER_QUERY_URL = 'https://api.mch.weixin.qq.com/pay/orderquery'

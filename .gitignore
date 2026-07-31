@@ -21,3 +21,6 @@ Thumbs.db
 node_modules/
 cloudfunctions/common/wxpay-secrets.json
 
+# 云函数公共模块的本地副本（由 cloudfunctions/sync-common.js 自动生成）
+cloudfunctions/*/common/
+

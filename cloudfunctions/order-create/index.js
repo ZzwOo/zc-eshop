@@ -3,7 +3,7 @@
 const cloud = require('wx-server-sdk')
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 const db = cloud.database()
-const { ORDER_STATUS, PAY_TYPE } = require('../common/order-status')
+const { ORDER_STATUS, PAY_TYPE } = require('./common/order-status')
 
 // 生成16位兑换码（字母+数字，排除易混淆字符 0/O/I/1/l）
 const generateCode = () => {

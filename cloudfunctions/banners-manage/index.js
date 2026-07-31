@@ -3,7 +3,7 @@
 const cloud = require('wx-server-sdk')
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 const db = cloud.database()
-const { checkAdmin } = require('../common/admin')
+const { checkAdmin } = require('./common/admin')
 
 const BANNER_STATUS = {
   ACTIVE: 'active',

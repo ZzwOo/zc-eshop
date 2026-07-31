@@ -5,7 +5,7 @@ const cloud = require('wx-server-sdk')
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 const db = cloud.database()
 const _ = db.command
-const { checkAdmin } = require('../common/admin')
+const { checkAdmin } = require('./common/admin')
 
 exports.main = async (event, context) => {
   const { OPENID } = cloud.getWXContext()

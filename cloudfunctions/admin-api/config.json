@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "openapi": []
+  },
+  "triggers": [
+    {
+      "name": "adminApi",
+      "type": "http",
+      "config": {
+        "path": "/admin-api",
+        "method": "POST"
+      }
+    }
+  ]
+}

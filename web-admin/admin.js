@@ -1,53 +1,76 @@
 // web-admin/admin.js
 // 转厝积分商城网页端管理后台
-// 通过 admin-api HTTP 触发云函数调用后端
 
-// ⚠️ 部署后需要替换为实际的 admin-api HTTP 触发 URL
-// 在云开发控制台 → 云函数 → admin-api → 触发方式/HTTP 触发中获取
-const API_BASE_URL = 'https://cloud1-d2g0j7edn1cb8083f-1436400836.service.tcloudbase.com/admin-api'
+const ENV_ID = 'cloud1-d2g0j7edn1cb8083f-1436400836'
 
-const ACTION = {
-  ADMIN_LOGIN: 'login',
-  ADMIN_LOGOUT: 'logout',
-  ADMIN_VERIFY: 'verify',
-  ADMIN_STATS: 'stats',
-  ADMIN_EXPORT: 'export',
-  ADMIN_SET_PASSWORD: 'setPassword',
-  REWARDS_LIST: 'rewardsList',
-  REWARDS_CREATE: 'rewardsCreate',
-  REWARDS_BATCH_IMPORT: 'rewardsBatchImport',
-  BANNERS_MANAGE: 'bannersManage',
-  ORDER_VERIFY: 'orderVerify',
-  SHOP_USE: 'shopUse',
-  POINTS_EARN: 'pointsEarn',
-  USER_INFO: 'userInfo'
+const CFN = {
+  ADMIN_LOGIN: 'admin-login',
+  ADMIN_LOGOUT: 'admin-logout',
+  ADMIN_VERIFY: 'admin-verify',
+  ADMIN_STATS: 'admin-stats',
+  ADMIN_EXPORT: 'admin-export',
+  ADMIN_SET_PASSWORD: 'admin-set-password',
+  REWARDS_LIST: 'rewards-list',
+  REWARDS_CREATE: 'rewards-create',
+  REWARDS_BATCH_IMPORT: 'rewards-batch-import',
+  BANNERS_MANAGE: 'banners-manage',
+  ORDER_VERIFY: 'order-verify',
+  SHOP_USE: 'shop-use',
+  POINTS_EARN: 'points-earn',
+  USER_INFO: 'user-info'
 }
 
+let app = null
 let currentToken = localStorage.getItem('admin_token') || ''
+
+// ===== 初始化 CloudBase =====
+
+let authReadyPromise = null
+
+async function initCloudBase() {
+  if (app && authReadyPromise) return authReadyPromise
+
+  app = cloudbase.init({
+    env: ENV_ID
+  })
+
+  authReadyPromise = (async () => {
+    try {
+      // 网页端调用云函数需要先匿名登录
+      await app.auth().anonymousAuthProvider().signIn()
+    } catch (e) {
+      console.warn('[initCloudBase] 匿名登录失败:', e)
+      // 某些环境允许未登录模式调用，继续尝试
+    }
+    return app
+  })()
+
+  return authReadyPromise
+}
 
 // ===== API 调用 =====
 
-async function callApi(action, data = {}) {
-  const res = await fetch(API_BASE_URL, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({ action, data })
-  })
+async function callCloud(name, data = {}) {
+  await initCloudBase()
 
-  let result
   try {
-    result = await res.json()
-  } catch (e) {
-    throw new Error('服务器返回格式错误')
-  }
+    const res = await app.callFunction({
+      name,
+      data: {
+        ...data,
+        adminToken: currentToken
+      }
+    })
 
-  if (!res.ok || result.code !== 0) {
-    throw new Error(result.msg || `请求失败 (${res.status})`)
-  }
+    if (res.result && res.result.code !== 0) {
+      throw new Error(res.result.msg || '操作失败')
+    }
 
-  return result.data
+    return res.result && res.result.data
+  } catch (err) {
+    console.error(`[callCloud] ${name} 失败:`, err)
+    throw err
+  }
 }
 
 // ===== 通用工具 =====
@@ -75,6 +98,49 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;')
 }
 
+async function resolveImageUrl(fileID) {
+  if (!fileID) return ''
+  if (!fileID.startsWith('cloud://')) return fileID
+  try {
+    await initCloudBase()
+    const res = await app.getTempFileURL({ fileList: [fileID] })
+    if (res.fileList && res.fileList[0] && res.fileList[0].tempFileURL) {
+      return res.fileList[0].tempFileURL
+    }
+    return fileID
+  } catch (e) {
+    console.error('解析图片失败:', fileID, e)
+    return fileID
+  }
+}
+
+async function resolveImages(fileIDs) {
+  const unique = [...new Set(fileIDs.filter(Boolean))]
+  if (unique.length === 0) return {}
+  const cloudIDs = unique.filter(id => id.startsWith('cloud://'))
+  const directMap = {}
+  unique.forEach(id => {
+    if (!id.startsWith('cloud://')) directMap[id] = id
+  })
+
+  if (cloudIDs.length === 0) return directMap
+
+  try {
+    await initCloudBase()
+    const res = await app.getTempFileURL({ fileList: cloudIDs })
+    const map = { ...directMap }
+    res.fileList.forEach(item => {
+      if (item.tempFileURL) {
+        map[item.fileID] = item.tempFileURL
+      }
+    })
+    return map
+  } catch (e) {
+    console.error('批量解析图片失败:', e)
+    return directMap
+  }
+}
+
 function showToast(message, type = 'success') {
   const toast = document.createElement('div')
   toast.className = `toast toast-${type}`
@@ -96,15 +162,27 @@ function showEmpty(container, message = '暂无数据') {
 // ===== 认证模块 =====
 
 async function login(password) {
-  const data = await callApi(ACTION.ADMIN_LOGIN, { password })
-  currentToken = data.token
+  await initCloudBase()
+  const res = await app.callFunction({
+    name: CFN.ADMIN_LOGIN,
+    data: { password }
+  })
+
+  if (!res.result || res.result.code !== 0) {
+    throw new Error(res.result ? res.result.msg : '登录失败')
+  }
+
+  currentToken = res.result.data.token
   localStorage.setItem('admin_token', currentToken)
   return currentToken
 }
 
 async function logout() {
   try {
-    await callApi(ACTION.ADMIN_LOGOUT, { adminToken: currentToken })
+    await app.callFunction({
+      name: CFN.ADMIN_LOGOUT,
+      data: { adminToken: currentToken }
+    })
   } catch (e) {
     console.error('注销失败:', e)
   }
@@ -116,8 +194,11 @@ async function logout() {
 async function verifyToken() {
   if (!currentToken) return false
   try {
-    await callApi(ACTION.ADMIN_VERIFY, { adminToken: currentToken })
-    return true
+    const res = await app.callFunction({
+      name: CFN.ADMIN_VERIFY,
+      data: { adminToken: currentToken }
+    })
+    return res.result && res.result.code === 0
   } catch (e) {
     return false
   }
@@ -174,7 +255,6 @@ function renderNav() {
 function switchView(view) {
   currentView = view
   const main = document.getElementById('mainContent')
-  if (!main) return
   main.innerHTML = ''
   VIEWS[view].render(main)
 }
@@ -220,6 +300,8 @@ function renderLogin() {
 // ===== 初始化 =====
 
 async function init() {
+  initCloudBase()
+
   if (currentToken) {
     const valid = await verifyToken()
     if (valid) {
@@ -258,7 +340,7 @@ async function renderDashboard(container) {
     const range = document.getElementById('statsRange').value
     showLoading(document.getElementById('statsGrid'))
     try {
-      const data = await callApi(ACTION.ADMIN_STATS, { range, adminToken: currentToken })
+      const data = await callCloud(CFN.ADMIN_STATS, { range })
       renderStatsGrid(document.getElementById('statsGrid'), data)
     } catch (err) {
       document.getElementById('statsGrid').innerHTML = `<div class="empty-state">加载失败: ${err.message}</div>`
@@ -323,29 +405,35 @@ async function renderRewards(container) {
   container.innerHTML = `
     <div class="page-header">
       <h1>权益管理</h1>
-      <button class="btn btn-primary btn-sm" id="addRewardBtn">新增权益</button>
+      <div>
+        <button class="btn btn-primary btn-sm" id="addRewardBtn">新增权益</button>
+      </div>
     </div>
     <div id="rewardsContent"></div>
   `
 
   document.getElementById('addRewardBtn').addEventListener('click', () => openRewardModal())
+
   await loadRewardsList(document.getElementById('rewardsContent'))
 }
 
 async function loadRewardsList(container) {
   showLoading(container)
   try {
-    const data = await callApi(ACTION.REWARDS_LIST, { admin: true, pageSize: 100, adminToken: currentToken })
+    const data = await callCloud(CFN.REWARDS_LIST, { admin: true, pageSize: 100 })
     const list = data.list || []
     if (list.length === 0) {
       showEmpty(container, '暂无权益，点击右上角新增')
       return
     }
 
+    const imageMap = await resolveImages(list.map(r => r.image))
+
     container.innerHTML = `
       <table class="table">
         <thead>
           <tr>
+            <th>图片</th>
             <th>名称</th>
             <th>分类</th>
             <th>积分</th>
@@ -358,6 +446,7 @@ async function loadRewardsList(container) {
         <tbody>
           ${list.map(r => `
             <tr>
+              <td><img src="${imageMap[r.image] || ''}" alt="" style="width:60px;height:60px;object-fit:cover;background:#f0f0f0;"></td>
               <td>${escapeHtml(r.name)}</td>
               <td>${CATEGORIES[r.category] || r.category}</td>
               <td>${r.points_price || 0}</td>
@@ -380,16 +469,16 @@ async function loadRewardsList(container) {
         const action = e.target.dataset.action
         const id = e.target.dataset.id
         if (action === 'edit') {
-          const data = await callApi(ACTION.REWARDS_LIST, { action: 'detail', id, admin: true, adminToken: currentToken })
+          const data = await callCloud(CFN.REWARDS_LIST, { action: 'detail', id, admin: true })
           openRewardModal(data)
         } else if (action === 'toggle') {
-          await callApi(ACTION.REWARDS_CREATE, { action: 'toggle', rewardId: id, adminToken: currentToken })
+          await callCloud(CFN.REWARDS_CREATE, { action: 'toggle', rewardId: id })
           showToast('状态已更新')
           await loadRewardsList(container)
         } else if (action === 'delete') {
           const name = e.target.dataset.name
           if (!confirm(`确定删除「${name}」？`)) return
-          await callApi(ACTION.REWARDS_CREATE, { action: 'delete', rewardId: id, adminToken: currentToken })
+          await callCloud(CFN.REWARDS_CREATE, { action: 'delete', rewardId: id })
           showToast('删除成功')
           await loadRewardsList(container)
         }
@@ -471,7 +560,6 @@ function openRewardModal(reward = null) {
   document.getElementById('modalSave').addEventListener('click', async () => {
     const params = {
       action: isEdit ? 'update' : 'create',
-      adminToken: currentToken,
       name: document.getElementById('rName').value.trim(),
       category: document.getElementById('rCategory').value,
       image: document.getElementById('rImage').value.trim(),
@@ -493,7 +581,7 @@ function openRewardModal(reward = null) {
     }
 
     try {
-      await callApi(ACTION.REWARDS_CREATE, params)
+      await callCloud(CFN.REWARDS_CREATE, params)
       showToast('保存成功')
       close()
       await switchView('rewards')
@@ -521,17 +609,20 @@ async function renderBanners(container) {
 async function loadBannersList(container) {
   showLoading(container)
   try {
-    const data = await callApi(ACTION.BANNERS_MANAGE, { action: 'admin_list', adminToken: currentToken })
+    const data = await callCloud(CFN.BANNERS_MANAGE, { action: 'admin_list' })
     const list = data.list || []
     if (list.length === 0) {
       showEmpty(container, '暂无 Banner')
       return
     }
 
+    const imageMap = await resolveImages(list.map(b => b.image))
+
     container.innerHTML = `
       <table class="table">
         <thead>
           <tr>
+            <th>图片</th>
             <th>标题</th>
             <th>副标题</th>
             <th>链接</th>
@@ -543,6 +634,7 @@ async function loadBannersList(container) {
         <tbody>
           ${list.map(b => `
             <tr>
+              <td><img src="${imageMap[b.image] || ''}" alt="" style="width:120px;height:60px;object-fit:cover;background:#f0f0f0;"></td>
               <td>${escapeHtml(b.title)}</td>
               <td>${escapeHtml(b.subtitle || '')}</td>
               <td>${escapeHtml(b.link || '')}</td>
@@ -564,17 +656,17 @@ async function loadBannersList(container) {
         const action = e.target.dataset.action
         const id = e.target.dataset.id
         if (action === 'edit') {
-          const data = await callApi(ACTION.BANNERS_MANAGE, { action: 'admin_list', adminToken: currentToken })
+          const data = await callCloud(CFN.BANNERS_MANAGE, { action: 'admin_list' })
           const banner = data.list.find(b => b._id === id)
           openBannerModal(banner)
         } else if (action === 'toggle') {
-          await callApi(ACTION.BANNERS_MANAGE, { action: 'toggle', id, adminToken: currentToken })
+          await callCloud(CFN.BANNERS_MANAGE, { action: 'toggle', id })
           showToast('状态已更新')
           await loadBannersList(container)
         } else if (action === 'delete') {
           const title = e.target.dataset.title
           if (!confirm(`确定删除「${title}」？`)) return
-          await callApi(ACTION.BANNERS_MANAGE, { action: 'delete', id, adminToken: currentToken })
+          await callCloud(CFN.BANNERS_MANAGE, { action: 'delete', id })
           showToast('删除成功')
           await loadBannersList(container)
         }
@@ -632,7 +724,6 @@ function openBannerModal(banner = null) {
   document.getElementById('modalSave').addEventListener('click', async () => {
     const params = {
       action: isEdit ? 'update' : 'create',
-      adminToken: currentToken,
       title: document.getElementById('bTitle').value.trim(),
       subtitle: document.getElementById('bSubtitle').value.trim(),
       image: document.getElementById('bImage').value.trim(),
@@ -650,7 +741,7 @@ function openBannerModal(banner = null) {
     }
 
     try {
-      await callApi(ACTION.BANNERS_MANAGE, params)
+      await callCloud(CFN.BANNERS_MANAGE, params)
       showToast('保存成功')
       close()
       await switchView('banners')
@@ -701,7 +792,7 @@ async function renderOrders(container) {
 async function loadOrdersList(container, action) {
   showLoading(container)
   try {
-    const data = await callApi(ACTION.ORDER_VERIFY, { action, adminToken: currentToken })
+    const data = await callCloud(CFN.ORDER_VERIFY, { action })
     const list = data.list || []
     if (list.length === 0) {
       showEmpty(container, action === 'listPending' ? '暂无待核销订单' : '暂无已核销订单')
@@ -726,7 +817,7 @@ async function loadOrdersList(container, action) {
           ${list.map(o => `
             <tr>
               <td>${o._id}</td>
-              <td>${escapeHtml(o.reward_name || (o.partner_info && o.partner_info.name) || '门店好物')}</td>
+              <td>${escapeHtml(o.reward_name || o.partner_info?.name || '门店好物')}</td>
               <td>${escapeHtml(o.openid || o.user_id || '').substring(0, 12)}...</td>
               <td>${o.points_amount || o.points_deduction || 0}</td>
               <td><span class="badge ${getOrderStatusBadge(o.status)}">${ORDER_STATUS_LABELS[o.status] || o.status}</span></td>
@@ -746,21 +837,21 @@ async function loadOrdersList(container, action) {
 
     container.querySelectorAll('button[data-action]').forEach(btn => {
       btn.addEventListener('click', async (e) => {
-        const actionType = e.target.dataset.action
+        const action = e.target.dataset.action
         const id = e.target.dataset.id
-        if (actionType === 'verify') {
+        if (action === 'verify') {
           if (!confirm('确认核销该订单？')) return
           try {
-            await callApi(ACTION.ORDER_VERIFY, { action: 'verifyById', orderId: id, adminToken: currentToken })
+            await callCloud(CFN.ORDER_VERIFY, { action: 'verifyById', orderId: id })
             showToast('核销成功')
             await renderOrders(document.getElementById('mainContent'))
           } catch (err) {
             showToast(err.message, 'error')
           }
-        } else if (actionType === 'refund') {
+        } else if (action === 'refund') {
           if (!confirm('确认退回该订单积分？')) return
           try {
-            await callApi(ACTION.ORDER_VERIFY, { action: 'refund', orderId: id, adminToken: currentToken })
+            await callCloud(CFN.ORDER_VERIFY, { action: 'refund', orderId: id })
             showToast('退款成功')
             await renderOrders(document.getElementById('mainContent'))
           } catch (err) {
@@ -788,7 +879,7 @@ async function verifyByCode() {
   if (!code) return
 
   try {
-    await callApi(ACTION.ORDER_VERIFY, { action: 'verifyByCode', redeemCode: code, adminToken: currentToken })
+    await callCloud(CFN.ORDER_VERIFY, { action: 'verifyByCode', redeemCode: code })
     showToast('核销成功')
     input.value = ''
     await renderOrders(document.getElementById('mainContent'))
@@ -843,10 +934,10 @@ async function handlePoints(type) {
 
   try {
     if (type === 'issue') {
-      await callApi(ACTION.POINTS_EARN, { phone, amount, note: note || '网页端发放', adminToken: currentToken })
+      await callCloud(CFN.POINTS_EARN, { phone, amount, note: note || '网页端发放' })
       showToast('积分发放成功')
     } else {
-      await callApi(ACTION.POINTS_EARN, { action: 'revoke', phone, amount, note: note || '网页端撤回', adminToken: currentToken })
+      await callCloud(CFN.POINTS_EARN, { action: 'revoke', phone, amount, note: note || '网页端撤回' })
       showToast('积分撤回成功')
     }
     document.getElementById('pAmount').value = ''
@@ -860,7 +951,7 @@ async function handlePoints(type) {
 async function loadPointsRecords(container) {
   showLoading(container)
   try {
-    const data = await callApi(ACTION.POINTS_EARN, { action: 'recent', adminToken: currentToken })
+    const data = await callCloud(CFN.POINTS_EARN, { action: 'recent' })
     const records = data || []
     if (records.length === 0) {
       showEmpty(container, '暂无记录')
@@ -968,7 +1059,7 @@ async function changePassword() {
   }
 
   try {
-    await callApi(ACTION.ADMIN_SET_PASSWORD, { oldPassword, newPassword, adminToken: currentToken })
+    await callCloud(CFN.ADMIN_SET_PASSWORD, { oldPassword, newPassword })
     showToast('密码修改成功，请重新登录')
     logout()
   } catch (err) {
@@ -979,7 +1070,7 @@ async function changePassword() {
 async function exportData() {
   const type = document.getElementById('exportType').value
   try {
-    const data = await callApi(ACTION.ADMIN_EXPORT, { type, limit: 500, adminToken: currentToken })
+    const data = await callCloud(CFN.ADMIN_EXPORT, { type, limit: 500 })
     const rows = data.rows || []
     if (rows.length === 0) {
       showToast('没有数据可导出', 'error')

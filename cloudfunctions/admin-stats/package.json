@@ -1,0 +1,9 @@
+{
+  "name": "admin-stats",
+  "version": "1.0.0",
+  "description": "管理后台数据统计",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

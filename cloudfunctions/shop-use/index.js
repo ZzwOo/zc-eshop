@@ -181,7 +181,7 @@ exports.main = async (event, context) => {
     }
 
     // 以下操作需管理员权限
-    const isAdmin = await checkAdmin()
+    const isAdmin = await checkAdmin(event)
 
     // ===== 确认收款（管理员） =====
     if (action === 'confirm_payment') {

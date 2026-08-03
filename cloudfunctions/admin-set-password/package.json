@@ -1,0 +1,10 @@
+{
+  "name": "admin-set-password",
+  "version": "1.0.0",
+  "description": "网页端管理员修改密码",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest",
+    "bcryptjs": "^2.4.3"
+  }
+}

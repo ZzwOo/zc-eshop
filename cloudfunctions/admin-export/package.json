@@ -1,0 +1,9 @@
+{
+  "name": "admin-export",
+  "version": "1.0.0",
+  "description": "管理后台数据导出",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

@@ -5,7 +5,7 @@ const cloud = require('wx-server-sdk')
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 const db = cloud.database()
 const _ = db.command
-const { checkAdmin } = require('./common/admin')
+const { checkAdmin, getOperator } = require('./common/admin')
 
 exports.main = async (event, context) => {
   const { OPENID } = cloud.getWXContext()
@@ -31,7 +31,7 @@ exports.main = async (event, context) => {
   }
 
   // 以下操作均需管理员权限
-  const admin = await checkAdmin()
+  const admin = await checkAdmin(event)
   if (!admin) {
     return { code: -1, msg: '无管理员权限' }
   }
@@ -94,7 +94,7 @@ exports.main = async (event, context) => {
           amount: -amount,
           balance_after: newBalance,
           note: note || '管理员撤回积分',
-          operator: OPENID,
+          operator: getOperator(),
           created_at: db.serverDate()
         }
       })
@@ -117,8 +117,12 @@ exports.main = async (event, context) => {
       const targetRes = await db.collection('users').where({ phone }).get()
       if (targetRes.data.length > 0) targetUser = targetRes.data[0]
     } else {
-      // 没有指定目标，默认给管理员自己发放（测试用）
-      targetUser = admin
+      // 没有指定目标，小程序端默认给管理员自己发放
+      if (admin && admin.type === 'mini' && admin.user) {
+        targetUser = admin.user
+      } else {
+        return { code: -1, msg: '网页端请指定目标用户（手机号或openid）' }
+      }
     }
 
     if (!targetUser) {
@@ -149,7 +153,7 @@ exports.main = async (event, context) => {
           amount: amount,
           balance_after: newBalance,
           note: note || '闲置物品评估',
-          operator: OPENID,
+          operator: getOperator(),
           created_at: db.serverDate()
         }
       })

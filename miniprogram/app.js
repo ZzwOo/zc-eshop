@@ -10,7 +10,10 @@ App({
     }
 
     // 启动时自动登录，创建/获取用户记录
-    this.login()
+    this.login().then(() => {
+      console.log('[app] openid:', this.globalData.openid)
+      console.log('[app] isAdmin:', this.globalData.isAdmin)
+    })
   },
 
   globalData: {

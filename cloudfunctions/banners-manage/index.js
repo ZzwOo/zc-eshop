@@ -31,7 +31,7 @@ exports.main = async (event, context) => {
       case 'update':
       case 'toggle':
       case 'delete': {
-        const admin = await checkAdmin()
+        const admin = await checkAdmin(event)
         if (!admin) {
           return { code: -1, msg: '无管理员权限' }
         }

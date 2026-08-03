@@ -3,7 +3,7 @@
 const cloud = require('wx-server-sdk')
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 const db = cloud.database()
-const { checkAdmin } = require('./common/admin')
+const { checkAdmin, getOperator } = require('./common/admin')
 const { ORDER_STATUS } = require('./common/order-status')
 
 exports.main = async (event, context) => {
@@ -31,7 +31,7 @@ exports.main = async (event, context) => {
 
       const orderOpenid = order.openid || ''
       const isOwner = orderOpenid === openid
-      const isAdmin = isOwner ? false : await checkAdmin()
+      const isAdmin = isOwner ? false : await checkAdmin(event)
 
       if (!isOwner && !isAdmin) {
         return { code: -1, msg: '订单不存在' }
@@ -80,7 +80,7 @@ exports.main = async (event, context) => {
     }
 
     // 以下操作均需管理员权限
-    const admin = await checkAdmin()
+    const admin = await checkAdmin(event)
     if (!admin) {
       return { code: -1, msg: '无管理员权限' }
     }
@@ -115,7 +115,7 @@ exports.main = async (event, context) => {
           status: ORDER_STATUS.USED,
           brand_confirmed: true,
           used_at: db.serverDate(),
-          verified_by: openid
+          verified_by: getOperator()
         }
       })
 
@@ -155,7 +155,7 @@ exports.main = async (event, context) => {
           status: ORDER_STATUS.USED,
           brand_confirmed: true,
           used_at: db.serverDate(),
-          verified_by: openid
+          verified_by: getOperator()
         }
       })
 
@@ -209,7 +209,7 @@ exports.main = async (event, context) => {
               balance_after: newBalance,
               note: '退款退回：' + (order.reward_name || '门店好物消费'),
               reference_id: orderId,
-              operator: openid,
+              operator: getOperator(),
               created_at: db.serverDate()
             }
           })

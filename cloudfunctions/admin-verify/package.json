@@ -1,0 +1,9 @@
+{
+  "name": "admin-verify",
+  "version": "1.0.0",
+  "description": "验证网页端管理员 token",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

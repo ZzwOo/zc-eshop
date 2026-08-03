@@ -1,0 +1,9 @@
+{
+  "name": "admin-logout",
+  "version": "1.0.0",
+  "description": "网页端管理员注销",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

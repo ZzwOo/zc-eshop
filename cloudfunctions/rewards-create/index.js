@@ -7,7 +7,7 @@ const { checkAdmin } = require('./common/admin')
 const { REWARD_STATUS, buildRewardDoc } = require('./common/reward-schema')
 
 exports.main = async (event, context) => {
-  const admin = await checkAdmin()
+  const admin = await checkAdmin(event)
   if (!admin) {
     return { code: -1, msg: '无管理员权限' }
   }

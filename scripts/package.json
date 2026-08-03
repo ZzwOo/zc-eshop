@@ -1,0 +1,8 @@
+{
+  "name": "zc-eshop-scripts",
+  "version": "1.0.0",
+  "description": "项目脚本工具",
+  "dependencies": {
+    "bcryptjs": "^2.4.3"
+  }
+}

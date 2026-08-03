@@ -2,7 +2,6 @@
 // 转厝积分商城网页端管理后台
 
 const ENV_ID = 'cloud1-d2g0j7edn1cb8083f'
-const ACCESS_KEY = 'eyJhbGciOiJSUzI1NiIsImtpZCI6IjlkMWRjMzFlLWI0ZDAtNDQ4Yi1hNzZmLWIwY2M2M2Q4MTQ5OCJ9.eyJpc3MiOiJodHRwczovL2Nsb3VkMS1kMmcwajdlZG4xY2I4MDgzZi5hcC1zaGFuZ2hhaS50Y2ItYXBpLnRlbmNlbnRjbG91ZGFwaS5jb20iLCJzdWIiOiJhbm9uIiwiYXVkIjoiY2xvdWQxLWQyZzBqN2VkbjFjYjgwODNmIiwiZXhwIjo0MDg5NDQyMjUwLCJpYXQiOjE3ODU3NTkwNTAsIm5vbmNlIjoiM0EwU0tPOFNUY1drYkxWR3owZENkQSIsImF0X2hhc2giOiIzQTBTS084U1RjV2tiTFZHejBkQ2RBIiwibmFtZSI6IkFub255bW91cyIsInNjb3BlIjoiYW5vbnltb3VzIiwicHJvamVjdF9pZCI6ImNsb3VkMS1kMmcwajdlZG4xY2I4MDgzZiIsIm1ldGEiOnsicGxhdGZvcm0iOiJQdWJsaXNoYWJsZUtleSJ9LCJ1c2VyX3R5cGUiOiIiLCJjbGllbnRfdHlwZSI6ImNsaWVudF91c2VyIiwiaXNfc3lzdGVtX2FkbWluIjpmYWxzZX0.S9QcUszKRA542xereIoQBVu_1sVvp3UIsGxSV-cLC4piDucSPz69yhzGO7ngfdCZRL4xsRVSq6WdhOrrhlZaTjugMHLIMBPQzoDFLtipG7yC4yWI3eAU_gS1y41AeMx8BUdAekzhkIaGgqnUTbKl7-1ZgG6_usVjW8QT0XWEF0IHhMfmpV4fQzWdMuJMaFb_cfN2SlsNYJ1Lrtyt9aoFwGLuk-zlw-JXUNE0rXgGq1BYQs3FNrRwJAwiuw4tNT2RXmXPPa4_XmbectqPrF-qiXWnyWw68zF9N_o7Bq3g6QvYx6YI4lyUcT_7-8g1WPshfF4FFq_M-Yfa6Wps5x83ug'
 
 const CFN = {
   ADMIN_LOGIN: 'admin-login',
@@ -32,16 +31,13 @@ async function initCloudBase() {
   if (app && authReadyPromise) return authReadyPromise
 
   app = cloudbase.init({
-    env: ENV_ID,
-    region: 'ap-shanghai',
-    accessKey: ACCESS_KEY
+    env: ENV_ID
   })
 
   authReadyPromise = (async () => {
     try {
       // 网页端调用云函数需要先匿名登录
-      const auth = app.auth()
-      await auth.signInAnonymously()
+      await app.auth().anonymousAuthProvider().signIn()
     } catch (e) {
       console.warn('[initCloudBase] 匿名登录失败:', e)
       // 某些环境允许未登录模式调用，继续尝试

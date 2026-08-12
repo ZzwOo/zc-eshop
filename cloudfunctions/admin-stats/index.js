@@ -29,29 +29,30 @@ exports.main = async (event, context) => {
       endTime = new Date(now.getFullYear(), now.getMonth() + 1, 1)
     }
 
-    const timeQuery = _.and(
-      _.gte('created_at', startTime),
-      _.lt('created_at', endTime)
-    )
+    const timeRange = _.and(_.gte(startTime), _.lt(endTime))
 
     // 今日发放积分
     const pointsRes = await db.collection('points_records')
-      .where(_.and({ type: 'earn' }, timeQuery))
+      .where({
+        type: 'earn',
+        created_at: timeRange
+      })
       .get()
     const pointsIssued = pointsRes.data.reduce((sum, r) => sum + (r.amount || 0), 0)
 
     // 今日创建订单
     const ordersCreatedRes = await db.collection('orders')
-      .where(timeQuery)
+      .where({
+        created_at: timeRange
+      })
       .count()
 
     // 今日核销订单
     const ordersVerifiedRes = await db.collection('orders')
-      .where(_.and(
-        { status: 'used' },
-        _.gte('used_at', startTime),
-        _.lt('used_at', endTime)
-      ))
+      .where({
+        status: 'used',
+        used_at: timeRange
+      })
       .count()
 
     // 总用户数
@@ -84,6 +85,6 @@ exports.main = async (event, context) => {
     }
   } catch (err) {
     console.error('[admin-stats] 统计失败:', err)
-    return { code: -1, msg: '获取统计数据失败' }
+    return { code: -1, msg: `获取统计数据失败: ${err.message || '请重试'}` }
   }
 }

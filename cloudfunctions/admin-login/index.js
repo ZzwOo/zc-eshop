@@ -9,6 +9,7 @@ const db = cloud.database()
 const { createSession } = require('./common/admin')
 
 const PASSWORD_KEY = 'password'
+const PASSWORD_HASH_FIELD = 'password_hash'
 const ADMIN_CONFIG_ID = 'admin_config'
 
 exports.main = async (event, context) => {
@@ -50,6 +51,6 @@ exports.main = async (event, context) => {
     }
   } catch (err) {
     console.error('[admin-login] 登录失败:', err)
-    return { code: -1, msg: '登录失败，请重试' }
+    return { code: -1, msg: `登录失败: ${err.message || '请重试'}` }
   }
 }

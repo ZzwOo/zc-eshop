@@ -304,7 +304,7 @@ function renderLogin() {
 // ===== 初始化 =====
 
 async function init() {
-  initCloudBase()
+  await initCloudBase() // 等待匿名登录完成
 
   if (currentToken) {
     const valid = await verifyToken()

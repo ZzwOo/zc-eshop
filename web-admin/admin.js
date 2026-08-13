@@ -333,21 +333,49 @@ async function renderDashboard(container) {
           <option value="today">今日</option>
           <option value="week">本周</option>
           <option value="month">本月</option>
+          <option value="all">全量数据</option>
         </select>
         <button class="btn btn-secondary btn-sm" id="refreshStats">刷新</button>
       </div>
     </div>
     <div class="stats-grid" id="statsGrid"></div>
+    <div class="charts-grid">
+      <div class="chart-card chart-full">
+        <h3>近7天趋势</h3>
+        <div id="trendChart" class="chart-container"></div>
+      </div>
+      <div class="chart-card">
+        <h3>权益分类</h3>
+        <div id="rewardsCategoryChart" class="chart-container"></div>
+      </div>
+      <div class="chart-card">
+        <h3>订单分类</h3>
+        <div id="ordersCategoryChart" class="chart-container"></div>
+      </div>
+    </div>
   `
 
   const load = async () => {
     const range = document.getElementById('statsRange').value
+    disposeDashboardCharts()
     showLoading(document.getElementById('statsGrid'))
+    document.getElementById('trendChart').innerHTML = '加载中...'
+    document.getElementById('rewardsCategoryChart').innerHTML = '加载中...'
+    document.getElementById('ordersCategoryChart').innerHTML = '加载中...'
     try {
       const data = await callCloud(CFN.ADMIN_STATS, { range })
       renderStatsGrid(document.getElementById('statsGrid'), data)
+      const trendChart = renderTrendChart(document.getElementById('trendChart'), data.trend || [])
+      const rewardsChart = renderRewardsCategoryChart(document.getElementById('rewardsCategoryChart'), data.rewardsByCategory || {})
+      const ordersChart = renderOrdersCategoryChart(document.getElementById('ordersCategoryChart'), data.ordersByCategory || {})
+      if (trendChart) dashboardCharts.push(trendChart)
+      if (rewardsChart) dashboardCharts.push(rewardsChart)
+      if (ordersChart) dashboardCharts.push(ordersChart)
     } catch (err) {
       document.getElementById('statsGrid').innerHTML = `<div class="empty-state">加载失败: ${err.message}</div>`
+      document.getElementById('trendChart').innerHTML = `<div class="empty-state">加载失败</div>`
+      document.getElementById('rewardsCategoryChart').innerHTML = `<div class="empty-state">加载失败</div>`
+      document.getElementById('ordersCategoryChart').innerHTML = `<div class="empty-state">加载失败</div>`
     }
   }
 
@@ -357,8 +385,106 @@ async function renderDashboard(container) {
   await load()
 }
 
+let dashboardCharts = []
+
+function disposeDashboardCharts() {
+  dashboardCharts.forEach(chart => {
+    try { chart.dispose() } catch (e) {}
+  })
+  dashboardCharts = []
+}
+
+function renderTrendChart(container, trend) {
+  if (!window.echarts || !container) return null
+  try {
+    const chart = window.echarts.init(container, null, { renderer: 'canvas' })
+    const dates = trend.map(t => t.date)
+    const points = trend.map(t => t.points || 0)
+    const ordersCreated = trend.map(t => t.ordersCreated || 0)
+    const ordersVerified = trend.map(t => t.ordersVerified || 0)
+    chart.setOption({
+      tooltip: { trigger: 'axis' },
+      legend: { data: ['发放积分', '创建订单', '核销订单'] },
+      grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+      xAxis: { type: 'category', boundaryGap: false, data: dates },
+      yAxis: { type: 'value' },
+      series: [
+        { name: '发放积分', type: 'line', smooth: true, areaStyle: { opacity: 0.1 }, data: points },
+        { name: '创建订单', type: 'line', smooth: true, data: ordersCreated },
+        { name: '核销订单', type: 'line', smooth: true, data: ordersVerified }
+      ]
+    })
+    setTimeout(() => chart.resize(), 100)
+    return chart
+  } catch (e) {
+    console.error('[renderTrendChart] 初始化失败:', e)
+    container.innerHTML = `<div class="empty-state">图表加载失败: ${e.message}</div>`
+    return null
+  }
+}
+
+function renderRewardsCategoryChart(container, rewardsByCategory) {
+  if (!window.echarts || !container) return null
+  try {
+    const chart = window.echarts.init(container, null, { renderer: 'canvas' })
+    const data = Object.keys(rewardsByCategory).map(key => ({
+      name: CATEGORIES[key] || key,
+      value: rewardsByCategory[key].total || 0
+    })).filter(item => item.value > 0)
+    chart.setOption({
+      tooltip: { trigger: 'item' },
+      legend: { top: '5%', left: 'center' },
+      series: [{
+        name: '权益分类',
+        type: 'pie',
+        radius: ['40%', '70%'],
+        avoidLabelOverlap: false,
+        itemStyle: { borderRadius: 10, borderColor: '#fff', borderWidth: 2 },
+        label: { show: false, position: 'center' },
+        emphasis: { label: { show: true, fontSize: 16, fontWeight: 'bold' } },
+        labelLine: { show: false },
+        data
+      }]
+    })
+    setTimeout(() => chart.resize(), 100)
+    return chart
+  } catch (e) {
+    console.error('[renderRewardsCategoryChart] 初始化失败:', e)
+    container.innerHTML = `<div class="empty-state">图表加载失败: ${e.message}</div>`
+    return null
+  }
+}
+
+function renderOrdersCategoryChart(container, ordersByCategory) {
+  if (!window.echarts || !container) return null
+  try {
+    const chart = window.echarts.init(container, null, { renderer: 'canvas' })
+    const keys = Object.keys(ordersByCategory)
+    const categories = keys.map(key => CATEGORIES[key] || key)
+    const created = keys.map(key => ordersByCategory[key].created || 0)
+    const verified = keys.map(key => ordersByCategory[key].verified || 0)
+    chart.setOption({
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+      legend: { data: ['创建订单', '已核销'] },
+      grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+      xAxis: { type: 'category', data: categories, axisTick: { alignWithLabel: true } },
+      yAxis: { type: 'value' },
+      series: [
+        { name: '创建订单', type: 'bar', barWidth: '40%', data: created },
+        { name: '已核销', type: 'bar', barWidth: '40%', data: verified }
+      ]
+    })
+    setTimeout(() => chart.resize(), 100)
+    return chart
+  } catch (e) {
+    console.error('[renderOrdersCategoryChart] 初始化失败:', e)
+    container.innerHTML = `<div class="empty-state">图表加载失败: ${e.message}</div>`
+    return null
+  }
+}
+
 function renderStatsGrid(container, data) {
-  const rangeText = { today: '今日', week: '本周', month: '本月' }[data.range || 'today']
+  const rangeText = { today: '今日', week: '本周', month: '本月', all: '全量' }[data.range || 'today']
   container.innerHTML = `
     <div class="stat-card">
       <div class="stat-value">${data.pointsIssued || 0}</div>
@@ -1103,3 +1229,10 @@ async function exportData() {
     showToast(err.message, 'error')
   }
 }
+
+// 窗口大小变化时自适应图表
+window.addEventListener('resize', () => {
+  dashboardCharts.forEach(chart => {
+    try { chart.resize() } catch (e) {}
+  })
+})

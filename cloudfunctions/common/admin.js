@@ -120,4 +120,31 @@ function getOperator() {
   return OPENID || 'web-admin'
 }
 
-module.exports = { checkAdmin, createSession, checkAdminToken, getOperator }
+/**
+ * 检查当前调用者是否允许编辑权益（小程序白名单）
+ * @param {object} admin - checkAdmin 返回的管理员对象
+ * @returns {Promise<boolean>}
+ */
+async function checkRewardEditor(admin) {
+  if (!admin) return false
+
+  // 网页端不允许编辑权益
+  if (admin.type === 'web') return false
+
+  // 小程序端检查 openid 是否在白名单
+  if (admin.type === 'mini' && admin.openid) {
+    try {
+      const res = await db.collection('admin_wx_whitelist')
+        .where({ openid: admin.openid, enabled: true })
+        .limit(1)
+        .get()
+      if (res.data && res.data.length > 0) return true
+    } catch (err) {
+      console.error('[checkRewardEditor] 查询白名单失败:', err)
+    }
+  }
+
+  return false
+}
+
+module.exports = { checkAdmin, checkRewardEditor, createSession, checkAdminToken, getOperator }

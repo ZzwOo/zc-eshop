@@ -584,7 +584,6 @@ async function loadRewardsList(container) {
               <td>${r.stock === -1 ? '无限' : r.stock}</td>
               <td><span class="badge ${r.status === 'active' ? 'badge-success' : 'badge-secondary'}">${r.status === 'active' ? '上架' : '下架'}</span></td>
               <td>
-                <button class="btn btn-sm btn-secondary" data-action="edit" data-id="${r._id}">编辑</button>
                 <button class="btn btn-sm ${r.status === 'active' ? 'btn-secondary' : 'btn-primary'}" data-action="toggle" data-id="${r._id}">${r.status === 'active' ? '下架' : '上架'}</button>
                 <button class="btn btn-sm btn-danger" data-action="delete" data-id="${r._id}" data-name="${escapeHtml(r.name)}">删除</button>
               </td>

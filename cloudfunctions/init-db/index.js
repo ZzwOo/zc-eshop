@@ -9,11 +9,22 @@ const db = cloud.database()
 const COLLECTIONS = [
   'admin_config',
   'admin_sessions',
+  'admin_wx_whitelist',
   'banners',
   'orders',
   'points_records',
   'rewards',
   'users'
+]
+
+// 默认权益编辑白名单
+const DEFAULT_REWARD_EDITORS = [
+  {
+    openid: 'opSw53bEqmnDONjk02AqLvkUDSrY',
+    role: 'reward_editor',
+    nickname: '合作伙伴',
+    enabled: true
+  }
 ]
 
 exports.main = async (event, context) => {
@@ -30,6 +41,30 @@ exports.main = async (event, context) => {
         } else {
           results.push({ collection: name, status: 'error', msg: err.message })
         }
+      }
+    }
+
+    // 初始化默认权益编辑白名单
+    for (const editor of DEFAULT_REWARD_EDITORS) {
+      try {
+        const existRes = await db.collection('admin_wx_whitelist')
+          .where({ openid: editor.openid, role: editor.role })
+          .limit(1)
+          .get()
+        if (existRes.data && existRes.data.length === 0) {
+          await db.collection('admin_wx_whitelist').add({
+            data: {
+              ...editor,
+              created_at: db.serverDate(),
+              updated_at: db.serverDate()
+            }
+          })
+          results.push({ collection: 'admin_wx_whitelist', action: 'insert_editor', openid: editor.openid, status: 'created' })
+        } else {
+          results.push({ collection: 'admin_wx_whitelist', action: 'insert_editor', openid: editor.openid, status: 'existed' })
+        }
+      } catch (err) {
+        results.push({ collection: 'admin_wx_whitelist', action: 'insert_editor', openid: editor.openid, status: 'error', msg: err.message })
       }
     }
 

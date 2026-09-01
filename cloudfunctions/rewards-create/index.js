@@ -3,7 +3,7 @@
 const cloud = require('wx-server-sdk')
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 const db = cloud.database()
-const { checkAdmin } = require('./common/admin')
+const { checkAdmin, checkRewardEditor } = require('./common/admin')
 const { REWARD_STATUS, buildRewardDoc } = require('./common/reward-schema')
 
 exports.main = async (event, context) => {
@@ -40,6 +40,10 @@ exports.main = async (event, context) => {
     }
 
     if (action === 'update') {
+      const editor = await checkRewardEditor(admin)
+      if (!editor) {
+        return { code: -1, msg: '无编辑权益权限，请联系管理员' }
+      }
       const updateData = buildRewardDoc({
         name, category, image, description,
         points_price: pointsPrice,
